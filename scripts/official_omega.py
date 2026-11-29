@@ -162,7 +162,10 @@ def resolve(manifests, builtins, external_dependencies, incoming_root, lane, bin
                 (binding['version'] == '2.1.0' or binding == {
                     'version': '2.1.1',
                     'package_sha256': 'a5dc17aadfc5f14ed4807a2c16d55e23e3dd5fb5320fb9eb93885d3a0cbddb92',
-                    'source_commit': 'bf4f74a2a0d4b80670213f0b6fdb8728b33dd5ab'}) and
+                    'source_commit': 'bf4f74a2a0d4b80670213f0b6fdb8728b33dd5ab'} or binding == {
+                    'version': '2.2.0',
+                    'package_sha256': '03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f',
+                    'source_commit': 'd858118c6fa28b01b49835eb097b8e631da7e52c'}) and
                 isinstance(binding['package_sha256'], str) and HEX.fullmatch(binding['package_sha256']) and
                 isinstance(binding['source_commit'], str) and re.fullmatch(r'[0-9a-f]{40}', binding['source_commit']), 'invalid Aura artifact binding')
     if TVGUIDE in spec['roots']:

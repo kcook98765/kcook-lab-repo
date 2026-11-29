@@ -445,7 +445,10 @@ def production_packages(config, profile='production'):
                     all(isinstance(e, str) and e.strip() for e in acceptance['evidence']), 'Malformed lane evidence')
         manifest, files = inspect_zip(blob, record['runtime_files'])
         verify_skin_evidence_files(record)
-        if record.get('schema_version') == 5:
+        if record.get('approval_policy') == approval_contract.AURA_BETA_POLICY:
+            import aura_beta
+            aura_beta.destination(config, len(blob))
+        elif record.get('schema_version') == 5:
             import importlib
             material = importlib.import_module('aura_patch' if record.get('approval_policy') ==
                 'aura-cast-fix-2.1.1-v1' else 'original_assets')
@@ -527,15 +530,18 @@ def original_assets_toolchain(profile):
     if profile == 'fixture':
         return {}
     inputs = json.loads((ROOT/f'config/{profile}.json').read_text())
-    if not any(json.loads(safe_path(ROOT/'incoming', item['review_record']).read_text()).get('schema_version') == 5
-               for item in inputs['packages']):
+    records = [json.loads(safe_path(ROOT/'incoming', item['review_record']).read_text())
+               for item in inputs['packages']]
+    if not any(record.get('schema_version') == 5 for record in records):
         return {}
     import original_assets
     result = original_assets.toolchain()
-    if any(json.loads(safe_path(ROOT/'incoming', item['review_record']).read_text()).get('approval_policy') ==
-           'aura-cast-fix-2.1.1-v1' for item in inputs['packages']):
+    if any(record.get('approval_policy') == 'aura-cast-fix-2.1.1-v1' for record in records):
         import aura_patch
         result.update(aura_patch.toolchain())
+    if any(record.get('approval_policy') == approval_contract.AURA_BETA_POLICY for record in records):
+        import aura_beta
+        result.update(aura_beta.toolchain())
     return result
 
 
@@ -680,7 +686,11 @@ def build(profile):
                       +'</pre></section>' for r in records
                       if r.get('approval', {}).get('schema_version') == 3)
     notices += ''.join('<section data-skin-alpha-package="'+r['id']+'-'+r['version']+'"><h2>'+r['id']+' '+r['version']+' ALPHA</h2><pre>'+skin_alpha_notice(r['approval'])+'</pre></section>'
-                       for r in records if r.get('approval', {}).get('schema_version') in (4, 5))
+                       for r in records if r.get('approval', {}).get('schema_version') in (4, 5)
+                       and r['approval'].get('approval_policy') != approval_contract.AURA_BETA_POLICY)
+    notices += ''.join('<section data-aura-beta-package="skin.aura-2.2.0"><h2>skin.aura 2.2.0 BETA</h2><pre>'
+                       +escape(r['approval']['aura_beta_public_disclosure'])+'</pre></section>'
+                       for r in records if r.get('approval', {}).get('aura_beta_policy_active'))
     notices += ''.join('<section data-incremental-alpha-package="'+r['id']+'-'+r['version']+'"><h2>'
                        +r['id']+' '+r['version']+' ALPHA coverage</h2><pre>'
                        +escape(approval_contract.successor_notice(r['approval']['incremental_alpha']))

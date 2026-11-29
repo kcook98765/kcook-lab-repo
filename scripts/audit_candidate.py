@@ -572,6 +572,7 @@ def reviewed_inputs(config, profile):
         assert digest(raw) == item['review_record_sha256']
         record = json.loads(raw)
         patch_policy = record.get('schema_version') == 5 and record.get('approval_policy') == 'aura-cast-fix-2.1.1-v1'
+        beta_policy = record.get('schema_version') == 5 and record.get('approval_policy') == 'aura-beta-branding-2.2.0-v1'
         if 'candidate_context' in config:
             old_pending = (record.get('schema_version') == 2 and record.get('approval_policy') == 'strict-v1' and
                 record['rights_approved'] is False and record['release_approved'] is False and
@@ -599,11 +600,16 @@ def reviewed_inputs(config, profile):
         history = json.loads(configuration(profile)[2].read_text())['packages']
         verify_skin_evidence_files(record)
         assert record.get('schema_version') == 5 or 'original_assets_admission' not in record
-        if record.get('schema_version') == 5 and not patch_policy:
+        assert beta_policy == ('aura_beta_admission' in record)
+        if beta_policy:
+            import audit_aura_beta
+            beta_active = audit_aura_beta.audit(record, item['lanes'], manifest, files, blob, config,
+                                              production=profile == 'production')
+        if record.get('schema_version') == 5 and not (patch_policy or beta_policy):
             assert (manifest.get('id'),manifest.get('version')) == ('skin.aura','2.1.0')
         if patch_policy:
             aura_patch_gate(record, manifest, history, config, files, profile == 'production')
-        material_actions = original_assets_gate(record, config) if record.get('schema_version') == 5 and not patch_policy else None
+        material_actions = original_assets_gate(record, config) if record.get('schema_version') == 5 and not (patch_policy or beta_policy) else None
         successor_policy = record.get('approval_policy') == approval_contract.SUCCESSOR_POLICY
         read_evidence = lambda name: path(ROOT/'incoming', name).read_bytes()
         predecessor = None
@@ -618,7 +624,13 @@ def reviewed_inputs(config, profile):
             package_manifest=manifest, predecessor=predecessor, read_evidence=read_evidence)
         approval['review_record_sha256'] = digest(raw)
         approval['package_sha256'] = digest(blob)
-        if record.get('schema_version') == 5 and not patch_policy:
+        if beta_policy:
+            assert approval['aura_beta_policy_active'] is beta_active
+            assert approval['rights_status'] == 'pending' and approval['rights_approved'] is False
+            assert approval['third_party_permission_established'] is False and approval['publication_authorized'] is False
+            assert approval['aura_beta_admission'] == record['aura_beta_admission']
+            assert approval['aura_beta_admission_sha256'] == audit_aura_beta.digest(record['aura_beta_admission'])
+        if record.get('schema_version') == 5 and not (patch_policy or beta_policy):
             material = record['original_assets_admission']
             assert approval['rights_approved'] is False and approval['rights_status'] == 'pending'
             assert approval['third_party_permission_established'] is False
@@ -848,6 +860,10 @@ def audit(profile='fixture'):
     if any(item.get('provenance', {}).get('approval_policy') == 'aura-cast-fix-2.1.1-v1' for item in expected.values()):
         assert plan['toolchain']['aura_patch_module_sha256'] == digest((ROOT/'scripts/aura_patch.py').read_bytes())
         assert plan['toolchain']['aura_patch_policy_sha256'] == digest((ROOT/'policies/aura-cast-fix-2.1.1.json').read_bytes())
+    if any(item.get('provenance', {}).get('approval_policy') == 'aura-beta-branding-2.2.0-v1'
+           for item in expected.values()):
+        import audit_aura_beta
+        assert all(plan['toolchain'][key] == expected_hash for key, expected_hash in audit_aura_beta.toolchain().items())
     installer_version = config['fixture_version'] if profile == 'fixture' else config['version']
     installer_source = ROOT/'packages'/config['addon_id']
     installer_files = {p.relative_to(installer_source).as_posix():p.read_bytes() for p in installer_source.rglob('*') if p.is_file()}
@@ -967,6 +983,8 @@ def audit(profile='fixture'):
         record = item.get('provenance', {})
         if record.get('schema_version') not in (4, 5):
             continue
+        if record.get('approval_policy') == 'aura-beta-branding-2.2.0-v1':
+            continue
         if record.get('approval_policy') == 'aura-cast-fix-2.1.1-v1':
             text = escape('Omega skin ALPHA; incomplete formal coverage.\n' +
                           json.dumps(aura_patch_public(record),sort_keys=True,ensure_ascii=True))
@@ -995,6 +1013,12 @@ def audit(profile='fixture'):
             public['accepted_technical_findings'] = {k:v for k,v in material['technical_findings'].items() if k != 'evidence'}
         text = escape('Omega skin ALPHA; incomplete formal coverage.\n' + json.dumps(public,sort_keys=True,ensure_ascii=True))
         notices.append('<section data-skin-alpha-package="'+key[0]+'-'+key[1]+'"><h2>'+key[0]+' '+key[1]+' ALPHA</h2><pre>'+text+'</pre></section>')
+    for key, item in expected.items():
+        record = item.get('provenance', {})
+        if record.get('approval_policy') == 'aura-beta-branding-2.2.0-v1' and item['approval']['aura_beta_policy_active']:
+            _, policy = audit_aura_beta.pinned('aura_beta_policy_sha256')
+            notices.append('<section data-aura-beta-package="skin.aura-2.2.0"><h2>skin.aura 2.2.0 BETA</h2><pre>'
+                           +escape(policy['public_disclosure'])+'</pre></section>')
     for key, item in expected.items():
         record = item.get('provenance', {})
         if record.get('approval_policy') != approval_contract.SUCCESSOR_POLICY:

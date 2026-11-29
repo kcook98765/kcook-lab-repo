@@ -1,0 +1,39 @@
+{
+  "artifact": {
+    "archive": "skin.aura-2.2.0.zip",
+    "bytes": 13633237,
+    "designation": "BETA",
+    "id": "skin.aura",
+    "manifest": "4284a77a439d3d9170cc48c64ae3f60a3f17cdad38e6967713def6d3616a9312",
+    "runtime_files": 1309,
+    "runtime_inventory_sha256": "909fae7fa5ef441ac468f3cca276e5335e83e2eb432befad1196a383b37b0b63",
+    "sha256": "03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f",
+    "source": "d858118c6fa28b01b49835eb097b8e631da7e52c",
+    "source_repository": "https://github.com/kcook98765/skin.aura",
+    "version": "2.2.0"
+  },
+  "destination": {
+    "addon_id": "repository.ai.kodi",
+    "base_url": "https://kcook98765.github.io/kcook-lab-repo/",
+    "github_repository": "kcook98765/kcook-lab-repo",
+    "github_repository_id": 1428864210
+  },
+  "expires_at": "2026-12-06T00:41:16Z",
+  "finding": {
+    "category": "rights",
+    "description": "The source of the blue vertical-light backdrop introduced in the 2022 Matrix versions of fanart.jpg and icon.png remains unverified.",
+    "evidence": [
+      "evidence/aura-beta-2.2.0/BRANDING-LINEAGE.md sha256:298629249a9aa84bb83731bd0436c27969971dd038cb489a0d176c8385b09a5e"
+    ],
+    "id": "RIGHTS-BRANDING"
+  },
+  "id": "aura-beta-branding-2.2.0-v1",
+  "lanes": [
+    "omega"
+  ],
+  "public_disclosure": "This unofficial Omega Beta retains the blue vertical-light backdrop introduced in Aura\u2019s 2022 Matrix artwork. The source of that layer remains unverified. The repository owner accepted this documented finding for this exact package. The exception grants no third-party rights and overrides no license terms.",
+  "retained_artwork_sha256": {
+    "fanart.jpg": "08d46ecf2f2968504ba5fbedc80fcaac34b1dd17fe3eca9b8452a56bddd16d3a",
+    "icon.png": "7f76570d1fd754375a6e39b9674b2329cba5fc9d8bac74360ad8a12eec643940"
+  }
+}

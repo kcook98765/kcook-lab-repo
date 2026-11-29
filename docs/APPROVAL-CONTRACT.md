@@ -620,3 +620,32 @@ selectors and historical records retain their meaning.
   reviewed successor records and preserve original receipts. The plan and
   site disclose scoped outcomes, observations and deferred tests, without
   evidence paths. Final site publication remains separately authorized.
+
+## Schema 5: Aura 2.2.0 Beta branding provenance
+
+The selector `aura-beta-branding-2.2.0-v1` admits one exact Omega package
+under the [pinned policy](../policies/aura-beta-branding-2.2.0.json) and the
+[record of the owner's authorization](../policies/aura-beta-branding-owner-approval.json).
+The policy binds the repository and Pages destination, add-on and numeric
+version, exact source and ZIP, package size, runtime path manifest, complete
+runtime member hashes and both retained branding images. The owner statement
+accepts the sole `RIGHTS-BRANDING` finding about the blue vertical-light
+backdrop introduced in the 2022 Matrix branding. The strict and Alpha
+selectors retain their existing behavior.
+
+The review record carries the pinned policy hash and an attributable
+independent assessment under `aura_beta_admission`. The evidence verifies this
+implementation and distribution scope, preserves unresolved provenance, and
+records that no established prohibition was identified for the scoped layer.
+Rights remain pending. The admission policy grants no third-party rights and
+overrides no license terms. Additional findings, different destinations,
+other packages, other lanes, expired decisions and revoked or missing review
+block admission. The production index discloses the exact unresolved finding.
+
+Technical and observed Omega acceptance are required. The package admission
+decision binds the complete exception object digest in
+`release_decision.aura_beta_admission_sha256`. The independent production
+auditor reconstructs the decision and verifies the existing archive,
+retention and dependency requirements. The plan carries false publication
+authority. Source merge and release, Pages promotion and any other remote
+publication still require the exact separate owner authorization.

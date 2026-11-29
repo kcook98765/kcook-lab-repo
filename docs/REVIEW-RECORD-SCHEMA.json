@@ -88,7 +88,8 @@
         "initial-release-skin-alpha-v1",
         "aura-original-assets-alpha-v1",
         "aura-cast-fix-2.1.1-v1",
-        "incremental-alpha-successor-v1"
+        "aura-beta-branding-2.2.0-v1",
+      "incremental-alpha-successor-v1"
       ]
     },
     "approval_lanes": {
@@ -285,6 +286,7 @@
               "type": "string",
               "pattern": "^[0-9a-f]{64}$"
             },
+            "aura_beta_admission_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
             "successor_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
           },
           "required": [
@@ -678,9 +680,64 @@
       ],
       "additionalProperties": false
     },
+    "aura_beta_admission": {
+      "type": "object",
+      "required": ["policy_sha256", "independent_review"],
+      "properties": {
+        "policy_sha256": {"const": "cc75b6e95b59afa95f4ca7733b131793ae02564463f77f919910c3a56927168b"},
+        "independent_review": {
+          "oneOf": [
+            {"const": {"status": "pending"}},
+            {
+              "type": "object",
+              "required": ["status", "actor", "role", "recorded_at", "rationale", "evidence",
+                           "risk_ids", "rights_verified", "permissions_granted", "established_prohibition_identified"],
+              "properties": {
+                "status": {"enum": ["verified", "rejected", "revoked"]},
+                "actor": {"type": "string", "minLength": 1},
+                "role": {"const": "independent_reviewer"},
+                "recorded_at": {"type": "string", "format": "date-time"},
+                "rationale": {"type": "string", "minLength": 1},
+                "evidence": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+                "risk_ids": {"const": ["RIGHTS-BRANDING"]},
+                "rights_verified": {"const": false},
+                "permissions_granted": {"const": false},
+                "established_prohibition_identified": {"const": false}
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
     "incremental_alpha": {"$ref": "#/$defs/incrementalAlpha"}
   },
   "allOf": [
+    {
+      "if": {"required": ["approval_policy"], "properties": {"approval_policy": {"const": "aura-beta-branding-2.2.0-v1"}}},
+      "then": {
+        "required": ["schema_version", "aura_beta_admission"],
+        "properties": {
+          "schema_version": {"const": 5},
+          "source_repository": {"const": "https://github.com/kcook98765/skin.aura"},
+          "source_commit": {"const": "d858118c6fa28b01b49835eb097b8e631da7e52c"},
+          "package_sha256": {"const": "03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f"},
+          "runtime_files": {"minProperties": 1309, "maxProperties": 1309},
+          "approval_lanes": {"const": ["omega"]},
+          "rights_approved": {"const": false},
+          "rights_review": {"const": {"status": "pending"}},
+          "release_decision": {
+            "if": {"properties": {"status": {"const": "approved"}}},
+            "then": {"required": ["aura_beta_admission_sha256"], "properties": {"role": {"const": "owner"}}}
+          }
+        }
+      },
+      "else": {
+        "not": {"required": ["aura_beta_admission"]},
+        "properties": {"release_decision": {"not": {"required": ["aura_beta_admission_sha256"]}}}
+      }
+    },
     {
       "if": {"required": ["approval_policy"], "properties": {"approval_policy": {"const": "aura-cast-fix-2.1.1-v1"}}},
       "then": {
@@ -1019,6 +1076,7 @@
               "initial-release-skin-alpha-v1",
               "aura-original-assets-alpha-v1",
               "aura-cast-fix-2.1.1-v1",
+              "aura-beta-branding-2.2.0-v1",
               "incremental-alpha-successor-v1"
             ]
           },

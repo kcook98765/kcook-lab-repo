@@ -15,6 +15,7 @@ INITIAL_POLICY = 'unofficial-integration-initial-release-v1'
 SUCCESSOR_POLICY = 'incremental-alpha-successor-v1'
 SKIN_ALPHA_POLICY = 'initial-release-skin-alpha-v1'
 ORIGINAL_ASSETS_POLICY = 'aura-original-assets-alpha-v1'
+AURA_BETA_POLICY = 'aura-beta-branding-2.2.0-v1'
 DECISION_FIELDS = {'status', 'actor', 'role', 'recorded_at', 'rationale', 'evidence'}
 V2_FIELDS = {'approval_policy', 'approval_lanes', 'rights_review',
              'owner_acknowledgment', 'technical_release', 'release_decision',
@@ -777,6 +778,8 @@ def assess(record, lanes, package_identity=None, release_history=None, package_m
     require(type(version) is int and version in (1, 2, 3, 4, 5), 'unsupported schema_version')
     successor = version in (2, 3) and record.get('approval_policy') == SUCCESSOR_POLICY
     require(successor == ('incremental_alpha' in record), 'incremental evidence requires explicit successor policy')
+    beta_policy = version == 5 and record.get('approval_policy') == AURA_BETA_POLICY
+    require(beta_policy == ('aura_beta_admission' in record), 'Aura Beta evidence requires its exact policy')
     patch_policy = version == 5 and record.get('approval_policy') == 'aura-cast-fix-2.1.1-v1'
     require(patch_policy or 'aura_patch_admission' not in record, 'Aura patch evidence requires its exact policy')
     if patch_policy:
@@ -829,7 +832,7 @@ def assess(record, lanes, package_identity=None, release_history=None, package_m
     policy = record['approval_policy']
     require(successor or policy in ((UNOFFICIAL_POLICY, INITIAL_POLICY) if version == 3 else
                        (SKIN_ALPHA_POLICY,) if version == 4 else
-                       (ORIGINAL_ASSETS_POLICY,) if version == 5 else (POLICY,)), 'unsupported approval_policy')
+                       (ORIGINAL_ASSETS_POLICY, AURA_BETA_POLICY) if version == 5 else (POLICY,)), 'unsupported approval_policy')
     require(isinstance(record['approval_lanes'], list) and
             all(isinstance(lane, str) for lane in record['approval_lanes']) and
             len(record['approval_lanes']) == len(set(record['approval_lanes'])) and
@@ -838,6 +841,7 @@ def assess(record, lanes, package_identity=None, release_history=None, package_m
                           ('technical_release', ('approved', 'pending', 'rejected', 'revoked')),
                           ('release_decision', ('approved', 'pending', 'rejected', 'revoked'))]:
         extras = (('original_assets_admission_sha256', 'skin_alpha_evidence_sha256') if material_policy else
+                  ('aura_beta_admission_sha256',) if beta_policy else
                   ('runtime_exception_sha256',) if initial_policy else
                   ('successor_sha256',) if successor else
                   ('skin_alpha_evidence_sha256',) if skin_policy else ()) if key == 'release_decision' else ()
@@ -969,6 +973,13 @@ def assess(record, lanes, package_identity=None, release_history=None, package_m
                 material_rights_admission='owner_directed_exact_package_exception' if material_active else 'blocked',
                 third_party_permission_established=False, distribution_package_native_accepted=False,
                 accepted_technical_findings=record['original_assets_admission']['technical_findings'])
+    if beta_policy:
+        import aura_beta
+        alternative.update(aura_beta.evaluate(record, package_identity, lanes, utc_now()))
+        if alternative['aura_beta_policy_active']:
+            blockers = [b for b in blockers if b not in ('rights_approved', 'Unresolved risk: RIGHTS-BRANDING')]
+        else:
+            blockers.append('Exact Aura Beta policy missing independent review or current expiry')
     if successor or version in (3, 4, 5):
         alternative['package_distribution_eligible'] = not any(b != 'release_approved' for b in blockers)
     require(not record['release_approved'] or not blockers,

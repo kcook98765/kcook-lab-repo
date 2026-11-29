@@ -86,7 +86,27 @@ class OfficialOmega(unittest.TestCase):
             self.rejected('binding mismatch')
             self.bindings['skin.aura'][key] = old
         self.aura.remove(self.aura.find('extension'))
-        self.rejected('not Aura')
+        self.rejected('not the exact enrolled Aura skin')
+
+    def test_beta_enrollment_requires_exact_source_checksum_and_omega(self):
+        root = {
+            'version': '2.2.0',
+            'package_sha256': '03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f',
+            'source_commit': 'd858118c6fa28b01b49835eb097b8e631da7e52c',
+        }
+        self.aura.set('version', root['version'])
+        self.spec['roots']['skin.aura'] = root.copy()
+        self.bindings['skin.aura'].update({k: root[k] for k in ('package_sha256', 'source_commit')})
+        self.assertEqual(self.both()['roots']['skin.aura'], root)
+        self.rejected('Omega-only', lane='nexus')
+        for key in ('source_commit', 'package_sha256'):
+            with self.subTest(key=key):
+                wrong = '0'*len(root[key])
+                self.bindings['skin.aura'][key] = wrong
+                self.spec['roots']['skin.aura'][key] = wrong
+                self.rejected('invalid Aura artifact binding')
+                self.spec['roots']['skin.aura'][key] = root[key]
+                self.bindings['skin.aura'][key] = root[key]
 
     def test_closed_provider_origin_schema_and_root_enrollment(self):
         original = copy.deepcopy(self.spec)
