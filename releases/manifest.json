@@ -59,6 +59,11 @@
       "id": "script.channelsdvr.hub",
       "sha256": "bcf1f85a44b2428e676517757e76de8b348108045400a57618f2f5eec14bce42",
       "version": "0.2.0"
+    },
+    {
+      "id": "skin.aura",
+      "sha256": "03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f",
+      "version": "2.2.0"
     }
   ],
   "schema": 1
