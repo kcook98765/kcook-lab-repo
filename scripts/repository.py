@@ -23,6 +23,11 @@ ID = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)+\Z")
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+\Z")
 DENIED = {'.git', '.opencode', '.agents', 'tests', 'test', 'docs', 'tools',
           'node_modules', '.venv', 'venv', '__pycache__', 'reports', 'profile', 'profiles'}
+# Tessera's LoginScreen uses this stock runtime texture, not user profile data.
+# xbmc/xbmc a3a448d26b8d560a65655dab2cd122994dc4e146:
+# addons/skin.estuary/media/icons/profiles/profile-diffuse.png
+ESTUARY_PROFILE_TEXTURE = 'media/icons/profiles/profile-diffuse.png'
+ESTUARY_PROFILE_TEXTURE_SHA256 = '08a3c70ea19ed0fff9e64f53efd06452c94ff965f0eb02f671f6be932a2d4d08'
 MAX_ZIP_BYTES = 64_000_000
 MAX_ENTRIES = 10000
 MAX_RUNTIME_BYTES = 256_000_000
@@ -121,9 +126,11 @@ def safe_path(base, name, exists=True):
         require(result.is_file(), 'Missing file: ' + name)
     return result
 
-def runtime_name(name):
+def runtime_name(name, data=None):
     parts = PurePosixPath(name).parts
-    require(not any(x.lower() in DENIED or x.startswith('.') for x in parts), 'Development/hidden payload forbidden')
+    require(not any(x.lower() in DENIED or x.startswith('.') for x in parts) or
+            (name == ESTUARY_PROFILE_TEXTURE and data is not None and
+             sha(data) == ESTUARY_PROFILE_TEXTURE_SHA256), 'Development/hidden payload forbidden')
     require(not name.lower().endswith(('.pyc', '.pyo', '.log', '.toml', '.lock')) and
             PurePosixPath(name).name.lower() not in {'opencode.json', 'agents.md', 'development.md',
                 'contributing.md', 'requirements.txt', 'pyproject.toml', 'credentials.json', 'auth.json'},
@@ -176,7 +183,7 @@ def zip_bytes(files):
     with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for name, data in sorted(files.items()):
             safe_path(ROOT, name, exists=False)
-            runtime_name(name)
+            runtime_name(name, data)
             info = zipfile.ZipInfo(root.get('id') + '/' + name, (1980, 1, 1, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
@@ -196,6 +203,7 @@ def inspect_zip(blob, expected=None):
         inventory_paths([i.filename for i in infos])
         require(sum(i.file_size for i in infos) <= MAX_RUNTIME_BYTES, 'Uncompressed ZIP size limit exceeded')
         for info in infos:
+            require(info.orig_filename == info.filename, 'Noncanonical ZIP member name')
             require(not info.is_dir() and not info.flag_bits & 1, 'Directories/encryption not accepted')
             mode = info.external_attr >> 16
             require(not stat.S_ISLNK(mode) and (stat.S_IFMT(mode) in (0, stat.S_IFREG)), 'Non-regular ZIP entry')
@@ -204,8 +212,9 @@ def inspect_zip(blob, expected=None):
             require(len(parts) >= 2, 'Single add-on root required')
             roots.add(parts[0])
             name = '/'.join(parts[1:])
-            runtime_name(name)
-            files[name] = archive.read(info)
+            data = archive.read(info) if name == ESTUARY_PROFILE_TEXTURE else None
+            runtime_name(name, data)
+            files[name] = archive.read(info) if data is None else data
         require(archive.testzip() is None, 'CRC failure')
     manifest = manifest_files(files)
     require(roots == {manifest.get('id')}, 'ZIP root differs from manifest ID')

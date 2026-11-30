@@ -261,6 +261,19 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(self.call("review", "kodi-release-reviewer")["package_sha256"], lc.sha(blob))
         self.assertEqual(self.call("build", addon_subdir=".", runtime_files=list(runtime())), result)
 
+    def test_prepare_preserves_pinned_estuary_texture_from_acquired_source(self):
+        name = "media/icons/profiles/profile-diffuse.png"
+        data = b"synthetic stock texture"
+        self.gh.files[name] = data
+        self.gh.archive = source_archive(self.gh.files)
+        with (patch.object(repo, "ESTUARY_PROFILE_TEXTURE_SHA256", repo.sha(data)),
+              patch.object(audit_candidate, "ESTUARY_PROFILE_TEXTURE_SHA256", repo.sha(data))):
+            result = self.prepare(files=list(self.gh.files))
+            self.assertEqual(result["status"], "PASS")
+            receipt = json.loads((self.out / "preparation.json").read_text())
+            _, files = audit_candidate.archive_files((self.out / receipt["package"]).read_bytes())
+            self.assertEqual(files[name], data)
+
     def test_nested_root_and_development_code_stays_out(self):
         self.gh.files = {"nested/plugin.video.independent/" + n: b for n, b in runtime().items()}
         self.gh.files[".opencode/tools/attack.ts"] = b"throw Error('never load')"

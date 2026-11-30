@@ -520,9 +520,9 @@ class Store:
         files = {}
         prefix = "" if subdir == "." else subdir + "/"
         for name in runtime_files:
-            repo.runtime_name(name)
             require(prefix + name in source, "Runtime member unavailable in selected source")
             files[name] = source[prefix + name]
+            repo.runtime_name(name, files[name])
         selection = {"addon_subdir": subdir, "runtime_files": sorted(runtime_files)}
         if state["stage"] == "prepared":
             require(state["selection"] == selection, "Frozen runtime selection differs; enroll a new task")

@@ -18,6 +18,11 @@ import check_publication as publication
 import qualify as q
 
 
+ESTUARY_TEXTURE = 'media/icons/profiles/profile-diffuse.png'
+ESTUARY_DOUBLE = b'synthetic stock texture'
+ESTUARY_SHA256 = '08a3c70ea19ed0fff9e64f53efd06452c94ff965f0eb02f671f6be932a2d4d08'
+
+
 class IntakeTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -96,6 +101,48 @@ class IntakeTests(unittest.TestCase):
         for constant in ['MAX_ZIP_BYTES', 'MAX_ENTRIES', 'MAX_RUNTIME_BYTES']:
             with self.subTest(limit=constant), patch.object(r, constant, 1), self.assertRaisesRegex(ValueError, 'limit'):
                 r.inspect_zip(blob)
+
+    def allow_estuary_double(self):
+        for module in (r, audit):
+            self.assertEqual(module.ESTUARY_PROFILE_TEXTURE_SHA256, ESTUARY_SHA256)
+            pin = patch.object(module, 'ESTUARY_PROFILE_TEXTURE_SHA256', r.sha(ESTUARY_DOUBLE))
+            pin.start()
+            self.addCleanup(pin.stop)
+
+    def test_pinned_estuary_texture_passes_production_admission_audit_and_preflight(self):
+        self.allow_estuary_double()
+        self.admit({**self.files(), ESTUARY_TEXTURE: ESTUARY_DOUBLE})
+        r.build('production')
+        self.assertEqual(audit.audit('production')['status'], 'PASS')
+        plan = json.loads((self.root / 'dist/production/release-plan.json').read_text())
+        self.assertEqual(publication.site_audit(plan)['status'], 'PASS')
+
+    def test_estuary_texture_exception_rejects_other_profile_payloads_and_aliases(self):
+        self.allow_estuary_double()
+        for name, data, write_error, read_error in (
+            ('media/icons/profiles/session.png', ESTUARY_DOUBLE, 'Development/hidden', 'Development/hidden'),
+            (ESTUARY_TEXTURE, ESTUARY_DOUBLE + b' changed', 'Development/hidden', 'Development/hidden'),
+            (ESTUARY_TEXTURE.replace('/profiles/', '/Profiles/'), ESTUARY_DOUBLE,
+             'Development/hidden', 'Development/hidden'),
+            (ESTUARY_TEXTURE + '\0private', ESTUARY_DOUBLE, 'Unsafe relative path', 'Noncanonical ZIP member name'),
+        ):
+            with self.subTest(name=name, data=data):
+                with self.assertRaisesRegex(ValueError, write_error):
+                    r.zip_bytes({**self.files(), name: data})
+                # Build an otherwise canonical ZIP without the builder's checks.
+                # Insert NUL after writing since ZipInfo truncates names at NUL.
+                placeholder = name.replace('\0', '~')
+                out = io.BytesIO()
+                with zipfile.ZipFile(out, 'w') as z:
+                    for member, contents in sorted({**self.files(), placeholder: data}.items()):
+                        info = zipfile.ZipInfo('plugin.video.example/' + member)
+                        info.external_attr = 0o100644 << 16
+                        z.writestr(info, contents)
+                blob = out.getvalue().replace(placeholder.encode(), name.encode())
+                with self.assertRaisesRegex(ValueError, read_error):
+                    r.inspect_zip(blob)
+                with self.assertRaisesRegex(AssertionError, read_error):
+                    audit.archive_files(blob)
 
     def test_noncanonical_archive_is_still_rejected_by_independent_audit(self):
         self.admit(); r.build('production')
