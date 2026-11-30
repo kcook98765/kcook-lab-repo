@@ -64,6 +64,16 @@
       "id": "skin.aura",
       "sha256": "03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f",
       "version": "2.2.0"
+    },
+    {
+      "id": "script.tessera.layout",
+      "version": "0.8.7",
+      "sha256": "8bb5f993487f5eae1fcaf4201cbbcaa1ce0f20dad1b59895411f1e49550a22bf"
+    },
+    {
+      "id": "skin.tessera",
+      "version": "0.8.7",
+      "sha256": "8bf4c8e555b4ccae2707e31d70723aaade2f64aad1c3993dc83534bf42b24616"
     }
   ],
   "schema": 1

@@ -9,6 +9,8 @@ Historical 0.1.0 installer bytes and add-on releases are retained unchanged.
 See the [publication and rename record](docs/REBRANDING.md) for exact source/site
 identities, independent review, verification and remaining native limitations.
 
+## Repository installation
+
 Install entirely inside Kodi, using this HTTPS File manager source:
 
 ```text
@@ -22,13 +24,31 @@ https://kcook98765.github.io/kcook-lab-repo/
    approved installer shown there).
 4. After the installed notification, open **Install from repository → kcook-lab-repo**.
 5. Browse the normal Kodi categories and install the desired compatible add-on.
-   Omega publishes **Aura 2.2.0 BETA**, **Tastemade 0.1.0**, **Channels DVR Hub 0.2.0 ALPHA**
+   Omega publishes **Tessera 0.8.7 ALPHA**, **Aura 2.2.0 BETA**, **Tastemade 0.1.0**, **Channels DVR Hub 0.2.0 ALPHA**
    and **TV Guide Fullscreen 0.1.3 Beta**. Nexus offers the same TV Guide update.
    Existing Nexus and Omega users can update in place after Kodi refreshes the catalog.
    Matrix retains 0.1.1 while native qualification is blocked by an
    [unclassified startup fault](https://github.com/kcook98765/script.tvguide.fullscreen/issues/82).
    Piers contains the repository installer only. Historical packages are retained,
    disposable fixtures are not published, and catalog availability is not native acceptance.
+
+
+## Tessera 0.8.7 ALPHA
+
+**Your media, your mosaic**
+
+Tessera turns Kodi Home into an interactive media canvas for Kodi 21 Omega.
+Arrange and resize tiles, move them between pages, add media and actors from
+the library, and browse living and collection tiles with the remote. Use
+favourites, smart playlists, page templates and themes. Preview custom
+backgrounds and foreground icons, adjust their appearance independently,
+and cancel or undo edits.
+
+Open **Install from repository → kcook-lab-repo → Look and feel → Skin →
+Tessera**. Kodi installs **Tessera Home** automatically. See the
+[initial ALPHA notes](docs/releases/tessera-0.8.7-alpha.md) for qualification,
+limitations, upgrade guidance and source links. Report skin behavior in
+the [Tessera issue tracker](https://github.com/kcook98765/skin.tessera/issues).
 
 The root ZIP is a byte-identical copy of the canonical installer, with a
 SHA-256 sidecar. Ordinary add-ons are installed through **Install from repository**;

@@ -14,8 +14,8 @@
         "script.module.urllib3": "2.2.3"
       },
       "core_commit": "e12e66e019af29ba9d5f5a2614315b15a138b81a",
-      "expires_at": "2026-11-29T09:47:47Z",
-      "retrieved_at": "2026-11-22T09:47:47Z",
+      "expires_at": "2026-12-07T23:13:01Z",
+      "retrieved_at": "2026-11-30T23:13:01Z",
       "roots": {
         "script.tvguide.fullscreen": {
           "package_sha256": "76533fcb570cd813e2deb885c919b59eea21171c6ce344d5a40ef5d8fba287b9",
@@ -24,8 +24,8 @@
         }
       },
       "schema": 1,
-      "snapshot": "official/matrix-8473a49bffc6.xml",
-      "snapshot_sha256": "8473a49bffc64d461ed0fd20b7f28500759d257edfa8634d63cc5f4709565516",
+      "snapshot": "official/matrix-3501435d406f.xml",
+      "snapshot_sha256": "3501435d406fa12aac401f16ffe5d95bcdd0749222731af1accb61a2756bc0de",
       "source_url": "https://mirrors.kodi.tv/addons/matrix/addons.xml.gz"
     },
     "official_nexus": {
@@ -42,8 +42,8 @@
         "script.module.urllib3": "2.2.3"
       },
       "core_commit": "4b95737efaddf7c869736e539318f18433413ff1",
-      "expires_at": "2026-11-29T07:21:50Z",
-      "retrieved_at": "2026-11-22T07:21:50Z",
+      "expires_at": "2026-12-07T23:13:01Z",
+      "retrieved_at": "2026-11-30T23:13:01Z",
       "roots": {
         "script.tvguide.fullscreen": {
           "package_sha256": "b5d9e9e6a402a051f6b4e59b904973a87ff715bff5567abe1a75fb8acb7bc339",
@@ -52,8 +52,8 @@
         }
       },
       "schema": 1,
-      "snapshot": "official/nexus-32dc7aae6108.xml",
-      "snapshot_sha256": "32dc7aae6108c633a4ae788500b20ee043ef814af6a22967fdc1e891fc262aa6",
+      "snapshot": "official/nexus-4e074db0f451.xml",
+      "snapshot_sha256": "4e074db0f4515bc18fa291a02a80ae7925822e94452f0c9ff85102c87da91387",
       "source_url": "https://mirrors.kodi.tv/addons/nexus/addons.xml.gz"
     },
     "official_omega": {
@@ -201,6 +201,24 @@
       "review_record_sha256": "6e2ed8485484600427b04900a2884977c3e308b148e2d5f162393d39f06ae376",
       "sha256": "03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f",
       "zip": "aura-revised-03ff16d2131a/skin.aura-2.2.0.zip"
+    },
+    {
+      "zip": "script.tessera.layout-0.8.7.zip",
+      "sha256": "8bb5f993487f5eae1fcaf4201cbbcaa1ce0f20dad1b59895411f1e49550a22bf",
+      "review_record": "script.tessera.layout-0.8.7-omega-alpha-review.json",
+      "review_record_sha256": "ac3ef06a811457a73b3524d0b0baa05a755fb102b7e7b348e87dc93249350fca",
+      "lanes": [
+        "omega"
+      ]
+    },
+    {
+      "zip": "skin.tessera-0.8.7.zip",
+      "sha256": "8bf4c8e555b4ccae2707e31d70723aaade2f64aad1c3993dc83534bf42b24616",
+      "review_record": "skin.tessera-0.8.7-omega-alpha-review.json",
+      "review_record_sha256": "602d348dd72052ae5c3d0d6ba64340a735c5d6f0cc0735ccd21ef0dde1c76e55",
+      "lanes": [
+        "omega"
+      ]
     }
   ],
   "retained_installers": [

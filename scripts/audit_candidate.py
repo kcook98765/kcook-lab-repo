@@ -24,6 +24,11 @@ ID = re.compile(r'[a-z0-9]+(?:[._-][a-z0-9]+)+\Z')
 VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+\Z')
 DENIED = {'.git', '.opencode', '.agents', 'test', 'tests', 'docs', 'tools', 'reports',
           'node_modules', 'venv', '.venv', '__pycache__', 'profile', 'profiles'}
+# Tessera's LoginScreen references the byte-identical Estuary runtime texture.
+# xbmc/xbmc a3a448d26b8d560a65655dab2cd122994dc4e146:
+# addons/skin.estuary/media/icons/profiles/profile-diffuse.png
+ESTUARY_PROFILE_TEXTURE = 'media/icons/profiles/profile-diffuse.png'
+ESTUARY_PROFILE_TEXTURE_SHA256 = '08a3c70ea19ed0fff9e64f53efd06452c94ff965f0eb02f671f6be932a2d4d08'
 
 
 def digest(data):
@@ -138,6 +143,7 @@ def archive_files(blob):
         assert len(names) == len(folded) and sum(i.file_size for i in infos) <= 256_000_000
         roots = set(); files = {}
         for info in infos:
+            assert info.orig_filename == info.filename, 'Noncanonical ZIP member name'
             p = PurePosixPath(info.filename); path(ROOT, info.filename)
             assert len(p.parts) >= 2
             assert not any(parent.as_posix().casefold() in folded for parent in p.parents)
@@ -146,11 +152,14 @@ def archive_files(blob):
             mode = info.external_attr >> 16
             assert stat.S_ISREG(mode) and mode & 0o777 == 0o644
             roots.add(p.parts[0]); name = '/'.join(p.parts[1:])
-            assert not any(x.lower() in DENIED or x.startswith('.') for x in p.parts[1:])
+            data = z.read(info) if name == ESTUARY_PROFILE_TEXTURE else None
+            assert (not any(x.lower() in DENIED or x.startswith('.') for x in p.parts[1:]) or
+                    (data is not None and digest(data) == ESTUARY_PROFILE_TEXTURE_SHA256)), (
+                'Development/hidden payload forbidden')
             assert not name.lower().endswith(('.pyc', '.pyo', '.log', '.toml', '.lock'))
             assert p.name.lower() not in {'agents.md', 'development.md', 'contributing.md',
                 'opencode.json', 'requirements.txt', 'pyproject.toml', 'credentials.json', 'auth.json'}
-            files[name] = z.read(info)
+            files[name] = z.read(info) if data is None else data
         assert z.testzip() is None
     manifest = xml(files['addon.xml'])
     assert manifest.tag == 'addon' and ID.fullmatch(manifest.get('id', ''))
