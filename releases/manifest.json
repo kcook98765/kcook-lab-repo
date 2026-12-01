@@ -74,6 +74,11 @@
       "id": "skin.tessera",
       "version": "0.8.7",
       "sha256": "8bf4c8e555b4ccae2707e31d70723aaade2f64aad1c3993dc83534bf42b24616"
+    },
+    {
+      "id": "script.tessera.home",
+      "version": "0.1.9",
+      "sha256": "c4a274d9d02427282d9e5ad0f44c339e2aa0ea80da4b006ec5b4cfeb7e31984b"
     }
   ],
   "schema": 1

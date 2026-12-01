@@ -219,6 +219,15 @@
       "lanes": [
         "omega"
       ]
+    },
+    {
+      "zip": "script.tessera.home-0.1.9.zip",
+      "sha256": "c4a274d9d02427282d9e5ad0f44c339e2aa0ea80da4b006ec5b4cfeb7e31984b",
+      "review_record": "tessera-home-0.1.9-omega-alpha-review.json",
+      "review_record_sha256": "9bbc8d0d9a558628f54f43e95a46ead8a5f09c416fb1e1c463bba1b899512513",
+      "lanes": [
+        "omega"
+      ]
     }
   ],
   "retained_installers": [
