@@ -176,7 +176,7 @@ not performed by local qualification and remain unverified.
   changing its bytes, linking it as current, or inventing review decisions.
 - No release-ledger entry for 0.1.1 is added merely by preparing a local proposal.
 
-## Current evidence boundaries
+## Evidence boundaries at the preparation checkpoint
 
 The exact Tastemade ZIP and private review record listed in
 `config/production.json` are restored and locally verified. Production generation
@@ -189,8 +189,8 @@ Current machine outputs are under ignored `reports/rebranding-resume/`; the earl
 
 No source push, release upload, Pages settings change or site deployment is
 authorized by this preparation. A GitHub rename alone does not deploy the new
-installer or prove public HTTPS delivery. The renamed endpoint and installer
-have not received native acceptance.
+installer or prove public HTTPS delivery. At this checkpoint, the renamed endpoint and installer had not received
+native acceptance. See the [later native installation and update records](NATIVE-ACCEPTANCE.md#native-evidence-for-the-renamed-public-repository).
 
 ## Intentional historical names
 

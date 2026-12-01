@@ -1,8 +1,8 @@
-# Tessera 0.8.7 ALPHA for Kodi 21 Omega
+# Tessera Skin 0.8.7 ALPHA for Kodi 21 Omega
 
 **Your media, your mosaic**
 
-Tessera turns Kodi Home into an interactive media canvas. This is the first
+Tessera Skin (`skin.tessera`) turns Kodi Home into an interactive media canvas. This is the first
 experimental ALPHA for Kodi 21 Omega. Kodi displays the numeric version 0.8.7.
 
 ## What you can do
@@ -20,7 +20,7 @@ experimental ALPHA for Kodi 21 Omega. Kodi displays the numeric version 0.8.7.
 2. [Install or update kcook-lab-repo](../../README.md#repository-installation)
    and refresh its catalog if needed.
 3. Choose **Install from repository → kcook-lab-repo → Look and feel → Skin →
-   Tessera**. Kodi installs the matching Tessera Home companion automatically.
+   Tessera**. Kodi installs Tessera Skin Companion (`script.tessera.layout`) automatically. Kodi displays the companion as **Tessera Home**.
 4. Activate Tessera under **Settings → Interface → Skin**. When upgrading from
    an older Tessera build, switch to Estuary before installing and reselect
    Tessera afterwards. Existing layouts and imported artwork are kept.
@@ -29,7 +29,18 @@ If you need to stop using Tessera, switch to Estuary. To restore an earlier
 layout, close Kodi first and restore the profile backup. Reinstalling earlier
 add-on code is a separate step.
 
-## Known limitations
+For a manual installation, use the versioned install ZIPs and checksums in
+the [0.8.7 ALPHA release](https://github.com/kcook98765/kcook-lab-repo/releases/tag/tessera-omega-0.8.7-alpha).
+Install the companion first. The [standalone Tessera Home](https://github.com/kcook98765/script.tessera.home)
+add-on (`script.tessera.home`) is the alternative for users who want to keep
+their chosen skin.
+
+## Qualification and limitations
+
+The exact published pair passed a clean install from the live repository and
+a cold-start and layout-persistence check on managed Linux Kodi 21.3. In the
+separate staged upgrade from 0.8.5, the layout and imported artwork were
+preserved. [Native qualification](https://github.com/kcook98765/kcook-lab-repo/issues/18#issuecomment-7295277635)
 
 - Native qualification covers Linux Kodi 21.3 Omega. Android TV, NVIDIA Shield
   and physical remotes remain untested. Kodi 22 Piers has only static checks
