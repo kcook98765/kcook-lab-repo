@@ -25,13 +25,17 @@ https://kcook98765.github.io/kcook-lab-repo/
 4. After the installed notification, open **Install from repository → kcook-lab-repo**.
 5. Browse the normal Kodi categories and install the desired compatible add-on.
    Omega publishes **Tessera 0.8.7 ALPHA**, **Aura 2.2.0 BETA**, **Tastemade 0.1.0**, **Channels DVR Hub 0.2.0 ALPHA**
-   and **TV Guide Fullscreen 0.1.3 Beta**. Nexus offers the same TV Guide update.
+   and **TV Guide Fullscreen 0.1.3 Beta**, plus **Tessera Home 0.1.9 ALPHA** in Program add-ons. Nexus offers the same TV Guide update.
    Existing Nexus and Omega users can update in place after Kodi refreshes the catalog.
    Matrix retains 0.1.1 while native qualification is blocked by an
    [unclassified startup fault](https://github.com/kcook98765/script.tvguide.fullscreen/issues/82).
    Piers contains the repository installer only. Historical packages are retained,
    disposable fixtures are not published, and catalog availability is not native acceptance.
 
+
+## Tessera Home 0.1.9 ALPHA
+
+**Your media, your mosaic.** Tessera Home is a standalone, customizable tile canvas for Kodi 21 Omega. Open **Install from repository → kcook-lab-repo → Program add-ons → Tessera Home** and select version **0.1.9** (`script.tessera.home`). Launch it from Program add-ons, Favourites or a compatible custom skin shortcut. [Source and user guide](https://github.com/kcook98765/script.tessera.home) · [Qualified compatibility](https://github.com/kcook98765/script.tessera.home/blob/main/docs/COMPATIBILITY.md)
 
 ## Tessera 0.8.7 ALPHA
 
