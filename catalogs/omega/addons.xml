@@ -91,6 +91,44 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
       <news>0.2.0 ALPHA owner-review candidate: Modernized Hub navigation, full-screen Guide, recording categories, unified DVR and Search, startup and browsing preferences, and native playback presentation options. Real live TV acceptance and compact Now Playing controls remain pending.</news>
     </extension>
   </addon>
+  <addon id="script.tessera.home" name="Tessera Home" version="0.1.9" provider-name="Tessera contributors">
+    <requires>
+      <import addon="xbmc.python" version="3.0.1" />
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+      <provides>executable</provides>
+    </extension>
+    <extension point="kodi.context.item">
+      <menu id="kodi.core.main">
+        <item library="add_to_tessera.py">
+          <label>Add to Tessera</label>
+          <visible>![String.IsEqual(Control.GetLabel(9846),skin.tessera) + System.AddonIsEnabled(script.tessera.layout) + !System.AddonIsEnabled(script.mosaic.layout)] + String.IsEqual(Window(home).Property(script.tessera.home.ContextMoviesReady),true) + Window.IsActive(videos) + Container.Content(movies) + String.StartsWith(Container.FolderPath,videodb://movies/) + Integer.IsGreater(ListItem.DBID,0) + String.IsEmpty(Container.PluginName) + String.IsEqual(ListItem.DBType,movie)</visible>
+        </item>
+        <item library="add_to_standalone.py">
+          <label>Add to Tessera Home (standalone)</label>
+          <visible>[String.IsEqual(Control.GetLabel(9846),skin.tessera) + System.AddonIsEnabled(script.tessera.layout) + !System.AddonIsEnabled(script.mosaic.layout)] + String.IsEqual(Window(home).Property(script.tessera.home.ContextMoviesReady),true) + Window.IsActive(videos) + Container.Content(movies) + String.StartsWith(Container.FolderPath,videodb://movies/) + Integer.IsGreater(ListItem.DBID,0) + String.IsEmpty(Container.PluginName) + String.IsEqual(ListItem.DBType,movie)</visible>
+        </item>
+      </menu>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="en_GB">A customizable tile canvas for Kodi (ALPHA)</summary>
+      <description lang="en_GB">Your media, your mosaic.
+
+Open Tessera Home from Program add-ons without switching skins. Arrange media, shortcuts and artwork across pages with a directional remote. Move and resize tiles, or add a movie from the native library during a Movies visit opened from the canvas. This ALPHA targets Kodi 21.3 (Omega).</description>
+      <news>ALPHA 0.1.9 uses the canonical archive format for kcook-lab-repo on Kodi 21 Omega.</news>
+      <platform>all</platform>
+      <license>GPL-2.0-only for code; CC BY-SA 4.0 for brand artwork</license>
+      <source>https://github.com/kcook98765/script.tessera.home</source>
+      <website>https://github.com/kcook98765/script.tessera.home</website>
+      <assets>
+        <icon>resources/branding/icon.png</icon>
+        <fanart>resources/fanart.jpg</fanart>
+        <screenshot>resources/screenshots/01-home-canvas.png</screenshot>
+        <screenshot>resources/screenshots/02-cinema-showcase.png</screenshot>
+        <screenshot>resources/screenshots/03-add-to-tessera.png</screenshot>
+      </assets>
+    </extension>
+  </addon>
   <addon id="script.tessera.layout" name="Tessera Home" version="0.8.7" provider-name="Tessera contributors">
     <requires>
       <import addon="xbmc.python" version="3.0.1" />
