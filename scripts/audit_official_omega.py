@@ -36,6 +36,9 @@ TVGUIDE_012 = {'version': '0.1.2',
 TVGUIDE_013 = {'version': '0.1.3',
                'source_commit': '079b1cff0e5385c2a5f79ec288519a737ac5add0',
                'package_sha256': 'b5d9e9e6a402a051f6b4e59b904973a87ff715bff5567abe1a75fb8acb7bc339'}
+TVGUIDE_014 = {'version': '0.1.4',
+               'source_commit': '82d2710eac1d76a056cdf829981650bfb6e2839c',
+               'package_sha256': 'e22a4e4dfc3634a271b3945dc1a6f07a55c50f86e0699054f0e107411c8c292e'}
 
 
 def check(value, message):
@@ -147,7 +150,7 @@ def resolve(manifests, builtins, external_dependencies, incoming_root, lane, bin
               isinstance(bind['package_sha256'], str) and re.fullmatch('[0-9a-f]{64}', bind['package_sha256']) and
               isinstance(bind['source_commit'], str) and re.fullmatch('[0-9a-f]{40}', bind['source_commit']), 'invalid Aura artifact binding')
     if TVGUIDE in data['roots']:
-        check(data['roots'][TVGUIDE] in (TV_ENROLLED, TVGUIDE_012, TVGUIDE_013), 'only exact frozen TV Guide beta is enrolled')
+        check(data['roots'][TVGUIDE] in (TV_ENROLLED, TVGUIDE_012, TVGUIDE_013, TVGUIDE_014), 'only exact frozen TV Guide beta is enrolled')
     raw = file_bytes(incoming_root, data['snapshot'])
     check(hashlib.sha256(raw).hexdigest() == data['snapshot_sha256'], 'snapshot checksum mismatch')
     check(b'\0' not in raw, 'only UTF-8 snapshot XML is accepted')

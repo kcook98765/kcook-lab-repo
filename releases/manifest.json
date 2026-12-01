@@ -46,6 +46,11 @@
       "version": "0.1.3"
     },
     {
+      "id": "script.tvguide.fullscreen",
+      "sha256": "e22a4e4dfc3634a271b3945dc1a6f07a55c50f86e0699054f0e107411c8c292e",
+      "version": "0.1.4"
+    },
+    {
       "id": "script.channelsdvr.hub",
       "sha256": "5b17b883933718397fded0616dc2c0aa599a86481f30d53cd030b4f57a980403",
       "version": "0.1.3"

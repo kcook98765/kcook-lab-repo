@@ -121,14 +121,23 @@ class TVGuideLanes(unittest.TestCase):
             spec['roots'][TV]['source_commit'] = release['source_commit']
 
     def test_exact_013_enrollment_is_nexus_omega_only_and_rejects_rebinding(self):
-        release = {
+        self.assert_successor_scope({
             'version': '0.1.3',
             'source_commit': '079b1cff0e5385c2a5f79ec288519a737ac5add0',
             'package_sha256': 'b5d9e9e6a402a051f6b4e59b904973a87ff715bff5567abe1a75fb8acb7bc339',
-        }
+        })
+
+    def test_exact_014_enrollment_is_nexus_omega_only_and_rejects_rebinding(self):
+        self.assert_successor_scope({
+            'version': '0.1.4',
+            'source_commit': '82d2710eac1d76a056cdf829981650bfb6e2839c',
+            'package_sha256': 'e22a4e4dfc3634a271b3945dc1a6f07a55c50f86e0699054f0e107411c8c292e',
+        })
+
+    def assert_successor_scope(self, release):
         original = copy.deepcopy(self.bindings[TV])
         previous = {lane: self.direct(pair[0], lane) for lane, pair in PAIRS.items()}
-        self.roots[TV].set('version', '0.1.3')
+        self.roots[TV].set('version', release['version'])
         self.bindings[TV] = {**original, **{k: release[k] for k in ('package_sha256', 'source_commit')}}
         for lane, pair in PAIRS.items():
             spec = self.specs['official_' + lane]
