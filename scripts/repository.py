@@ -661,6 +661,7 @@ def build(profile):
             write_output(bootstrap, item['blob'], immutable=True)
             write_output(Path(str(bootstrap)+'.sha256'), checksum, immutable=True)
     catalogs = {}
+    public_entries = []
     for lane, settings in config['lanes'].items():
         selected = [(item,m,f) for item,m,f in parsed if lane in item['lanes']]
         require(len({m.get('id') for _,m,_ in selected}) == len(selected), 'Multiple current versions in one lane')
@@ -671,6 +672,12 @@ def build(profile):
         catalog = ET.Element('addons')
         for item,m,files in sorted(selected,key=lambda v:v[1].get('id')):
             catalog.append(copy.deepcopy(m))
+            if profile == 'production' and m.get('id') != config['addon_id']:
+                metadata = m.find("extension[@point='xbmc.addon.metadata']")
+                summary = metadata.findtext("summary[@lang='en_GB']") or metadata.findtext('summary', '')
+                public_entries.append((lane, m.get('id'), m.get('version'), m.get('name'), summary,
+                    [(e.get('point'), e.findtext('provides', '')) for e in m.findall('extension')],
+                    item['provenance']['source_repository']))
             for asset in m.findall("extension[@point='xbmc.addon.metadata']/assets/*"):
                 target = feedroot/'artwork'/lane/m.get('id')/asset.text
                 write_output(target, files[asset.text])
@@ -711,17 +718,13 @@ def build(profile):
         page = ('<!doctype html><title>Private Kodi candidate</title>'
                 '<p>Not approved for release. Native acceptance and rights must be resolved.</p><ul>'+links+'</ul>\n')
     else:
-        page = ('<!doctype html><html lang="en"><meta charset="utf-8">'
-                '<meta name="viewport" content="width=device-width, initial-scale=1">'
-                '<title>kcook-lab-repo</title><h1>kcook-lab-repo</h1>'
-                '<p>Add this HTTPS source in Kodi File manager and name it kcook-lab-repo. '
-                'Use Install from zip file to select the repository installer below. '
-                'Then use Install from repository to browse compatible add-ons by category.</p><ul>'+links+'</ul>'
-                '<p>Each ZIP has a SHA-256 sidecar at the same URL plus .sha256.</p>'
-                '<p><a href="https://github.com/'+config['github_repository']+'">'
-                'Source, architecture and release procedures</a></p></html>\n')
-    if notices:
-        page = page.replace('</html>', notices+'</html>') if '</html>' in page else page+notices
+        # Keep the renderer in the pinned auditor so the auditor never has to
+        # import the builder; it still reconstructs all rendering inputs itself.
+        from audit_candidate import render_public_index
+        page = render_public_index(config['base_url'], config['github_repository'], filename,
+                                   config['lanes'], public_entries, notices)
+    if profile != 'production':
+        page += notices
     write_output(site/'index.html', page.encode())
     site_files = {p.relative_to(site).as_posix():sha(p.read_bytes()) for p in sorted(site.rglob('*')) if p.is_file()}
     release_assets = {p.name:sha(p.read_bytes()) for p in sorted((output/'release-assets').iterdir()) if p.is_file()}

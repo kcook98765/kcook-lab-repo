@@ -13,7 +13,7 @@ including the root bootstrap and retained installers. See
 No old-URL migration service is requested or claimed.
 
 ```
-index.html                         # current installer link only
+index.html                         # public landing page and Kodi bootstrap listing
 repository.ai.kodi-0.1.1.zip[.sha256] # current byte-identical bootstrap copy
 repository.ai.kodi-0.1.0.zip[.sha256] # unchanged retained predecessor
 .nojekyll
@@ -34,10 +34,12 @@ installer anchor uses a relative filename with exactly matching text:
 
 Keep anchors attribute-free for Matrix, with double quotes and trailing markup.
 Kodi parses the response as a directory listing; browser visibility alone proves
-nothing. The full root HTML retains required package disclosures but offers no
+nothing. Only the installer anchor matches. The checksum link uses a human-readable
+label rather than its filename. The page lists current catalog entries and keeps
+all required disclosures, including historical ones, below them. It offers no
 ordinary add-on ZIP downloads. No JavaScript, authentication or server autoindex
-is needed. See README for the native installation steps and NATIVE-ACCEPTANCE.md
-for the source-derived parser checks and remaining native tests.
+is needed. See README for installation steps and NATIVE-ACCEPTANCE.md for the
+source-derived parser checks and remaining native tests.
 
 The builder derives the current installer link from repository configuration.
 For every retained installer version it copies the canonical ZIP and SHA-256
