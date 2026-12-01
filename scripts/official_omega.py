@@ -43,6 +43,9 @@ TVGUIDE_012 = {'version': '0.1.2',
 TVGUIDE_013 = {'version': '0.1.3',
                'source_commit': '079b1cff0e5385c2a5f79ec288519a737ac5add0',
                'package_sha256': 'b5d9e9e6a402a051f6b4e59b904973a87ff715bff5567abe1a75fb8acb7bc339'}
+TVGUIDE_014 = {'version': '0.1.4',
+               'source_commit': '82d2710eac1d76a056cdf829981650bfb6e2839c',
+               'package_sha256': 'e22a4e4dfc3634a271b3945dc1a6f07a55c50f86e0699054f0e107411c8c292e'}
 
 
 def require(ok, reason):
@@ -169,7 +172,7 @@ def resolve(manifests, builtins, external_dependencies, incoming_root, lane, bin
                 isinstance(binding['package_sha256'], str) and HEX.fullmatch(binding['package_sha256']) and
                 isinstance(binding['source_commit'], str) and re.fullmatch(r'[0-9a-f]{40}', binding['source_commit']), 'invalid Aura artifact binding')
     if TVGUIDE in spec['roots']:
-        require(spec['roots'][TVGUIDE] in (TV_BINDING, TVGUIDE_012, TVGUIDE_013), 'only exact frozen TV Guide beta is enrolled')
+        require(spec['roots'][TVGUIDE] in (TV_BINDING, TVGUIDE_012, TVGUIDE_013, TVGUIDE_014), 'only exact frozen TV Guide beta is enrolled')
     raw = _read_snapshot(incoming_root, spec['snapshot'])
     require(hashlib.sha256(raw).hexdigest() == spec['snapshot_sha256'], 'snapshot checksum mismatch')
     require(b'\0' not in raw, 'only UTF-8 snapshot XML is accepted')

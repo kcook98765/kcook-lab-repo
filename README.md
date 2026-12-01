@@ -37,7 +37,7 @@ and the feed also retain historical packages.
 
 | Add-on | Kodi category | Matrix 19 | Nexus 20 | Omega 21 | Piers 22 |
 | --- | --- | --- | --- | --- | --- |
-| [TV Guide Fullscreen](https://github.com/kcook98765/script.tvguide.fullscreen) (`script.tvguide.fullscreen`) | Program add-ons | 0.1.1 BETA | 0.1.3 BETA | 0.1.3 BETA | — |
+| [TV Guide Fullscreen](https://github.com/kcook98765/script.tvguide.fullscreen) (`script.tvguide.fullscreen`) | Program add-ons | 0.1.1 BETA | 0.1.4 BETA | 0.1.4 BETA | — |
 | [Tessera Home](https://github.com/kcook98765/script.tessera.home) (`script.tessera.home`) | Program add-ons | — | — | 0.1.9 ALPHA | — |
 | [Tessera Skin](https://github.com/kcook98765/skin.tessera) (`skin.tessera`, shown as **Tessera**) | Look and feel → Skin | — | — | 0.8.7 ALPHA | — |
 | [Tessera Skin Companion](https://github.com/kcook98765/script.tessera.layout) (`script.tessera.layout`) | Program add-ons, installed with Tessera Skin | — | — | 0.8.7 ALPHA | — |
