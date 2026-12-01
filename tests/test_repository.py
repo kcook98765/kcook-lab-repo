@@ -95,6 +95,19 @@ class BoundaryTests(unittest.TestCase):
             with patch.object(r,'ROOT',root),self.assertRaisesRegex(ValueError,'Historical'):r.production_packages({})
 
 class PublicationTests(unittest.TestCase):
+    def test_tessera_retirement_keeps_the_archives_and_hub_only_on_omega(self):
+        inputs = json.loads((r.ROOT / 'config/production.json').read_text())['packages']
+        ledger = json.loads((r.ROOT / 'releases/manifest.json').read_text())['packages']
+        pins = {(row['id'], row['version']): row['sha256'] for row in ledger}
+        for addon in ('skin.tessera', 'script.tessera.layout'):
+            retired = [row for row in inputs if row['zip'].startswith(addon + '-')]
+            self.assertTrue(retired, addon)
+            self.assertTrue(all(row['lanes'] == [] for row in retired), addon)
+            archive, = (row for row in retired if row['zip'] == f'{addon}-0.8.7.zip')
+            self.assertEqual(archive['sha256'], pins[addon, '0.8.7'])
+        active, = (row for row in inputs if row['zip'].startswith('script.tessera.home-') and row['lanes'])
+        self.assertEqual(active['lanes'], ['omega'])
+
     def test_rebrand_preserves_kodi_id_and_uses_new_origin(self):
         config = r.load_config()
         self.assertEqual(config['github_repository'], 'kcook98765/kcook-lab-repo')

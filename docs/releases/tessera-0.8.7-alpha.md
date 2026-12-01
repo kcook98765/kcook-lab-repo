@@ -1,5 +1,11 @@
 # Tessera Skin 0.8.7 ALPHA for Kodi 21 Omega
 
+**Historical release.** The original Tessera skin and its companion are no longer
+maintained and have been removed from the active repository catalog. The
+original release notes below document distribution at the time of release.
+For current installation instructions, see
+[Tessera Hub](https://github.com/kcook98765/script.tessera.home).
+
 **Your media, your mosaic**
 
 Tessera Skin (`skin.tessera`) turns Kodi Home into an interactive media canvas. This is the first

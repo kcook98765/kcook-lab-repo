@@ -212,26 +212,29 @@
     {
       "zip": "script.tessera.layout-0.8.7.zip",
       "sha256": "8bb5f993487f5eae1fcaf4201cbbcaa1ce0f20dad1b59895411f1e49550a22bf",
-      "review_record": "script.tessera.layout-0.8.7-omega-alpha-review.json",
-      "review_record_sha256": "ac3ef06a811457a73b3524d0b0baa05a755fb102b7e7b348e87dc93249350fca",
-      "lanes": [
-        "omega"
-      ]
+      "review_record": "script.tessera.layout-0.8.7-010-retained-review.json",
+      "review_record_sha256": "0f2ad533a9a42a2a702fad31d00042f0a4a29e898d14121229939c5a19f7d5ca",
+      "lanes": []
     },
     {
       "zip": "skin.tessera-0.8.7.zip",
       "sha256": "8bf4c8e555b4ccae2707e31d70723aaade2f64aad1c3993dc83534bf42b24616",
-      "review_record": "skin.tessera-0.8.7-omega-alpha-review.json",
-      "review_record_sha256": "602d348dd72052ae5c3d0d6ba64340a735c5d6f0cc0735ccd21ef0dde1c76e55",
-      "lanes": [
-        "omega"
-      ]
+      "review_record": "skin.tessera-0.8.7-010-retained-review.json",
+      "review_record_sha256": "63ee24dd304eac103b8f0302799a55b9f7c4586569a53dd96e88738e6aa3a3ea",
+      "lanes": []
     },
     {
       "zip": "script.tessera.home-0.1.9.zip",
       "sha256": "c4a274d9d02427282d9e5ad0f44c339e2aa0ea80da4b006ec5b4cfeb7e31984b",
-      "review_record": "tessera-home-0.1.9-omega-alpha-review.json",
-      "review_record_sha256": "9bbc8d0d9a558628f54f43e95a46ead8a5f09c416fb1e1c463bba1b899512513",
+      "review_record": "script.tessera.home-0.1.9-010-retained-review.json",
+      "review_record_sha256": "c7c23a1edc4e49bc36fa8c31addd16cae16a884e85eec9bc421fe17df559c653",
+      "lanes": []
+    },
+    {
+      "zip": "script.tessera.home-0.1.10.zip",
+      "sha256": "7cb6e733abe91b1dff21f12acd3283a8ebbbe5a55f9f7cd1447e0240eaf6626b",
+      "review_record": "tessera-hub-0.1.10-omega-alpha-review.json",
+      "review_record_sha256": "e3c70b147ae7f6c9d22f1ece3cb8507fbfdf23878df28fe15a9a19e1cea383a2",
       "lanes": [
         "omega"
       ]

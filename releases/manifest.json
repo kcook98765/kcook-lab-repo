@@ -84,6 +84,11 @@
       "id": "script.tessera.home",
       "version": "0.1.9",
       "sha256": "c4a274d9d02427282d9e5ad0f44c339e2aa0ea80da4b006ec5b4cfeb7e31984b"
+    },
+    {
+      "id": "script.tessera.home",
+      "version": "0.1.10",
+      "sha256": "7cb6e733abe91b1dff21f12acd3283a8ebbbe5a55f9f7cd1447e0240eaf6626b"
     }
   ],
   "schema": 1
