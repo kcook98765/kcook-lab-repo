@@ -24,6 +24,10 @@ ID = re.compile(r'[a-z0-9]+(?:[._-][a-z0-9]+)+\Z')
 VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+\Z')
 DENIED = {'.git', '.opencode', '.agents', 'test', 'tests', 'docs', 'tools', 'reports',
           'node_modules', 'venv', '.venv', '__pycache__', 'profile', 'profiles'}
+# Already-published manifests point to these upstream discussions for provenance.
+HISTORICAL_FORUM_THREADS = {'282157', '328558'}
+KODI_FORUM_THREAD = re.compile(r'https://forum\.kodi\.tv/showthread\.php\?tid=([0-9]+)')
+
 # Tessera's LoginScreen references the byte-identical Estuary runtime texture.
 # xbmc/xbmc a3a448d26b8d560a65655dab2cd122994dc4e146:
 # addons/skin.estuary/media/icons/profiles/profile-diffuse.png
@@ -68,7 +72,7 @@ def render_public_index(base_url, github_repository, filename, lanes, entries, n
     # One card per project and install route; if a later version changes the
     # bound source or route, keep the corresponding lane links unambiguous.
     groups = {}
-    for lane, aid, ver, name, summary, extensions, source in entries:
+    for lane, aid, ver, name, summary, extensions, source, forum in entries:
         points = {point for point, _ in extensions}
         if 'xbmc.gui.skin' in points:
             route = 'Look and feel → Skin'
@@ -80,15 +84,22 @@ def render_public_index(base_url, github_repository, filename, lanes, entries, n
         else:
             route = ''
         versions = groups.setdefault((aid, source, route), {})
-        versions.setdefault(ver, (name, summary, set()))[2].add(lane)
+        versions.setdefault(ver, (name, summary, forum, set()))[3].add(lane)
 
     cards = []
     for (aid, source, route), versions in groups.items():
         ordered = sorted(versions, key=lambda ver: tuple(map(int, ver.split('.'))), reverse=True)
-        name, summary, _ = versions[ordered[0]]
+        # Use the newest active version on this card, even if an older
+        # active or retained version contains a forum URL.
+        name, summary, forum, _ = versions[ordered[0]]
+        thread = KODI_FORUM_THREAD.fullmatch(forum)
+        forum_link = ''
+        if thread and thread[1] not in HISTORICAL_FORUM_THREADS:
+            forum_link = (f'<a href="{escape(forum)}" aria-label="Kodi Forum for {escape(name)}">'
+                          'Kodi Forum</a> · ')
         availability = []
         for ver in ordered:
-            supported = ', '.join(label[lane] for lane in lane_order if lane in versions[ver][2])
+            supported = ', '.join(label[lane] for lane in lane_order if lane in versions[ver][3])
             release = ' '.join(filter(None, (ver, status.get((aid, ver)))))
             availability.append(f'<li>Kodi {escape(supported)} · {escape(release)}</li>')
         # A markup label can never be mistaken for a directory entry, even
@@ -99,8 +110,9 @@ def render_public_index(base_url, github_repository, filename, lanes, entries, n
                 + ('<p>The only maintained Tessera product.</p>' if aid == 'script.tessera.home' else '')
                 + (f'<p class="route">{escape(route)}</p>' if route else '')
                 + '<ul class="versions" role="list">' + ''.join(availability) + '</ul>'
-                + f'<p class="project-support"><a href="{issues}" aria-label="Support for {escape(name)}">'
-                  'Support</a></p></li>')
+                + f'<p class="project-support">{forum_link}'
+                  f'<a href="{issues}" aria-label="GitHub Issues for {escape(name)}">'
+                  'GitHub Issues</a></p></li>')
         cards.append((name.casefold(), aid, source, route, card))
     listing = ('<ul class="cards" role="list">' + '\n'.join(card[-1] for card in sorted(cards)) + '</ul>'
                if cards else '<p>No add-ons are currently listed.</p>')
@@ -1140,7 +1152,7 @@ def audit(profile='fixture'):
                 summary = metadata.findtext("summary[@lang='en_GB']") or metadata.findtext('summary', '')
                 public_entries.append((lane, *key, manifest.get('name'), summary,
                     [(e.get('point'), e.findtext('provides', '')) for e in manifest.findall('extension')],
-                    expected[key]['provenance']['source_repository']))
+                    expected[key]['provenance']['source_repository'], metadata.findtext('forum', '').strip()))
             for asset in m.findall("extension[@point='xbmc.addon.metadata']/assets/*"):
                 relative_asset = prefix+f'artwork/{lane}/{m.get("id")}/{asset.text}'
                 assert path(site, relative_asset).read_bytes() == files[asset.text]

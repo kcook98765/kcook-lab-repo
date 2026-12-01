@@ -175,9 +175,16 @@ class PublicLandingTests(unittest.TestCase):
         summary = 'Browse A & B'
         manifest.set('name', name)
         manifest.find("extension[@point='xbmc.addon.metadata']/summary").text = summary
+        forum = ET.SubElement(manifest.find("extension[@point='xbmc.addon.metadata']"), 'forum')
+        forum.text = 'https://forum.kodi.tv/showthread.php?tid=328558'
         files['addon.xml'] = r.xml_bytes(manifest)
         self.admit(files, lanes=['matrix'])
+        active_forum = 'https://forum.kodi.tv/showthread.php?tid=123456'
+        forum.text = active_forum
+        files['addon.xml'] = r.xml_bytes(manifest)
         self.admit(files, lanes=['nexus', 'omega'], ver='1.1.0')
+        forum.text = 'https://forum.kodi.tv/showthread.php?tid=234567'
+        files['addon.xml'] = r.xml_bytes(manifest)
         self.admit(files, lanes=[], ver='1.2.0')
         r.build('production')
         output = self.root/'dist/production'
@@ -185,7 +192,13 @@ class PublicLandingTests(unittest.TestCase):
         page = path.read_text()
         source = 'https://github.com/example/synthetic'
         self.assertEqual(page.count(f'<a href="{source}"><span>{escape(name)}</span></a>'), 1)
-        self.assertIn(f'<a href="{source}/issues" aria-label="Support for {escape(name)}">Support</a>', page)
+        self.assertIn(f'<a href="{source}/issues" aria-label="GitHub Issues for {escape(name)}">GitHub Issues</a>', page)
+        self.assertEqual(page.count(f'href="{active_forum}"'), 1)
+        self.assertNotIn('tid=328558', page)
+        self.assertNotIn('tid=234567', page)
+        catalog = r.parse_xml((output/'site/catalogs/omega/addons.xml').read_bytes())
+        self.assertEqual(catalog.findtext("addon[@id='plugin.video.example']/extension[@point='xbmc.addon.metadata']/forum"),
+                         active_forum)
         self.assertIn(f'<p>{escape(summary)}</p>', page)
         self.assertIn('Video add-ons', page)
         self.assertIn('Kodi 19 Matrix · 1.0.0', page)
@@ -196,7 +209,8 @@ class PublicLandingTests(unittest.TestCase):
         plan_path = output/'release-plan.json'
         plan = json.loads(plan_path.read_text())
         for reviewed, forged in [(escape(summary), 'Edited summary'),
-                                 (source, 'https://github.com/other/source')]:
+                                 (source, 'https://github.com/other/source'),
+                                 (active_forum, 'https://forum.kodi.tv/showthread.php?tid=345678')]:
             with self.subTest(forged=forged):
                 changed = page.replace(reviewed, forged).encode()
                 path.write_bytes(changed)
@@ -206,12 +220,31 @@ class PublicLandingTests(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError, 'disclosure/index'):
                     audit.audit('production')
 
+    def test_forum_links_require_a_current_project_thread(self):
+        config = r.load_config()
+        filename = 'repository.ai.kodi-0.1.1.zip'
+        project = ('plugin.video.example', 'Example', '', [('xbmc.python.pluginsource', 'video')],
+                   'https://github.com/example/synthetic')
+        aid, name, summary, extensions, source = project
+        older_forum = 'https://forum.kodi.tv/showthread.php?tid=123456'
+        for forum in ('', 'https://forum.kodi.tv/showthread.php?tid=282157',
+                      'https://forum.kodi.tv/showthread.php?tid=328558',
+                      'https://forum.kodi.tv.example/showthread.php?tid=456789'):
+            with self.subTest(forum=forum):
+                entries = [
+                    ('matrix', aid, '1.0.0', name, summary, extensions, source, older_forum),
+                    ('omega', aid, '1.1.0', name, summary, extensions, source, forum),
+                ]
+                page = audit.render_public_index(config['base_url'], config['github_repository'],
+                                                 filename, config['lanes'], entries, '')
+                self.assertNotIn('aria-label="Kodi Forum for', page)
+
     def test_bootstrap_and_ordered_raw_notice_fragments(self):
         config = r.load_config()
         filename = 'repository.ai.kodi-0.1.1.zip'
         source = 'https://github.com/example/synthetic'
         entries = [('omega', 'plugin.video.example', '1.0.0', source, 'Summary',
-                    [('xbmc.python.pluginsource', 'video')], source)]
+                    [('xbmc.python.pluginsource', 'video')], source, '')]
         text = escape('Long token: ' + 'x'*70000 + '\n<example>&')
         notices = ('<section data-unofficial-package="plugin.video.example-0.9.0">'
                    f'<h2>plugin.video.example 0.9.0</h2><pre>{text}</pre></section>'
