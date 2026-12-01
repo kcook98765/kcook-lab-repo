@@ -38,10 +38,14 @@ class BootstrapTests(unittest.TestCase):
         self.admit(self.files(aid='plugin.video.second', floor='3.0.0'), lanes=['matrix'])
         self.build()
         page = (self.site/'index.html').read_text()
-        self.assertIn('<title>kcook-lab-repo</title><h1>kcook-lab-repo</h1>', page)
+        self.assertIn('<title>kcook-lab-repo</title>', page)
+        self.assertRegex(page, r'<header\b[^>]*>\s*<h1\b[^>]*>\s*kcook-lab-repo\s*</h1>')
         self.assertIn('name it kcook-lab-repo.', page)
         self.assertIn('https://github.com/kcook98765/kcook-lab-repo', page)
         self.assertNotIn('AI Kodi', page)
+        installer = f'<a href="{self.filename}">{self.filename}</a>'
+        self.assertEqual(page.count(installer), 1)
+        self.assertTrue(page.split(installer, 1)[1].lstrip().startswith('<'))
         self.assertEqual(q.bootstrap_listing(page, 'production'),
                          {str(m):[self.filename] for m in (19, 20, 21, 22)})
         self.assertNotIn('plugin.video.example', page)

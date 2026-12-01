@@ -1,5 +1,6 @@
 """Failure controls for package admission and repository trust boundaries."""
 import copy
+from html import escape
 import io
 import json
 from pathlib import Path
@@ -13,8 +14,10 @@ import xml.etree.ElementTree as ET
 import zipfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import repository as r
+import audit_candidate as audit
 import qualify as q
 import check_publication as publication
+import test_intake
 
 class BoundaryTests(unittest.TestCase):
     @classmethod
@@ -159,5 +162,80 @@ class PublicationTests(unittest.TestCase):
                 path.write_bytes(r.json_bytes(plan))
                 with self.assertRaisesRegex(AssertionError,'public site files'):
                     publication.site_audit(plan)
+
+class PublicLandingTests(unittest.TestCase):
+    setUp = test_intake.IntakeTests.setUp
+    files = test_intake.IntakeTests.files
+    admit = test_intake.IntakeTests.admit
+
+    def test_active_lane_metadata_and_links_are_bound_and_audited(self):
+        files = self.files(floor='3.0.0')
+        manifest = r.parse_xml(files['addon.xml'])
+        name = 'Synthetic <Guide>'
+        summary = 'Browse A & B'
+        manifest.set('name', name)
+        manifest.find("extension[@point='xbmc.addon.metadata']/summary").text = summary
+        files['addon.xml'] = r.xml_bytes(manifest)
+        self.admit(files, lanes=['matrix'])
+        self.admit(files, lanes=['nexus', 'omega'], ver='1.1.0')
+        self.admit(files, lanes=[], ver='1.2.0')
+        r.build('production')
+        output = self.root/'dist/production'
+        path = output/'site/index.html'
+        page = path.read_text()
+        source = 'https://github.com/example/synthetic'
+        self.assertEqual(page.count(f'<a href="{source}"><span>{escape(name)}</span></a>'), 1)
+        self.assertIn(f'<a href="{source}/issues" aria-label="Support for {escape(name)}">Support</a>', page)
+        self.assertIn(f'<p>{escape(summary)}</p>', page)
+        self.assertIn('Video add-ons', page)
+        self.assertIn('Kodi 19 Matrix · 1.0.0', page)
+        self.assertIn('Kodi 20 Nexus, 21 Omega · 1.1.0', page)
+        self.assertIn('22 Piers (installer only)', page)
+        self.assertNotIn('1.2.0', page)
+        self.assertEqual(audit.audit('production')['status'], 'PASS')
+        plan_path = output/'release-plan.json'
+        plan = json.loads(plan_path.read_text())
+        for reviewed, forged in [(escape(summary), 'Edited summary'),
+                                 (source, 'https://github.com/other/source')]:
+            with self.subTest(forged=forged):
+                changed = page.replace(reviewed, forged).encode()
+                path.write_bytes(changed)
+                plan['site_files']['index.html'] = r.sha(changed)
+                plan['site_manifest_sha256'] = r.sha(r.json_bytes(plan['site_files']))
+                plan_path.write_bytes(r.json_bytes(plan))
+                with self.assertRaisesRegex(AssertionError, 'disclosure/index'):
+                    audit.audit('production')
+
+    def test_bootstrap_and_ordered_raw_notice_fragments(self):
+        config = r.load_config()
+        filename = 'repository.ai.kodi-0.1.1.zip'
+        source = 'https://github.com/example/synthetic'
+        entries = [('omega', 'plugin.video.example', '1.0.0', source, 'Summary',
+                    [('xbmc.python.pluginsource', 'video')], source)]
+        text = escape('Long token: ' + 'x'*70000 + '\n<example>&')
+        notices = ('<section data-unofficial-package="plugin.video.example-0.9.0">'
+                   f'<h2>plugin.video.example 0.9.0</h2><pre>{text}</pre></section>'
+                   '<section data-incremental-alpha-package="plugin.video.example-1.0.0">'
+                   '<h2>plugin.video.example 1.0.0 ALPHA coverage</h2><pre>{}</pre></section>')
+        page = audit.render_public_index(config['base_url'], config['github_repository'], filename,
+                                         config['lanes'], entries, notices)
+        anchor = f'<a href="{filename}">{filename}</a>'
+        self.assertEqual(page.count(anchor), 1)
+        self.assertIn(anchor + '</p>', page)
+        self.assertIn(f'<a href="{filename}.sha256">Installer SHA-256 checksum</a>', page)
+        self.assertIn(f'id="source-url">{config["base_url"]}</code>', page)
+        self.assertIn('type="button" hidden>Copy source URL</button>', page)
+        self.assertIn('id="copy-status" role="status"', page)
+        self.assertIn('/blob/main/README.md#repository-installation">Documentation</a>', page)
+        self.assertIn('\n## Repository installation\n', (r.ROOT/'README.md').read_text())
+        self.assertEqual(q.bootstrap_listing(page, 'production'),
+                         {str(major): [filename] for major in (19, 20, 21, 22)})
+        heading = '<h2 id="disclosure-title">Release disclosures</h2>\n'
+        start = page.index(heading) + len(heading)
+        end = page.index('\n</section>', start)
+        self.assertGreater(start, page.index('Available add-ons'))
+        self.assertIn('white-space: pre-wrap; overflow-wrap: anywhere', page)
+        self.assertEqual(page[start:end].encode(), notices.encode())
+
 
 if __name__=='__main__':unittest.main()

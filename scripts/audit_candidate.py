@@ -44,6 +44,181 @@ def structure(element):
             [structure(c) for c in element])
 
 
+def render_public_index(base_url, github_repository, filename, lanes, entries, notices):
+    """Presentation only, shared with the builder without importing the builder.
+
+    Both callers select and inspect their own inputs. `notices` is already-escaped
+    HTML reconstructed by the caller; insert it unchanged, never parse or fold it.
+    """
+    lane_order = sorted(lanes, key=lambda lane: lanes[lane]['major'])
+    label = {lane: f'{lanes[lane]["major"]} {lane.title()}' for lane in lane_order}
+    populated = {lane for lane, *_ in entries}
+    catalogs = ', '.join(label[lane] + ('' if lane in populated else ' (installer only)')
+                         for lane in lane_order)
+    # Display labels documented for these exact public releases. Do not infer a
+    # prerelease channel (or stability) from a numeric version or admission policy.
+    status = {
+        ('plugin.video.tastemade', '0.1.0'): 'Released',
+        ('script.channelsdvr.hub', '0.2.0'): 'Alpha',
+        ('script.tessera.home', '0.1.10'): 'Alpha',
+        ('script.tvguide.fullscreen', '0.1.1'): 'Beta',
+        ('script.tvguide.fullscreen', '0.1.4'): 'Beta',
+        ('skin.aura', '2.2.0'): 'Beta',
+    }
+    # One card per project and install route; if a later version changes the
+    # bound source or route, keep the corresponding lane links unambiguous.
+    groups = {}
+    for lane, aid, ver, name, summary, extensions, source in entries:
+        points = {point for point, _ in extensions}
+        if 'xbmc.gui.skin' in points:
+            route = 'Look and feel → Skin'
+        elif 'xbmc.python.script' in points:
+            route = 'Program add-ons'
+        elif any(point == 'xbmc.python.pluginsource' and 'video' in provides.split()
+                 for point, provides in extensions):
+            route = 'Video add-ons'
+        else:
+            route = ''
+        versions = groups.setdefault((aid, source, route), {})
+        versions.setdefault(ver, (name, summary, set()))[2].add(lane)
+
+    cards = []
+    for (aid, source, route), versions in groups.items():
+        ordered = sorted(versions, key=lambda ver: tuple(map(int, ver.split('.'))), reverse=True)
+        name, summary, _ = versions[ordered[0]]
+        availability = []
+        for ver in ordered:
+            supported = ', '.join(label[lane] for lane in lane_order if lane in versions[ver][2])
+            release = ' '.join(filter(None, (ver, status.get((aid, ver)))))
+            availability.append(f'<li>Kodi {escape(supported)} · {escape(release)}</li>')
+        # A markup label can never be mistaken for a directory entry, even
+        # if a manifest happens to use its project URL as the add-on name.
+        issues = escape(source.removesuffix('/').removesuffix('.git') + '/issues')
+        card = (f'<li class="card"><h3><a href="{escape(source)}"><span>{escape(name)}</span></a></h3>'
+                + (f'<p>{escape(summary)}</p>' if summary else '')
+                + ('<p>The only maintained Tessera product.</p>' if aid == 'script.tessera.home' else '')
+                + (f'<p class="route">{escape(route)}</p>' if route else '')
+                + '<ul class="versions" role="list">' + ''.join(availability) + '</ul>'
+                + f'<p class="project-support"><a href="{issues}" aria-label="Support for {escape(name)}">'
+                  'Support</a></p></li>')
+        cards.append((name.casefold(), aid, source, route, card))
+    listing = ('<ul class="cards" role="list">' + '\n'.join(card[-1] for card in sorted(cards)) + '</ul>'
+               if cards else '<p>No add-ons are currently listed.</p>')
+    disclosure = ('<section class="notices" id="disclosures" aria-labelledby="disclosure-title">\n'
+                  '<h2 id="disclosure-title">Release disclosures</h2>\n' + notices + '\n</section>'
+                  if notices else '')
+    source_url = escape(base_url)
+    project = escape('https://github.com/' + github_repository)
+    installer = escape(filename)
+    # Kodi's four HTTPDirectory parsers require matching relative href/text,
+    # double quotes, no attributes for Matrix, and markup after the anchor.
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kcook-lab-repo</title>
+<style>
+  * {{ box-sizing: border-box; }}
+  body {{ margin: 0; background: #f7f8fa; color: #17263a; font: 1rem/1.6 system-ui, sans-serif; overflow-wrap: anywhere; }}
+  .wrap {{ width: min(100% - 2rem, 68rem); margin-inline: auto; }}
+  header {{ padding-block: clamp(1.5rem, 5vw, 3.5rem) 1.5rem; }}
+  h1, h2, h3 {{ line-height: 1.2; margin: 0 0 .55rem; }}
+  h1 {{ font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.03em; }}
+  h2 {{ font-size: 1.5rem; }}
+  h3 {{ font-size: 1.12rem; }}
+  p {{ margin: 0 0 .85rem; }}
+  a {{ color: #174c8c; text-underline-offset: .17em; }}
+  a:hover {{ text-decoration-thickness: .15em; }}
+  a:focus-visible, button:focus-visible {{ outline: 3px solid #174c8c; outline-offset: 3px; border-radius: 2px; }}
+  nav {{ display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; }}
+  main > section {{ margin-block: 0 2.5rem; }}
+  .install, .cards {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }}
+  .panel, .card {{ padding: clamp(1rem, 2.5vw, 1.5rem); background: #fff; border: 1px solid #cbd4df; border-radius: .6rem; }}
+  .source-panel {{ background: #edf3fa; border-color: #bacce1; }}
+  .source-url {{ display: block; padding: .6rem .8rem; margin-bottom: 1rem; background: #fff; border: 1px solid #bacce1; border-radius: .35rem; }}
+  .copy-source {{ margin-bottom: .6rem; padding: .2rem .65rem; border: 1px solid #174c8c;
+                  border-radius: .35rem; background: #fff; color: #174c8c; font: inherit; cursor: pointer; }}
+  .copy-source:hover {{ background: #edf3fa; }}
+  .copy-status:empty {{ margin: 0; }}
+  .installer a {{ display: inline-block; border-radius: .35rem; padding: .5rem .8rem; background: #174c8c; color: #fff; font-weight: 650; }}
+  .installer a:hover {{ background: #103d74; }}
+  .panel p:last-child, .panel ol, .card ul {{ margin-bottom: 0; }}
+  .panel ol {{ padding-left: 1.4rem; margin-top: .7rem; }}
+  .panel li + li {{ margin-top: .5rem; }}
+  .cards, .versions {{ list-style: none; padding: 0; margin: 0; }}
+  .route, .versions, .availability {{ color: #43546a; }}
+  .route {{ margin-bottom: .2rem; font-weight: 650; }}
+  .project-support {{ margin: .6rem 0 0; }}
+  .notices {{ padding-top: 1.5rem; border-top: 1px solid #cbd4df; }}
+  .notices > section {{ border-bottom: 1px solid #cbd4df; padding-block: .85rem; }}
+  .notices > section > h2 {{ font-size: 1rem; }}
+  .notices pre {{ margin: 0; padding: .85rem; background: #edf1f5; border-radius: .35rem;
+                  white-space: pre-wrap; overflow-wrap: anywhere; font: .875rem/1.55 ui-monospace, monospace; }}
+  @media (max-width: 44rem) {{ .install, .cards {{ grid-template-columns: minmax(0, 1fr); }} }}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>kcook-lab-repo</h1>
+  <p>An independent, third-party Kodi add-on repository. Install and use the add-ons directly in Kodi.</p>
+  <nav aria-label="Repository links">
+    <a href="#add-ons">Add-ons</a>
+    <a href="{project}/issues">Repository support</a>
+    <a href="{project}/blob/main/README.md#repository-installation">Documentation</a>
+    <a href="{project}/releases">Release history</a>
+    {'<a href="#disclosures">Disclosures</a>' if notices else ''}
+  </nav>
+</header>
+<main class="wrap">
+  <section class="install" aria-labelledby="install-title">
+    <div class="panel source-panel">
+      <h2 id="install-title">Kodi source URL</h2>
+      <code class="source-url" id="source-url">{source_url}</code>
+      <button class="copy-source" id="copy-source" type="button" hidden>Copy source URL</button>
+      <p class="copy-status" id="copy-status" role="status"></p>
+      <p class="installer"><a href="{installer}">{installer}</a></p>
+      <p><a href="{installer}.sha256">Installer SHA-256 checksum</a></p>
+    </div>
+    <div class="panel">
+      <h2>Install the repository</h2>
+      <ol>
+        <li>In <strong>Settings → File manager → Add source</strong>, enter the source URL and name it kcook-lab-repo.</li>
+        <li>In <strong>Add-ons → Install from zip file</strong>, select <strong>kcook-lab-repo → {installer}</strong>. If prompted, read the warning and enable <strong>Unknown sources</strong>.</li>
+        <li>Choose <strong>Install from repository → kcook-lab-repo</strong>, then select an add-on and <strong>Install</strong>.</li>
+      </ol>
+    </div>
+  </section>
+  <section id="add-ons" aria-labelledby="addons-title">
+    <h2 id="addons-title">Available add-ons</h2>
+    <p class="availability">Kodi catalogs: {escape(catalogs)}.</p>
+    {listing}
+  </section>
+  {disclosure}
+</main>
+<script type="text/javascript">
+  (() => {{
+    if (!window.isSecureContext || typeof navigator.clipboard?.writeText !== 'function') return;
+    const button = document.getElementById('copy-source');
+    const source = document.getElementById('source-url');
+    const status = document.getElementById('copy-status');
+    button.addEventListener('click', async () => {{
+      status.textContent = '';
+      try {{
+        await navigator.clipboard.writeText(source.textContent);
+        status.textContent = 'Source URL copied.';
+      }} catch {{
+        status.textContent = 'Could not copy. Select and copy the source URL above.';
+      }}
+    }});
+    button.hidden = false;
+  }})();
+</script>
+</body>
+</html>
+'''
+
+
 def path(base, name):
     p = PurePosixPath(name)
     assert p.parts and not p.is_absolute() and p.as_posix() == name
@@ -936,6 +1111,7 @@ def audit(profile='fixture'):
         packages[key] = (manifest, files)
         receipts.append({'id':key[0], 'version':key[1], 'entries':sorted(files), 'sha256':digest(blob), 'bytes':len(blob)})
     assert set(plan['catalogs']) == set(config['lanes'])
+    public_entries = []
     for lane,settings in config['lanes'].items():
         record = plan['catalogs'][lane]; relative = prefix+f'catalogs/{lane}/addons.xml'
         assert record['path'] == relative
@@ -954,8 +1130,17 @@ def audit(profile='fixture'):
         assert record.get('official_dependencies', {}) == external, 'Official dependency report differs from actual inputs'
         check_dependencies(list(root), {**settings['builtins'], **external.get('core_versions', {})}, external.get('external_versions'))
         for m in root:
-            manifest, files = selected[(m.get('id'), m.get('version'))]
+            key = (m.get('id'), m.get('version'))
+            manifest, files = selected[key]
             assert structure(m) == structure(manifest)
+            if profile == 'production' and key[0] != config['addon_id']:
+                # Read display fields from the verified package manifest and
+                # source from reviewed input, not from the HTML or plan.
+                metadata = manifest.find("extension[@point='xbmc.addon.metadata']")
+                summary = metadata.findtext("summary[@lang='en_GB']") or metadata.findtext('summary', '')
+                public_entries.append((lane, *key, manifest.get('name'), summary,
+                    [(e.get('point'), e.findtext('provides', '')) for e in manifest.findall('extension')],
+                    expected[key]['provenance']['source_repository']))
             for asset in m.findall("extension[@point='xbmc.addon.metadata']/assets/*"):
                 relative_asset = prefix+f'artwork/{lane}/{m.get("id")}/{asset.text}'
                 assert path(site, relative_asset).read_bytes() == files[asset.text]
@@ -1049,19 +1234,10 @@ def audit(profile='fixture'):
         expected_page = ('<!doctype html><title>Private Kodi candidate</title>'
                          '<p>Not approved for release. Native acceptance and rights must be resolved.</p><ul>'+links+'</ul>\n')
     else:
-        expected_page = ('<!doctype html><html lang="en"><meta charset="utf-8">'
-                         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-                          '<title>kcook-lab-repo</title><h1>kcook-lab-repo</h1>'
-                          '<p>Add this HTTPS source in Kodi File manager and name it kcook-lab-repo. '
-                         'Use Install from zip file to select the repository installer below. '
-                         'Then use Install from repository to browse compatible add-ons by category.</p><ul>'+links+'</ul>'
-                         '<p>Each ZIP has a SHA-256 sidecar at the same URL plus .sha256.</p>'
-                         '<p><a href="https://github.com/'+config['github_repository']+'">'
-                         'Source, architecture and release procedures</a></p></html>\n')
-    if notices:
-        rendered = ''.join(notices)
-        expected_page = (expected_page.replace('</html>', rendered+'</html>')
-                         if '</html>' in expected_page else expected_page+rendered)
+        expected_page = render_public_index(config['base_url'], config['github_repository'], filename,
+                                            config['lanes'], public_entries, ''.join(notices))
+    if profile != 'production':
+        expected_page += ''.join(notices)
     assert page == expected_page, 'Public disclosure/index differs from reviewed input'
     actual = {p.relative_to(site).as_posix():digest(path(site, p.relative_to(site).as_posix()).read_bytes())
               for p in site.rglob('*') if p.is_file()}
