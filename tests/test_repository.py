@@ -227,7 +227,8 @@ class PublicLandingTests(unittest.TestCase):
         self.assertIn('type="button" hidden>Copy source URL</button>', page)
         self.assertIn('id="copy-status" role="status"', page)
         self.assertIn('/blob/main/README.md#repository-installation">Documentation</a>', page)
-        self.assertIn('\n## Repository installation\n', (r.ROOT/'README.md').read_text())
+        readme = Path(__file__).resolve().parents[1] / 'README.md'
+        self.assertIn('\n## Repository installation\n', readme.read_text())
         self.assertEqual(q.bootstrap_listing(page, 'production'),
                          {str(major): [filename] for major in (19, 20, 21, 22)})
         heading = '<h2 id="disclosure-title">Release disclosures</h2>\n'
