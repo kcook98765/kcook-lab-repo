@@ -1,106 +1,87 @@
 # kcook-lab-repo
 
-Version-aware distribution infrastructure for independently developed Kodi
-add-ons. Published repository installer: **`repository.ai.kodi` 0.1.1**.
+Install and update selected independent Kodi add-ons from inside Kodi. The
+repository shows a catalog for your Kodi version. Kodi Lab, Kodi Agent Toolkit,
+OpenCode and AI services are unnecessary for installing or using these add-ons.
 
-The project was renamed from `ai-kodi-repository`. Installer 0.1.1 and the
-rebranded Pages feed are published and their public HTTPS bytes verified.
-Historical 0.1.0 installer bytes and add-on releases are retained unchanged.
-See the [publication and rename record](docs/REBRANDING.md) for exact source/site
-identities, independent review, verification and remaining native limitations.
+## Kodi versions
+
+The **kcook-lab-repo** installer (`repository.ai.kodi` version **0.1.1**)
+selects catalogs for **Kodi 19 Matrix, 20 Nexus, 21 Omega and 22 Piers**.
+Omega has the widest selection. The Piers catalog contains only the
+installer. See [native installation and update results](docs/NATIVE-ACCEPTANCE.md)
+for the exact Kodi builds and platforms tested.
 
 ## Repository installation
 
-Install entirely inside Kodi, using this HTTPS File manager source:
+Everything in this procedure takes place inside Kodi.
 
-```text
-https://kcook98765.github.io/kcook-lab-repo/
-```
+1. Open **Settings → File manager → Add source**. Enter
+   `https://kcook98765.github.io/kcook-lab-repo/` and name it **kcook-lab-repo**.
+2. Open **Settings → Add-ons → Install from zip file**. If prompted, open
+   **Settings → System → Add-ons**, read the warning and enable **Unknown sources**
+   to install this third-party repository.
+3. Select **kcook-lab-repo → repository.ai.kodi-0.1.1.zip** and wait for the
+   installed notification.
+4. Open **Install from repository → kcook-lab-repo**, select the category
+   below, choose your add-on, and select **Install**. Kodi resolves required
+   dependencies. The [source page](https://kcook98765.github.io/kcook-lab-repo/)
+   also provides the installer and its SHA-256 checksum for manual verification.
 
-1. Open **Settings → File manager → Add source**, enter the URL, and name it **kcook-lab-repo**.
-2. Open **Settings → Add-ons → Install from zip file**. If prompted, enable
-   **Unknown sources** under System → Add-ons and acknowledge Kodi's warning.
-3. Select **kcook-lab-repo**, then **repository.ai.kodi-0.1.1.zip** (or the current
-   approved installer shown there).
-4. After the installed notification, open **Install from repository → kcook-lab-repo**.
-5. Browse the normal Kodi categories and install the desired compatible add-on.
-   Omega publishes **Tessera 0.8.7 ALPHA**, **Aura 2.2.0 BETA**, **Tastemade 0.1.0**, **Channels DVR Hub 0.2.0 ALPHA**
-   and **TV Guide Fullscreen 0.1.3 Beta**, plus **Tessera Home 0.1.9 ALPHA** in Program add-ons. Nexus offers the same TV Guide update.
-   Existing Nexus and Omega users can update in place after Kodi refreshes the catalog.
-   Matrix retains 0.1.1 while native qualification is blocked by an
-   [unclassified startup fault](https://github.com/kcook98765/script.tvguide.fullscreen/issues/82).
-   Piers contains the repository installer only. Historical packages are retained,
-   disposable fixtures are not published, and catalog availability is not native acceptance.
+## Available add-ons
 
+These are the versions offered in the public catalogs. ALPHA and BETA identify
+prereleases. Each project documents its own tested platforms, dependencies and
+limitations. The [release history](https://github.com/kcook98765/kcook-lab-repo/releases)
+and the feed also retain historical packages.
 
-## Tessera Home 0.1.9 ALPHA
+| Add-on | Kodi category | Matrix 19 | Nexus 20 | Omega 21 | Piers 22 |
+| --- | --- | --- | --- | --- | --- |
+| [TV Guide Fullscreen](https://github.com/kcook98765/script.tvguide.fullscreen) (`script.tvguide.fullscreen`) | Program add-ons | 0.1.1 BETA | 0.1.3 BETA | 0.1.3 BETA | — |
+| [Tessera Home](https://github.com/kcook98765/script.tessera.home) (`script.tessera.home`) | Program add-ons | — | — | 0.1.9 ALPHA | — |
+| [Tessera Skin](https://github.com/kcook98765/skin.tessera) (`skin.tessera`, shown as **Tessera**) | Look and feel → Skin | — | — | 0.8.7 ALPHA | — |
+| [Tessera Skin Companion](https://github.com/kcook98765/script.tessera.layout) (`script.tessera.layout`) | Program add-ons, installed with Tessera Skin | — | — | 0.8.7 ALPHA | — |
+| [Aura](https://github.com/kcook98765/skin.aura) (`skin.aura`) | Look and feel → Skin | — | — | 2.2.0 BETA | — |
+| [Channels DVR Hub](https://github.com/kcook98765/script.channelsdvr.hub) (`script.channelsdvr.hub`) | Program add-ons | — | — | 0.2.0 ALPHA | — |
+| [Tastemade](https://github.com/kcook98765/plugin.video.tastemade) (`plugin.video.tastemade`) | Video add-ons | — | — | 0.1.0 | — |
 
-**Your media, your mosaic.** Tessera Home is a standalone, customizable tile canvas for Kodi 21 Omega. Open **Install from repository → kcook-lab-repo → Program add-ons → Tessera Home** and select version **0.1.9** (`script.tessera.home`). Launch it from Program add-ons, Favourites or a compatible custom skin shortcut. [Source and user guide](https://github.com/kcook98765/script.tessera.home) · [Qualified compatibility](https://github.com/kcook98765/script.tessera.home/blob/main/docs/COMPATIBILITY.md)
+Choose **Tessera Home** to keep your current skin, or choose **Tessera Skin**
+for a full skin with a tiled Home screen. Kodi displays both the standalone
+canvas and the skin companion as **Tessera Home**. Use the add-on ID and
+version to identify the entry. Installing Tessera Skin automatically
+installs `script.tessera.layout`. The standalone `script.tessera.home` works
+independently of the skin and companion. [Tessera Skin ALPHA notes](docs/releases/tessera-0.8.7-alpha.md)
 
-## Tessera 0.8.7 ALPHA
+Matrix still offers TV Guide Fullscreen 0.1.1 BETA. A Matrix startup failure
+blocks qualification of the newer Beta on that lane.
+[Matrix investigation](https://github.com/kcook98765/script.tvguide.fullscreen/issues/82)
 
-**Your media, your mosaic**
+## Updates and troubleshooting
 
-Tessera turns Kodi Home into an interactive media canvas for Kodi 21 Omega.
-Arrange and resize tiles, move them between pages, add media and actors from
-the library, and browse living and collection tiles with the remote. Use
-favourites, smart playlists, page templates and themes. Preview custom
-backgrounds and foreground icons, adjust their appearance independently,
-and cancel or undo edits.
+- If a version is missing, check your Kodi major version against the table.
+  In the Add-on browser, open the side menu and select **Check for updates**.
+  Reopen the add-on's information page and use **Update** if Kodi offers it.
+  Kodi's **Settings → System → Add-ons** controls automatic updates.
+- If Kodi cannot browse the source or see the ZIP, check the exact HTTPS
+  address, your device's connection, and the **Unknown sources** setting.
+  The File manager source is the HTTPS address above. The GitHub Releases
+  pages provide downloads and release notes.
+- If Kodi reports a missing dependency, check that the relevant repositories,
+  including the official Kodi repository for its dependencies, are enabled.
+  For behavior or provider questions, use the add-on's project link. For
+  installer or catalog problems, include your Kodi version, platform, add-on
+  ID and version in the [repository issue tracker](https://github.com/kcook98765/kcook-lab-repo/issues).
 
-Open **Install from repository → kcook-lab-repo → Look and feel → Skin →
-Tessera**. Kodi installs **Tessera Home** automatically. See the
-[initial ALPHA notes](docs/releases/tessera-0.8.7-alpha.md) for qualification,
-limitations, upgrade guidance and source links. Report skin behavior in
-the [Tessera issue tracker](https://github.com/kcook98765/skin.tessera/issues).
+## For developers and maintainers
 
-The root ZIP is a byte-identical copy of the canonical installer, with a
-SHA-256 sidecar. Ordinary add-ons are installed through **Install from repository**;
-the bootstrap page does not offer their ZIPs. Kodi resolves required dependencies
-and checks for updates according to its normal settings. Tastemade requires Kodi's
-Python API; InputStream Adaptive is optional and not an installation prerequisite.
-No browser, SMB share or ZIP transfer is required. Unknown sources is a standard
-Kodi requirement; a bootstrap sidecar is not automatically verified by manual ZIP
-installation. Repository-driven downloads retain the configured SHA-256 checks.
+kcook-lab-repo distributes selected public add-ons. Kodi Lab uses its own
+private development package feed, and Kodi Agent Toolkit can be used
+independently. Distribution here and submission to the
+[official Kodi repository](https://kodi.wiki/view/Submitting_Add-ons) are separate
+processes.
 
-The previous-name bootstrap was published. Core repository installation and Tastemade discovery
-and installation are accepted on **Kodi 21.2 Omega**, based on the owner's manual
-native PASS report. Native updates and native acceptance on other Kodi versions
-remain pending. The owner reports a Tastemade launch error, deferred to separate
-add-on debugging; its cause is unresolved and is not attributed to Kodi 21.2. See the
-[acceptance record and remaining tests](docs/NATIVE-ACCEPTANCE.md). That historical
-report does not establish native acceptance of the renamed source or 0.1.1 installer.
-
-The installer selects Matrix 19, Nexus 20, Omega 21 or Piers 22 catalogs by the
-`xbmc.addon` API version. Pages serves stable metadata, artwork and nested package
-paths over HTTPS. Reviewed ZIPs can also be retained as tag-pinned GitHub Release
-assets. Source browsing and Release HTML pages are not repository feeds.
-
-Build and verify the production infrastructure with Python 3.12 (standard library
-only; qualified with Python 3.12.3 and zlib 1.3):
-
-```sh
-python3 -B -m unittest discover -s tests -v
-python3 -B scripts/repository.py build --profile production
-python3 -B scripts/repository.py verify --profile production
-python3 -B scripts/audit_candidate.py --profile production
-python3 -B scripts/qualify.py --profile production
-python3 -B scripts/check_publication.py
-```
-
-Output: `dist/production/site/`, `dist/production/release-assets/`,
-`SHA256SUMS` and a hash-bound dry-run `release-plan.json`. These commands cannot
-publish. Only an explicitly approved operator promotes the verified production
-site to `gh-pages`. Fixture qualification additionally requires the original
-Kodi Agent Toolkit and matching static-validation evidence; see
-[agent integration](docs/AGENT-INTEGRATION.md). Never deploy `dist/fixture/`.
-
-See [architecture](docs/ARCHITECTURE.md), [release workflow](docs/RELEASE-WORKFLOW.md),
-[approval contract and migration](docs/APPROVAL-CONTRACT.md) (strict v1/v2 and
-explicit v3 unofficial-integration review with an expiring, exact-artifact owner-risk
-provider-authorization exception; no automatic approvals or legal clearance),
-and the separate initial-release runtime-coverage route (unobserved/unavailable
-limitations, expiring owner acceptance, independent verification and final owner approval),
-[monitoring design](docs/MONITORING.md), [source references](docs/SOURCES.md), and
-[contributing](CONTRIBUTING.md), [hosting](docs/HOSTING.md), and
-[native agent readiness](plans/MANAGER-READINESS.md).
+See [contributing and local verification](CONTRIBUTING.md),
+[release and approval procedures](docs/RELEASE-WORKFLOW.md),
+[hosting](docs/HOSTING.md), and the
+[publication and rename record](docs/REBRANDING.md). The installer ID remained
+`repository.ai.kodi` when the repository was renamed.

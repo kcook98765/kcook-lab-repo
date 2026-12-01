@@ -1,16 +1,28 @@
 # Bootstrap verification and native acceptance
 
-The intended rebranded source is `https://kcook98765.github.io/kcook-lab-repo/`.
-After reviewed deployment, users add it in File manager as kcook-lab-repo, install the repository ZIP from that
-source, then install compatible add-ons through Install from repository.
-Read README.md for the complete instructions and Kodi's Unknown sources step.
-No new server, custom installer or external browser is needed.
+The published installer is **kcook-lab-repo** (`repository.ai.kodi` 0.1.1).
+See the [Kodi installation steps](../README.md#repository-installation) and
+[rename publication record](REBRANDING.md).
 
-The record below is historical evidence for the old `ai-kodi-repository` URL and
-AI Kodi Repository display name, not native acceptance of the renamed URL or
-installer 0.1.1. See [the rename record](REBRANDING.md); no new runtime tests were run.
+## Native evidence for the renamed public repository
 
-## Current acceptance record — owner-reported Kodi 21.2 Omega
+| Date | Public catalog or package observation | Tested scope |
+| --- | --- | --- |
+| 2026-11-27 | Channels DVR Hub `0.1.4 → 0.2.0` from the public catalog after **Check for updates**. Kodi retained a Dashboard preference. | Managed Kodi 21.3 Omega on Linux. Functional qualification remains PARTIAL, including intermittent recording playback stalls. [0.2.0 release and limits](https://github.com/kcook98765/script.channelsdvr.hub/releases/tag/v0.2.0-alpha) |
+| 2026-11-29 | Aura `2.1.1 → 2.2.0` from the public catalog. | Disposable Linux amd64 Flathub Kodi 21.3 Omega with scoped native workflow checks. Connected PVR and other devices remain outside the observed scope. [Public upgrade record](https://github.com/kcook98765/kcook-lab-repo/issues/17#issuecomment-7249294285) |
+| 2026-11-30 | Fresh public repository installation of Tessera Skin 0.8.7 and its automatically resolved companion. The skin activated and retained a new page after restart. | Managed Kodi 21.3 Omega on Linux. The separate upgrade from 0.8.5 was staged. [Publication and native installation](https://github.com/kcook98765/kcook-lab-repo/issues/18#issuecomment-7295277635) |
+| 2026-12-01 | Fresh public repository installation of Tessera Home 0.1.9 and a public repository upgrade from 0.1.7 with the layout preserved. Both launched. | Managed Kodi 21.3 Omega on Linux with Estuary. Confluence 5.0.9 had separate shortcut, playback and return checks. [Native 0.1.9 closeout](https://github.com/kcook98765/script.tessera.home/issues/11#issuecomment-7304060234) |
+
+These observations cover the stated Omega add-on workflows. Check individual
+project records for functional coverage. The catalog selectors for Matrix,
+Nexus and Piers are verified separately from native bootstrap acceptance.
+Physical Shield acceptance and the original Tastemade launch report remain
+separate from the Omega evidence above.
+
+## Historical acceptance record — owner-reported Kodi 21.2 Omega
+
+This record applies to the earlier `ai-kodi-repository` endpoint and **AI Kodi
+Repository** display name.
 
 Owner report recorded on 2026-10-23 in the project conversation. The owner
 manually tested the published public HTTPS source and requested acceptance of
@@ -80,7 +92,10 @@ This replay covers our generated subset, not arbitrary HTML/Unicode, Kodi's
 complete URL normalization, platform networking, or its GUI. The Piers runtime
 build must be pinned independently; a branch snapshot is not device acceptance.
 
-## Separately authorized Kodi Lab session
+## Original Kodi Lab acceptance plan
+
+This plan records the open work from the original bootstrap campaign.
+The later results above apply to their own packages and environments.
 
 Do not start or modify managed instances under local implementation authority.
 Bind each future session to an exact disposable target, runtime build and clean
