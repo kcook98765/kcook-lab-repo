@@ -677,7 +677,7 @@ def build(profile):
                 summary = metadata.findtext("summary[@lang='en_GB']") or metadata.findtext('summary', '')
                 public_entries.append((lane, m.get('id'), m.get('version'), m.get('name'), summary,
                     [(e.get('point'), e.findtext('provides', '')) for e in m.findall('extension')],
-                    item['provenance']['source_repository']))
+                    item['provenance']['source_repository'], metadata.findtext('forum', '').strip()))
             for asset in m.findall("extension[@point='xbmc.addon.metadata']/assets/*"):
                 target = feedroot/'artwork'/lane/m.get('id')/asset.text
                 write_output(target, files[asset.text])

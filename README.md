@@ -20,7 +20,9 @@ Kodi version.
   then use **Check for updates** from the Add-on browser side menu.
 - If Kodi cannot see the installer, check the exact HTTPS source URL, the
   device connection, and the **Unknown sources** setting.
-- For add-on problems, use the project links on the [Kodi source page][source].
+- The [Kodi source page][source] links to each project's source and GitHub Issues.
+  When the current package lists a project discussion, its card also links to
+  the Kodi Forum for community questions and feedback.
   For installer or catalog problems, report your Kodi version, platform, add-on
   ID, and add-on version in the [repository issue tracker](https://github.com/kcook98765/kcook-lab-repo/issues).
 
