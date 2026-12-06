@@ -32,7 +32,8 @@ Kodi version.
   [historical Tessera skin and companion](docs/releases/tessera-0.8.7-alpha.md)
 - [Native test results and limits](docs/NATIVE-ACCEPTANCE.md)
 - [Contributing and local verification](CONTRIBUTING.md),
-  [release and approval procedures](docs/RELEASE-WORKFLOW.md), and
+  [release and approval procedures](docs/RELEASE-WORKFLOW.md),
+  [single add-on release verification](docs/INDEPENDENT-ADDON-RELEASES.md), and
   [hosting](docs/HOSTING.md)
 
 [source]: https://kcook98765.github.io/kcook-lab-repo/

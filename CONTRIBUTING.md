@@ -38,6 +38,10 @@ version and retain previous downloads.
 For an add-on release, supply the source commit, rights, explicit runtime file
 hashes, reproducible ZIP, per-lane dependencies, static and separately authorized
 native evidence. Follow [the release workflow](docs/RELEASE-WORKFLOW.md).
+For the first release of a single add-on that uses only Kodi core dependencies,
+see [single add-on release verification](docs/INDEPENDENT-ADDON-RELEASES.md).
+That verifier checks only the proposed change against a pinned Pages baseline;
+it does not deploy it or waive review of the new package.
 Publication remains an operator action after user review of the exact artifacts.
 The [approval contract](docs/APPROVAL-CONTRACT.md) covers strict v1/v2 approvals,
 v3 unofficial integrations with any expiring exact-artifact owner-risk exception

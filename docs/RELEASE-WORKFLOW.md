@@ -69,6 +69,15 @@ included in a production deployment. Production's initial infrastructure version
 source/Pages setup is separate from these offline tools; their dry-run authority
 flags remain false. No real add-on release is approved by that setup.
 
+## First release of one add-on
+
+The [single add-on verifier](INDEPENDENT-ADDON-RELEASES.md) checks an additive
+first release that uses only Kodi core dependencies. It keeps other listings,
+files and notices unchanged, checks the current withdrawal list, and requires
+the new release’s independent review and owner decision. It does not reapprove
+other releases or publish. Use the existing full production workflow for other
+changes.
+
 ## Private candidate qualification
 
 Before rights/native approval, copy this source into an isolated staging area
