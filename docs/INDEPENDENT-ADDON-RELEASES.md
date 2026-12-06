@@ -22,11 +22,13 @@ still needs the corresponding release process.
   remains permitted. Explicit revocation or takedown overrides carry-forward.
 - Verify the canonical retention ledger and bind its hash, the new ZIP,
   source commit, ordinary strict-v2 review record and its canonical JSON hash.
-  Reviewer and owner decisions remain distinct. Rights, technical, native,
+  The owner is the only required release approver and may record the rights
+  and technical findings in the owner role. A separate reviewer is optional;
+  do not label an owner’s own review as independent. Rights, technical, native,
   and owner decision evidence must reference in-scope immutable files as
-  `path sha256:<digest>`. Authenticate the decisions and verify the real
-  meaning of the evidence independently; filenames and hashes alone are
-  not authority.
+  `path sha256:<digest>`. Authenticate the owner’s decision and verify the
+  underlying evidence independently; filenames and hashes alone are not
+  authority. Owner approval does not override unresolved rights or failed tests.
 - Build and inspect the candidate with only the new files, selected catalog and
   checksum, and one new index card. Verify the full prepared tree:
 

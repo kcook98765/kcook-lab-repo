@@ -74,8 +74,10 @@ flags remain false. No real add-on release is approved by that setup.
 The [single add-on verifier](INDEPENDENT-ADDON-RELEASES.md) checks an additive
 first release that uses only Kodi core dependencies. It keeps other listings,
 files and notices unchanged, checks the current withdrawal list, and requires
-the new release’s independent review and owner decision. It does not reapprove
-other releases or publish. Use the existing full production workflow for other
+verified evidence and the owner’s release decision for the new package. The
+owner may record the evidence-backed rights and technical review; no second
+person needs to sign off for this path. It does not reapprove other releases
+or publish. Use the existing full production workflow for other
 changes.
 
 ## Private candidate qualification

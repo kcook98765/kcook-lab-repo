@@ -116,8 +116,26 @@ class SingleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'missing independent'):
             self.evaluate_review(z,review,evidence)
 
-    def test_owner_cannot_supply_independent_review(self):
+    def test_owner_can_supply_evidence_backed_review(self):
+        z,review,evidence=self.review_input()
+        for field in ('rights_review','technical_release'):
+            review[field].update(role='owner',actor=review['release_decision']['actor'])
+        self.assertEqual(self.evaluate_review(z,review,evidence)[0].get('id'),'script.demo')
+
+    def test_owner_cannot_misattribute_independent_review(self):
         z,review,evidence=self.review_input()
         review['rights_review']['actor']=review['release_decision']['actor']
-        with self.assertRaisesRegex(ValueError,'must be distinct'):
+        with self.assertRaisesRegex(ValueError,'attributed'):
+            self.evaluate_review(z,review,evidence)
+
+    def test_unrelated_actor_cannot_claim_owner_review(self):
+        z,review,evidence=self.review_input()
+        review['rights_review']['role']='owner'
+        with self.assertRaisesRegex(ValueError,'attributed'):
+            self.evaluate_review(z,review,evidence)
+
+    def test_owner_release_decision_is_mandatory(self):
+        z,review,evidence=self.review_input()
+        review['release_decision']['role']='independent_reviewer'
+        with self.assertRaisesRegex(ValueError,'owner release decision'):
             self.evaluate_review(z,review,evidence)

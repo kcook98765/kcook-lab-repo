@@ -111,10 +111,13 @@ def assess_new(blob, record, record_sha256, lanes, history, evidence_reader):
             'The new release is missing independent rights, technical, or owner approval')
     decisions=[record[k] for k in ('rights_review','technical_release','release_decision')]
     owner=decisions[-1]
-    require(owner['role']=='owner'
-            and all(a['role']=='independent_reviewer'
-                    and a['actor'].strip().casefold()!=owner['actor'].strip().casefold()
-                    for a in decisions[:2]), 'Owner and independent review roles must be distinct')
+    require(owner['role']=='owner','An explicit owner release decision is required')
+    owner_id=owner['actor'].strip().casefold()
+    for action in decisions[:2]:
+        same_owner=action['actor'].strip().casefold()==owner_id
+        require((action['role']=='owner' and same_owner) or
+                (action['role']=='independent_reviewer' and not same_owner),
+                'Review must be attributed to the authorizing owner or a distinct reviewer')
     decision_evidence=list(decisions)
     for lane in lanes:
         acceptance=record['compatibility'][lane]
