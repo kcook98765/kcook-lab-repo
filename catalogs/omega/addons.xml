@@ -74,6 +74,25 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
       </assets>
     </extension>
   </addon>
+  <addon id="script.addonexplorer" name="Add-on Explorer" version="0.5.3" provider-name="Add-on Explorer contributors">
+    <requires>
+      <import addon="xbmc.python" version="3.0.0" />
+    </requires>
+    <extension point="xbmc.python.script" library="default.py" />
+    <extension point="xbmc.addon.metadata">
+      <summary lang="en_GB">Browse installed Kodi add-ons</summary>
+      <description lang="en_GB">Browse, search, filter, and sort installed add-ons and their documentation.</description>
+      <platform>all</platform>
+      <license>MIT</license>
+      <website>https://github.com/kcook98765/kodi-addon-explorer</website>
+      <source>https://github.com/kcook98765/kodi-addon-explorer</source>
+      <assets>
+        <icon>resources/art/icon.png</icon>
+        <screenshot>resources/art/screenshot-01.png</screenshot>
+        <screenshot>resources/art/screenshot-02.png</screenshot>
+      </assets>
+    </extension>
+  </addon>
   <addon id="script.channelsdvr.hub" name="Channels DVR Hub" version="0.2.0" provider-name="Local development">
     <requires>
       <import addon="xbmc.python" version="3.0.1" />
