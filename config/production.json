@@ -238,6 +238,15 @@
       "lanes": [
         "omega"
       ]
+    },
+    {
+      "lanes": [
+        "omega"
+      ],
+      "review_record": "script.addonexplorer-0.5.3-owner-reviewed.json",
+      "review_record_sha256": "ca15313993ffbe8da1a3c2d4fa50a9ef3a7b4a02fabfc2cd5677b84bf209199e",
+      "sha256": "a053e4feea5af043a404b943efe0c97cdbb4820e2542a8ce796e233ad890bfbd",
+      "zip": "script.addonexplorer-0.5.3.zip"
     }
   ],
   "retained_installers": [

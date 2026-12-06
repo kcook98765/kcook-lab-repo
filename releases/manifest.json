@@ -89,6 +89,11 @@
       "id": "script.tessera.home",
       "version": "0.1.10",
       "sha256": "7cb6e733abe91b1dff21f12acd3283a8ebbbe5a55f9f7cd1447e0240eaf6626b"
+    },
+    {
+      "id": "script.addonexplorer",
+      "version": "0.5.3",
+      "sha256": "a053e4feea5af043a404b943efe0c97cdbb4820e2542a8ce796e233ad890bfbd"
     }
   ],
   "schema": 1
