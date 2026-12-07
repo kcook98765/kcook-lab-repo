@@ -15,6 +15,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import stat
+import tarfile
 import xml.etree.ElementTree as ET
 import zipfile
 from urllib.parse import urlsplit
@@ -319,6 +320,37 @@ def configuration(profile):
     ledger = path(ROOT, 'releases/candidate-manifest.json')
     assert json.loads(ledger.read_text()).get('repository_id') == config['addon_id']
     return config, candidate_file, ledger
+
+
+def audit_private_retention(profile, intake_path, ledger_path):
+    if profile == 'fixture':
+        return []
+    opts = json.loads((ROOT/intake_path).read_bytes())
+    if 'private_archive_retention' not in opts:
+        return []
+    entry = opts['private_archive_retention']
+    expected = dict(id='skin.aura', version='2.2.0',
+                    sha256='03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f')
+    assert profile == 'production'
+    successor = dict(id='skin.aura', version='2.2.1',
+                     sha256='5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b')
+    assert entry == {**expected, 'archive_sha256': '07b8e04e8fa0cfb4feea0cfb48a8a64204b5747ebb8c1686f2b667736082e3a2',
+                     'successor': successor, 'pages_commit': '2340354b744b43332fa6a00ba5fa458781e1d115'}
+    history = json.loads(ledger_path.read_bytes())['packages']
+    assert history.count(expected) == 1 and history.count(successor) == 1
+    assert all(record['sha256'] != expected['sha256'] for record in opts['packages'])
+    bundle = path(ROOT/'incoming','private-retention/aura-2.2.0-private-retention.tar.gz')
+    assert 0 < bundle.stat().st_size <= 64_000_000
+    raw = bundle.read_bytes()
+    assert digest(raw) == entry['archive_sha256']
+    with tarfile.open(fileobj=io.BytesIO(raw),mode='r:gz') as tf:
+        member = tf.getmember('intake/aura-revised-03ff16d2131a/skin.aura-2.2.0.zip')
+        assert member.isfile() and 0 < member.size <= 64_000_000
+        saved = tf.extractfile(member).read()
+    assert digest(saved) == expected['sha256']
+    manifest,_ = archive_files(saved)
+    assert (manifest.get('id'),manifest.get('version')) == (expected['id'],expected['version'])
+    return [expected]
 
 
 def archive_files(blob):
@@ -958,7 +990,11 @@ def reviewed_inputs(config, profile):
         expected[key] = {'blob': blob, 'files': files, 'lanes': [], 'fixture_only': False,
                          'provenance': {'source': 'ledger-pinned historical repository installer',
                                         'runtime_files': {n: digest(v) for n, v in files.items()}}}
+    archive = audit_private_retention(profile, f'config/{profile}.json', configuration(profile)[2])
     for old in history:
+        if old in archive:
+            assert (old['id'],old['version']) not in expected
+            continue
         if (old['id'], old['version']) == (config['addon_id'], config['version']):
             continue  # Generated installer is checked with the complete inventory below.
         assert digest(expected[(old['id'], old['version'])]['blob']) == old['sha256']
@@ -1029,6 +1065,8 @@ def audit(profile='fixture'):
     intake_path = 'config/candidate.json' if profile == 'candidate' else 'config/production.json'
     assert plan['input_config_sha256'] == digest((ROOT/intake_path).read_bytes())
     assert plan['retention_ledger_sha256'] == digest(ledger_file.read_bytes())
+    archived = audit_private_retention(profile, intake_path, ledger_file)
+    assert plan.get('private_archived_releases', []) == archived
     if 'candidate_context' in config:
         assert plan.get('candidate_context') == config['candidate_context']
         assert plan['proposed_actions'] == ['Local candidate feed preparation only; no remote writes']
@@ -1081,6 +1119,9 @@ def audit(profile='fixture'):
     if profile != 'fixture':
         hashes = {(p['id'], p['version']):p['sha256'] for p in plan['packages']}
         for old in json.loads(ledger_file.read_text())['packages']:
+            if old in archived:
+                assert (old['id'],old['version']) not in hashes
+                continue
             assert hashes.get((old['id'], old['version'])) == old['sha256'], 'Installer/package retention mismatch'
     expected_site = {'.nojekyll', 'index.html'}; assets = {}; packages = {}; receipts = []
     for record in plan['packages']:

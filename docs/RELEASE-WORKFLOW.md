@@ -255,3 +255,13 @@ admission pending until the owner makes those decisions. Use the normal
 production build, auditor, qualifier and publication preflight once the
 record is ready. The release plan's admission and coverage reports do not
 authorize external publication.
+
+## Aura 2.2.0 private retention
+
+The owner-approved Aura 2.2.1 cutover retired the public 2.2.0 installer and
+checksum. Both exact package records stay in the ledger. The build and
+independent audit require the checksummed private archive, reject 2.2.0 in
+public intake, and exclude it from the generated public site. This treatment
+is bound to Aura 2.2.0 and its verified 2.2.1 successor; it is not a general
+permission to withdraw, republish, or reapprove historical packages. Keep
+the archive in private operator-controlled storage.

@@ -13,6 +13,7 @@ from pathlib import Path, PurePosixPath
 import re
 import stat
 import sys
+import tarfile
 import zlib
 import xml.etree.ElementTree as ET
 import zipfile
@@ -413,6 +414,52 @@ def verify_skin_evidence_files(record):
     inspect(record)
 
 
+def archived_retention(profile):
+    if profile == 'fixture':
+        return []
+    inputs = json.loads((ROOT/f'config/{profile}.json').read_text())
+    if 'private_archive_retention' not in inputs:
+        return []
+    a = inputs['private_archive_retention']
+    k = {'id': 'skin.aura', 'version': '2.2.0',
+         'sha256': '03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f'}
+    require(profile == 'production' and isinstance(a, dict)
+            and set(a) == {*k, 'archive_sha256', 'successor', 'pages_commit'}
+            and all(a[x] == v for x, v in k.items())
+            and a['archive_sha256'] == '07b8e04e8fa0cfb4feea0cfb48a8a64204b5747ebb8c1686f2b667736082e3a2'
+            and a['successor'] == {'id': 'skin.aura', 'version': '2.2.1', 'sha256': '5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b'}
+            and a['pages_commit'] == '2340354b744b43332fa6a00ba5fa458781e1d115',
+            'Archive retention is limited to the exact retired Aura package')
+    ledger = json.loads(ledger_path(profile).read_text())['packages']
+    require(ledger.count(k) == 1 and ledger.count(a['successor']) == 1,
+            'Both retired and replacement Aura must be pinned in the retention ledger')
+    require(not any(item['sha256'] == k['sha256'] for item in inputs['packages']),
+            'Privately archived Aura cannot also enter public intake')
+    bundle = safe_path(ROOT/'incoming', 'private-retention/aura-2.2.0-private-retention.tar.gz')
+    require(0 < bundle.stat().st_size <= MAX_ZIP_BYTES, 'Archive retention bundle size exceeded')
+    data = bundle.read_bytes()
+    require(sha(data) == a['archive_sha256'], 'Private archive bundle hash mismatch')
+    member = 'intake/aura-revised-03ff16d2131a/skin.aura-2.2.0.zip'
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as tf:
+        item = tf.getmember(member)
+        require(item.isfile() and 0 < item.size <= MAX_ZIP_BYTES, 'Archive member is not a bounded regular file')
+        blob = tf.extractfile(item).read()
+    require(sha(blob) == k['sha256'], 'Archived ZIP differs from original approved bytes')
+    m,_ = inspect_zip(blob)
+    require((m.get('id'),m.get('version')) == (k['id'],k['version']), 'Archived Aura manifest mismatch')
+    return [k]
+
+
+def verify_archive_absent(output, archived, expected):
+    for a in archived:
+        aid,ver = a['id'],a['version']
+        name=f'{aid}-{ver}.zip'
+        require((aid,ver) not in expected, 'Archive-only identity present in public package set')
+        for p in (output/'site/packages'/aid/name,output/'release-assets'/name):
+            require(not p.exists() and not p.is_symlink() and not Path(str(p)+'.sha256').exists(),
+                    'Archive-only ZIP found in public output; start with clean staging')
+
+
 def production_packages(config, profile='production'):
     require(profile in ('production', 'candidate'), 'Invalid intake profile')
     inputs = json.loads((ROOT/f'config/{profile}.json').read_text())
@@ -490,11 +537,15 @@ def production_packages(config, profile='production'):
         packages.append({'blob': blob, 'lanes': item['lanes'], 'fixture_only': False,
                          'provenance': record, 'approval': approval, 'release_blockers': blockers})
     packages.extend(retained_installers(config, inputs, ledger))
+    archived = archived_retention(profile)
     current = {}
     for item in packages:
         manifest, _ = inspect_zip(item['blob'])
         current[(manifest.get('id'), manifest.get('version'))] = sha(item['blob'])
     for old in ledger['packages']:
+        if old in archived:
+            require((old['id'],old['version']) not in current, 'Archive-only package appeared in intake')
+            continue
         if (old['id'], old['version']) == (config.get('addon_id'), config.get('version')):
             # The generated installer is appended in build(); check its bytes there.
             continue
@@ -612,6 +663,7 @@ def build(profile):
     prefix = 'qualification/' if profile == 'fixture' else ('candidate/' if profile == 'candidate' else '')
     feedroot = site/prefix
     inputs = fixture_packages() if profile == 'fixture' else production_packages(config, profile)
+    archived = archived_retention(profile)
     installer_files = installer(config, profile)
     if profile == 'candidate':
         # Private preview only: never point its installer at the production feed.
@@ -631,7 +683,9 @@ def build(profile):
         for item in inputs:
             manifest, _ = inspect_zip(item['blob'])
             retained[(manifest.get('id'), manifest.get('version'))] = sha(item['blob'])
+        verify_archive_absent(output, archived, retained)
         for old in json.loads(ledger_path(profile).read_text())['packages']:
+            if old in archived: continue
             require(retained.get((old['id'], old['version'])) == old['sha256'],
                     'Historical release removed or changed (including installer)')
     records = []
@@ -753,6 +807,8 @@ def build(profile):
             'remote_actions_executed':[], 'live_https_verified':False}
     plan['release_blockers'] = sorted({blocker for item in inputs for blocker in item.get('release_blockers', [])}
         | ({'Private candidate profile cannot authorize publication'} if profile == 'candidate' else set()))
+    if archived:
+        plan['private_archived_releases'] = archived
     if 'candidate_context' in config:
         plan['candidate_context'] = config['candidate_context']
         plan['proposed_actions'] = ['Local candidate feed preparation only; no remote writes']
@@ -785,6 +841,10 @@ def verify(profile):
     for key,value in dependency_toolchain(profile).items():
         require(plan['toolchain'].get(key) == value, 'Stale official dependency adapter')
     reviewed = production_packages(config, profile) if profile != 'fixture' else []
+    archived = archived_retention(profile)
+    require(plan.get('private_archived_releases', []) == archived, 'Changed archive retention record')
+    if archived:
+        verify_archive_absent(output, archived, {(p['id'],p['version']) for p in plan['packages']})
     bindings_by_lane = {lane: {} for lane in config['lanes']}
     for item in reviewed:
         manifest, _ = inspect_zip(item['blob'])

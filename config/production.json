@@ -88,13 +88,13 @@
         "script.module.typing_extensions": "4.7.1",
         "script.module.unidecode": "1.3.6",
         "script.module.urllib3": "2.2.3",
-        "script.skin.info.service": "2.0.2",
+        "script.skin.info.service": "2.0.3",
         "script.skinshortcuts": "2.0.3",
         "script.xbmcbackup": "1.7.3"
       },
       "core_commit": "a3a448d26b8d560a65655dab2cd122994dc4e146",
-      "expires_at": "2026-12-06T00:41:16Z",
-      "retrieved_at": "2026-11-29T00:41:16Z",
+      "expires_at": "2026-12-13T22:25:55Z",
+      "retrieved_at": "2026-12-06T22:25:55Z",
       "roots": {
         "script.tvguide.fullscreen": {
           "package_sha256": "e22a4e4dfc3634a271b3945dc1a6f07a55c50f86e0699054f0e107411c8c292e",
@@ -102,14 +102,14 @@
           "version": "0.1.4"
         },
         "skin.aura": {
-          "package_sha256": "03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f",
-          "source_commit": "d858118c6fa28b01b49835eb097b8e631da7e52c",
-          "version": "2.2.0"
+          "package_sha256": "5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b",
+          "source_commit": "57ac84876c50c5758b8ce43f0c36c5b330c1391c",
+          "version": "2.2.1"
         }
       },
       "schema": 1,
-      "snapshot": "official/omega-0f399363df87.xml",
-      "snapshot_sha256": "0f399363df87ca22a608cce368214feb9562fb12839e06c8ff16b9788fbecb09",
+      "snapshot": "official/omega-3e3da9242035.xml",
+      "snapshot_sha256": "3e3da924203544668256850aad999971f86f2ee3379ec12842b9b6593fa50826",
       "source_url": "https://mirrors.kodi.tv/addons/omega/addons.xml.gz"
     }
   },
@@ -201,43 +201,34 @@
       "zip": "script.channelsdvr.hub-0.2.0.zip"
     },
     {
+      "lanes": [],
+      "review_record": "script.tessera.layout-0.8.7-010-retained-review.json",
+      "review_record_sha256": "0f2ad533a9a42a2a702fad31d00042f0a4a29e898d14121229939c5a19f7d5ca",
+      "sha256": "8bb5f993487f5eae1fcaf4201cbbcaa1ce0f20dad1b59895411f1e49550a22bf",
+      "zip": "script.tessera.layout-0.8.7.zip"
+    },
+    {
+      "lanes": [],
+      "review_record": "skin.tessera-0.8.7-010-retained-review.json",
+      "review_record_sha256": "63ee24dd304eac103b8f0302799a55b9f7c4586569a53dd96e88738e6aa3a3ea",
+      "sha256": "8bf4c8e555b4ccae2707e31d70723aaade2f64aad1c3993dc83534bf42b24616",
+      "zip": "skin.tessera-0.8.7.zip"
+    },
+    {
+      "lanes": [],
+      "review_record": "script.tessera.home-0.1.9-010-retained-review.json",
+      "review_record_sha256": "c7c23a1edc4e49bc36fa8c31addd16cae16a884e85eec9bc421fe17df559c653",
+      "sha256": "c4a274d9d02427282d9e5ad0f44c339e2aa0ea80da4b006ec5b4cfeb7e31984b",
+      "zip": "script.tessera.home-0.1.9.zip"
+    },
+    {
       "lanes": [
         "omega"
       ],
-      "review_record": "aura-2.2.0-03ff16d2131a-approved-exact-schema5.json",
-      "review_record_sha256": "6e2ed8485484600427b04900a2884977c3e308b148e2d5f162393d39f06ae376",
-      "sha256": "03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f",
-      "zip": "aura-revised-03ff16d2131a/skin.aura-2.2.0.zip"
-    },
-    {
-      "zip": "script.tessera.layout-0.8.7.zip",
-      "sha256": "8bb5f993487f5eae1fcaf4201cbbcaa1ce0f20dad1b59895411f1e49550a22bf",
-      "review_record": "script.tessera.layout-0.8.7-010-retained-review.json",
-      "review_record_sha256": "0f2ad533a9a42a2a702fad31d00042f0a4a29e898d14121229939c5a19f7d5ca",
-      "lanes": []
-    },
-    {
-      "zip": "skin.tessera-0.8.7.zip",
-      "sha256": "8bf4c8e555b4ccae2707e31d70723aaade2f64aad1c3993dc83534bf42b24616",
-      "review_record": "skin.tessera-0.8.7-010-retained-review.json",
-      "review_record_sha256": "63ee24dd304eac103b8f0302799a55b9f7c4586569a53dd96e88738e6aa3a3ea",
-      "lanes": []
-    },
-    {
-      "zip": "script.tessera.home-0.1.9.zip",
-      "sha256": "c4a274d9d02427282d9e5ad0f44c339e2aa0ea80da4b006ec5b4cfeb7e31984b",
-      "review_record": "script.tessera.home-0.1.9-010-retained-review.json",
-      "review_record_sha256": "c7c23a1edc4e49bc36fa8c31addd16cae16a884e85eec9bc421fe17df559c653",
-      "lanes": []
-    },
-    {
-      "zip": "script.tessera.home-0.1.10.zip",
-      "sha256": "7cb6e733abe91b1dff21f12acd3283a8ebbbe5a55f9f7cd1447e0240eaf6626b",
       "review_record": "tessera-hub-0.1.10-omega-alpha-review.json",
       "review_record_sha256": "e3c70b147ae7f6c9d22f1ece3cb8507fbfdf23878df28fe15a9a19e1cea383a2",
-      "lanes": [
-        "omega"
-      ]
+      "sha256": "7cb6e733abe91b1dff21f12acd3283a8ebbbe5a55f9f7cd1447e0240eaf6626b",
+      "zip": "script.tessera.home-0.1.10.zip"
     },
     {
       "lanes": [
@@ -247,8 +238,29 @@
       "review_record_sha256": "ca15313993ffbe8da1a3c2d4fa50a9ef3a7b4a02fabfc2cd5677b84bf209199e",
       "sha256": "a053e4feea5af043a404b943efe0c97cdbb4820e2542a8ce796e233ad890bfbd",
       "zip": "script.addonexplorer-0.5.3.zip"
+    },
+    {
+      "lanes": [
+        "omega"
+      ],
+      "review_record": "skin.aura-2.2.1-approved.json",
+      "review_record_sha256": "a11d4ca7c9c7ee6b8d8264f8889faa8bd12f93c6ebad09995c9b24554f469f82",
+      "sha256": "5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b",
+      "zip": "skin.aura-2.2.1.zip"
     }
   ],
+  "private_archive_retention": {
+    "archive_sha256": "07b8e04e8fa0cfb4feea0cfb48a8a64204b5747ebb8c1686f2b667736082e3a2",
+    "id": "skin.aura",
+    "pages_commit": "2340354b744b43332fa6a00ba5fa458781e1d115",
+    "sha256": "03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f",
+    "successor": {
+      "id": "skin.aura",
+      "sha256": "5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b",
+      "version": "2.2.1"
+    },
+    "version": "2.2.0"
+  },
   "retained_installers": [
     {
       "id": "repository.ai.kodi",

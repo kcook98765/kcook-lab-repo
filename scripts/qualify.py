@@ -138,7 +138,10 @@ def qualify(profile='fixture'):
     else:
         ledger = json.loads(repo.ledger_path(profile).read_text())
         prefix = 'candidate/' if profile == 'candidate' else ''
+        archived = repo.archived_retention(profile)
         for old in ledger['packages']:
+            if old in archived:
+                continue
             path = site/prefix/f'packages/{old["id"]}/{old["id"]}-{old["version"]}.zip'
             repo.require(path.is_file() and repo.sha(path.read_bytes()) == old['sha256'], 'Previous version not retained')
             retained.append(old['id']+'-'+old['version'])
