@@ -172,7 +172,7 @@ Open Tessera Hub from Program add-ons without switching skins. Arrange media, sh
       </assets>
     </extension>
   </addon>
-  <addon id="skin.aura" name="Aura" provider-name="kcook98765" version="2.2.0">
+  <addon id="skin.aura" name="Aura" provider-name="kcook98765" version="2.2.1">
     <requires>
       <import addon="xbmc.gui" version="5.17.0" />
       <import addon="xbmc.python" version="3.0.1" />
@@ -198,7 +198,7 @@ Open Tessera Hub from Program add-ons without switching skins. Arrange media, sh
       <description lang="de_DE">Aura ist ein sehr anpassbarer Skin mit mehreren Widgets und einem horizontalen Home-Menü. Aura kombiniert den Minimalismus und die abgerundeten Kanten von Arctic Zephyr mit der eleganten Anpassungsfähigkeit von Horizon. Während das beste Aura-Erlebnis mit einer Fernbedienung geboten wird, wurde Aura so konzipiert, dass es auch Maus- und Touch-Benutzern nach Möglichkeit entgegenkommt.</description>
       <platform>all</platform>
       <license>Creative Commons Attribution Non-Commercial Share-Alike 4.0</license>
-      <forum>https://forum.kodi.tv/showthread.php?tid=328558</forum>
+      <forum>https://forum.kodi.tv/showthread.php?tid=389836</forum>
       <source>https://github.com/kcook98765/skin.aura</source>
       <assets>
         <icon>icon.png</icon>
