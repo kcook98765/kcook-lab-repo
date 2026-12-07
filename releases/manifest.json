@@ -99,6 +99,11 @@
       "id": "skin.aura",
       "version": "2.2.1",
       "sha256": "5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b"
+    },
+    {
+      "id": "script.addonexplorer",
+      "version": "0.5.4",
+      "sha256": "892c1385cdd419ffa780a3486032ca729662cee6d5efbc778dda571de8529693"
     }
   ],
   "schema": 1

@@ -231,11 +231,9 @@
       "zip": "script.tessera.home-0.1.10.zip"
     },
     {
-      "lanes": [
-        "omega"
-      ],
-      "review_record": "script.addonexplorer-0.5.3-owner-reviewed.json",
-      "review_record_sha256": "ca15313993ffbe8da1a3c2d4fa50a9ef3a7b4a02fabfc2cd5677b84bf209199e",
+      "lanes": [],
+      "review_record": "script.addonexplorer-0.5.3-retained-review.json",
+      "review_record_sha256": "bee9f8b0f66b123934495a0fa6cd57360aeccf19cb158697fb88d4cf6c75c892",
       "sha256": "a053e4feea5af043a404b943efe0c97cdbb4820e2542a8ce796e233ad890bfbd",
       "zip": "script.addonexplorer-0.5.3.zip"
     },
@@ -247,6 +245,15 @@
       "review_record_sha256": "a11d4ca7c9c7ee6b8d8264f8889faa8bd12f93c6ebad09995c9b24554f469f82",
       "sha256": "5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b",
       "zip": "skin.aura-2.2.1.zip"
+    },
+    {
+      "lanes": [
+        "omega"
+      ],
+      "review_record": "script.addonexplorer-0.5.4-reviewed.json",
+      "review_record_sha256": "95b258aa9212775291b3fbec25ec93c8aad3ab9074c8a3a856317f35841f1e77",
+      "sha256": "892c1385cdd419ffa780a3486032ca729662cee6d5efbc778dda571de8529693",
+      "zip": "script.addonexplorer-0.5.4.zip"
     }
   ],
   "private_archive_retention": {
