@@ -104,6 +104,11 @@
       "id": "script.addonexplorer",
       "version": "0.5.4",
       "sha256": "892c1385cdd419ffa780a3486032ca729662cee6d5efbc778dda571de8529693"
+    },
+    {
+      "id": "script.reset_watchedstate",
+      "version": "0.0.7",
+      "sha256": "fca902b349722c5e635f71587b8d95a05f9cecb49c58d9cae74a8cde810993ca"
     }
   ],
   "schema": 1
