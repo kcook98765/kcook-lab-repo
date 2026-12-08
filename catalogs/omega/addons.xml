@@ -110,7 +110,7 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
       <news>0.2.0 ALPHA owner-review candidate: Modernized Hub navigation, full-screen Guide, recording categories, unified DVR and Search, startup and browsing preferences, and native playback presentation options. Real live TV acceptance and compact Now Playing controls remain pending.</news>
     </extension>
   </addon>
-  <addon id="script.reset_watchedstate" name="Reset Watchedstate" version="0.0.7" provider-name="kcook98765">
+  <addon id="script.reset_watchedstate" name="Reset Watchedstate" version="0.0.8" provider-name="kcook98765">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
     </requires>
