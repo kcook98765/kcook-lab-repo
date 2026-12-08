@@ -109,6 +109,11 @@
       "id": "script.reset_watchedstate",
       "version": "0.0.7",
       "sha256": "fca902b349722c5e635f71587b8d95a05f9cecb49c58d9cae74a8cde810993ca"
+    },
+    {
+      "id": "script.reset_watchedstate",
+      "version": "0.0.8",
+      "sha256": "78b5a68fcb8cb02247744d32a23a1afd6ab3142484e6fe15e604e83e651f2656"
     }
   ],
   "schema": 1
