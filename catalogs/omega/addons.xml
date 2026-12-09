@@ -194,7 +194,7 @@ Open Tessera Hub from Program add-ons without switching skins. Arrange media, sh
       </assets>
     </extension>
   </addon>
-  <addon id="skin.aura" name="Aura" provider-name="kcook98765" version="2.2.1">
+  <addon id="skin.aura" name="Aura" provider-name="kcook98765" version="2.2.2">
     <requires>
       <import addon="xbmc.gui" version="5.17.0" />
       <import addon="xbmc.python" version="3.0.1" />
