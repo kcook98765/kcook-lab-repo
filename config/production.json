@@ -102,9 +102,9 @@
           "version": "0.1.4"
         },
         "skin.aura": {
-          "package_sha256": "5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b",
-          "source_commit": "57ac84876c50c5758b8ce43f0c36c5b330c1391c",
-          "version": "2.2.1"
+          "package_sha256": "6b5976af832acdeaa9178f517a6d5915a9d6ff77e5cb89df2b6d0259ea293c54",
+          "source_commit": "913f7a571367ed83cfc1c0de2b0bb0d96dd8832d",
+          "version": "2.2.2"
         }
       },
       "schema": 1,
@@ -238,11 +238,9 @@
       "zip": "script.addonexplorer-0.5.3.zip"
     },
     {
-      "lanes": [
-        "omega"
-      ],
-      "review_record": "skin.aura-2.2.1-approved.json",
-      "review_record_sha256": "a11d4ca7c9c7ee6b8d8264f8889faa8bd12f93c6ebad09995c9b24554f469f82",
+      "lanes": [],
+      "review_record": "skin.aura-2.2.1-retained-review.json",
+      "review_record_sha256": "72ec92c9de00c17d600af1e567a324c75febebf8befed62379669739bc7651cc",
       "sha256": "5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b",
       "zip": "skin.aura-2.2.1.zip"
     },
@@ -254,6 +252,15 @@
       "review_record_sha256": "95b258aa9212775291b3fbec25ec93c8aad3ab9074c8a3a856317f35841f1e77",
       "sha256": "892c1385cdd419ffa780a3486032ca729662cee6d5efbc778dda571de8529693",
       "zip": "script.addonexplorer-0.5.4.zip"
+    },
+    {
+      "lanes": [
+        "omega"
+      ],
+      "review_record": "skin.aura-2.2.2-review.json",
+      "review_record_sha256": "cfb5d02ac9b8dd994fe10e6a20a23a2d853e0bc17d5637b4003a2e2a6166e52b",
+      "sha256": "6b5976af832acdeaa9178f517a6d5915a9d6ff77e5cb89df2b6d0259ea293c54",
+      "zip": "skin.aura-2.2.2.zip"
     }
   ],
   "private_archive_retention": {

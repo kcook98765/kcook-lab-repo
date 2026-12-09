@@ -124,6 +124,11 @@
       "id": "script.reset_watchedstate",
       "version": "0.0.10",
       "sha256": "b628d8d357a79d3f65f61e4270c3ea2a7e60ee4605d2c7d899df1bacbb2e87e3"
+    },
+    {
+      "id": "skin.aura",
+      "version": "2.2.2",
+      "sha256": "6b5976af832acdeaa9178f517a6d5915a9d6ff77e5cb89df2b6d0259ea293c54"
     }
   ],
   "schema": 1
