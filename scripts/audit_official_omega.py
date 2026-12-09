@@ -146,7 +146,10 @@ def resolve(manifests, builtins, external_dependencies, incoming_root, lane, bin
                   'source_commit':'bf4f74a2a0d4b80670213f0b6fdb8728b33dd5ab'} or bind == {
                   'version': '2.2.0',
                   'package_sha256': '03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f',
-                  'source_commit': 'd858118c6fa28b01b49835eb097b8e631da7e52c'} or bind == {'package_sha256': '5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b', 'source_commit': '57ac84876c50c5758b8ce43f0c36c5b330c1391c', 'version': '2.2.1'}) and
+                  'source_commit': 'd858118c6fa28b01b49835eb097b8e631da7e52c'} or bind == {'package_sha256': '5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b', 'source_commit': '57ac84876c50c5758b8ce43f0c36c5b330c1391c', 'version': '2.2.1'} or bind == {
+                    'version': '2.2.2',
+                    'package_sha256': '6b5976af832acdeaa9178f517a6d5915a9d6ff77e5cb89df2b6d0259ea293c54',
+                    'source_commit': '913f7a571367ed83cfc1c0de2b0bb0d96dd8832d'}) and
               isinstance(bind['package_sha256'], str) and re.fullmatch('[0-9a-f]{64}', bind['package_sha256']) and
               isinstance(bind['source_commit'], str) and re.fullmatch('[0-9a-f]{40}', bind['source_commit']), 'invalid Aura artifact binding')
     if TVGUIDE in data['roots']:
