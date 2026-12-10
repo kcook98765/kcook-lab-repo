@@ -129,6 +129,11 @@
       "id": "skin.aura",
       "version": "2.2.2",
       "sha256": "6b5976af832acdeaa9178f517a6d5915a9d6ff77e5cb89df2b6d0259ea293c54"
+    },
+    {
+      "id": "script.channelsdvr.hub",
+      "version": "0.2.1",
+      "sha256": "be422c49d6b36e3bc410226a94b3ee1275fd010d7ae54c7ecdebce5186ee07ce"
     }
   ],
   "schema": 1
