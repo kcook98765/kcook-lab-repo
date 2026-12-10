@@ -282,11 +282,9 @@
       "zip": "script.reset_watchedstate-0.0.9.zip"
     },
     {
-      "lanes": [
-        "omega"
-      ],
-      "review_record": "reset-0.0.10-current-intake-review.json",
-      "review_record_sha256": "384249768b3ebe9377e52aa2bcbdd800e42ab56c1c67bc7b449196fa4a10baf7",
+      "lanes": [],
+      "review_record": "reset-0.0.10-retained-for-0.0.11-review.json",
+      "review_record_sha256": "b350f4ef8afcd14faaac5931ccd8b02d7c1dd0f64fb8f8c5a7c6470e8d613999",
       "sha256": "b628d8d357a79d3f65f61e4270c3ea2a7e60ee4605d2c7d899df1bacbb2e87e3",
       "zip": "script.reset_watchedstate-0.0.10.zip"
     },
@@ -298,6 +296,15 @@
       "review_record_sha256": "31f7cae651ce3d08fc3471f7fc60bdf2d0a86a8f9d1bcc413d0bc2de7122fef6",
       "sha256": "be422c49d6b36e3bc410226a94b3ee1275fd010d7ae54c7ecdebce5186ee07ce",
       "zip": "script.channelsdvr.hub-0.2.1.zip"
+    },
+    {
+      "lanes": [
+        "omega"
+      ],
+      "review_record": "reset-0.0.11-review.json",
+      "review_record_sha256": "896892ab708b425e191d3d96f17930d4ea04db3a2275d04cc422ead30e2cd0ed",
+      "sha256": "ae4cf261f263119fb10edc5d9312d81db684bd76d55cfea22e003b0d84baf5e4",
+      "zip": "script.reset_watchedstate-0.0.11.zip"
     }
   ],
   "private_archive_retention": {
