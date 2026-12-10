@@ -74,7 +74,7 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
       </assets>
     </extension>
   </addon>
-  <addon id="script.addonexplorer" name="Add-on Explorer" version="0.5.4" provider-name="Add-on Explorer contributors">
+  <addon id="script.addonexplorer" name="Add-on Explorer" version="0.6.0" provider-name="Add-on Explorer contributors">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
     </requires>
