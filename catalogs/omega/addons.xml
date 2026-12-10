@@ -111,7 +111,7 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
       <news>0.2.1 ALPHA: Readable dashboard cards at 720p, separate active-screen and remote-focus indicators, predictable vertical boundaries and Back restoring the selected dashboard shortcut. Real live TV and compact Now Playing controls remain unqualified.</news>
     </extension>
   </addon>
-  <addon id="script.reset_watchedstate" name="Reset Watchedstate" version="0.0.10" provider-name="kcook98765">
+  <addon id="script.reset_watchedstate" name="Reset Watchedstate" version="0.0.11" provider-name="kcook98765">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
     </requires>
@@ -123,6 +123,7 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
       <summary lang="de_DE">Setzt den gesehen Status automatisiert zurück</summary>
       <description lang="en_GB">Preview or reset watched movies and optional TV episodes older than a chosen last-played cutoff. Dry run is the default. Manual resets require confirmation; optional unattended resets require separate authorization. Review locally stored maintenance history.</description>
       <description lang="de_DE">Zeigt passende Filme und optional Serienfolgen an oder setzt deren Gesehen-Status nach Ablauf der gewählten Anzahl von Tagen zurück.</description>
+      <news>0.0.11: Authorize automatic resets directly from status, with saved-filter confirmation and clearer scheduling and history labels. Reset rules are unchanged.</news>
       <platform>all</platform>
       <license>GPL-2.0-only</license>
       <assets>
