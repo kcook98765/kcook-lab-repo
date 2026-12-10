@@ -139,6 +139,11 @@
       "id": "script.reset_watchedstate",
       "version": "0.0.11",
       "sha256": "ae4cf261f263119fb10edc5d9312d81db684bd76d55cfea22e003b0d84baf5e4"
+    },
+    {
+      "id": "script.channelsdvr.hub",
+      "version": "0.3.0",
+      "sha256": "5366bc16b8887eba1555e6dcca299f06d020bfeccc454b47ad15e5d60c1ab5f6"
     }
   ],
   "schema": 1
