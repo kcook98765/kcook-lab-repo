@@ -275,5 +275,6 @@ The exact historical 0.0.10 sidecar is also kept byte-for-byte, including its
 filename. The normal 1980 timestamp and checksum conventions apply to other
 new, fixture and candidate packages. All archive safety, identity, inventory,
 materials, scope, runtime, technical and release gates remain unchanged.
-0.0.7–0.0.9 are retained downloads only; avoid installing 0.0.8 due to its
-misleading status label. 0.0.10 remains the sole active Reset Omega version.
+0.0.7–0.0.10 are retained downloads only; avoid installing 0.0.8 due to its
+misleading status label. 0.0.11 is the sole active Reset Omega version and
+uses the normal 1980 ZIP format and checksum conventions.
