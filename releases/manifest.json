@@ -144,6 +144,11 @@
       "id": "script.channelsdvr.hub",
       "version": "0.3.0",
       "sha256": "5366bc16b8887eba1555e6dcca299f06d020bfeccc454b47ad15e5d60c1ab5f6"
+    },
+    {
+      "id": "script.addonexplorer",
+      "version": "0.6.0",
+      "sha256": "790b81e5aa830814d3b0691b82de82eb461d1ab343dcf58815cf143f9e4d3bec"
     }
   ],
   "schema": 1
