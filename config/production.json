@@ -14,8 +14,8 @@
         "script.module.urllib3": "2.2.3"
       },
       "core_commit": "e12e66e019af29ba9d5f5a2614315b15a138b81a",
-      "expires_at": "2026-12-07T23:13:01Z",
-      "retrieved_at": "2026-11-30T23:13:01Z",
+      "expires_at": "2026-12-17T01:18:27Z",
+      "retrieved_at": "2026-12-10T01:18:27Z",
       "roots": {
         "script.tvguide.fullscreen": {
           "package_sha256": "76533fcb570cd813e2deb885c919b59eea21171c6ce344d5a40ef5d8fba287b9",
@@ -42,8 +42,8 @@
         "script.module.urllib3": "2.2.3"
       },
       "core_commit": "4b95737efaddf7c869736e539318f18433413ff1",
-      "expires_at": "2026-12-07T23:13:01Z",
-      "retrieved_at": "2026-11-30T23:13:01Z",
+      "expires_at": "2026-12-17T01:18:27Z",
+      "retrieved_at": "2026-12-10T01:18:27Z",
       "roots": {
         "script.tvguide.fullscreen": {
           "package_sha256": "e22a4e4dfc3634a271b3945dc1a6f07a55c50f86e0699054f0e107411c8c292e",
@@ -52,8 +52,8 @@
         }
       },
       "schema": 1,
-      "snapshot": "official/nexus-4e074db0f451.xml",
-      "snapshot_sha256": "4e074db0f4515bc18fa291a02a80ae7925822e94452f0c9ff85102c87da91387",
+      "snapshot": "official/nexus-61657231dcab.xml",
+      "snapshot_sha256": "61657231dcabd5c8042f37ba79b059d982af0c26422d992ba35305ed27bdfc65",
       "source_url": "https://mirrors.kodi.tv/addons/nexus/addons.xml.gz"
     },
     "official_omega": {
@@ -192,11 +192,9 @@
       "zip": "script.channelsdvr.hub-0.1.4.zip"
     },
     {
-      "lanes": [
-        "omega"
-      ],
-      "review_record": "hub-0.2.0-approved-admission-review.json",
-      "review_record_sha256": "cfef4bc5d7bd35efaa147b2dab861ce00ef63ad5e1f0f6368aac3e5274de298c",
+      "lanes": [],
+      "review_record": "hub-0.2.0-retained-for-0.2.1-review.json",
+      "review_record_sha256": "8677b3f6d07d7bb193c26474b1fc1ae3e5a327b93c65539f3f43cc0fd46b29e5",
       "sha256": "bcf1f85a44b2428e676517757e76de8b348108045400a57618f2f5eec14bce42",
       "zip": "script.channelsdvr.hub-0.2.0.zip"
     },
@@ -261,6 +259,45 @@
       "review_record_sha256": "cfb5d02ac9b8dd994fe10e6a20a23a2d853e0bc17d5637b4003a2e2a6166e52b",
       "sha256": "6b5976af832acdeaa9178f517a6d5915a9d6ff77e5cb89df2b6d0259ea293c54",
       "zip": "skin.aura-2.2.2.zip"
+    },
+    {
+      "lanes": [],
+      "review_record": "reset-0.0.7-current-intake-review.json",
+      "review_record_sha256": "69200d5a5256db7042d2133cb6a9d89b9d1d0c4460afb2b3e07fcb1e890be84f",
+      "sha256": "fca902b349722c5e635f71587b8d95a05f9cecb49c58d9cae74a8cde810993ca",
+      "zip": "script.reset_watchedstate-0.0.7.zip"
+    },
+    {
+      "lanes": [],
+      "review_record": "reset-0.0.8-current-intake-review.json",
+      "review_record_sha256": "b28a2fcd31117cb1e511e91400d1b94b046e28be0188b8373d2644eeee6081ac",
+      "sha256": "78b5a68fcb8cb02247744d32a23a1afd6ab3142484e6fe15e604e83e651f2656",
+      "zip": "script.reset_watchedstate-0.0.8.zip"
+    },
+    {
+      "lanes": [],
+      "review_record": "reset-0.0.9-current-intake-review.json",
+      "review_record_sha256": "3e6d48276ba9047d814a50c6bb6f8a5b64844986864ddd2018f2af12857a171e",
+      "sha256": "3105c17864807fa949591403670b1389df2cdc5b4b9faa4653c5c3e4ff878e0a",
+      "zip": "script.reset_watchedstate-0.0.9.zip"
+    },
+    {
+      "lanes": [
+        "omega"
+      ],
+      "review_record": "reset-0.0.10-current-intake-review.json",
+      "review_record_sha256": "384249768b3ebe9377e52aa2bcbdd800e42ab56c1c67bc7b449196fa4a10baf7",
+      "sha256": "b628d8d357a79d3f65f61e4270c3ea2a7e60ee4605d2c7d899df1bacbb2e87e3",
+      "zip": "script.reset_watchedstate-0.0.10.zip"
+    },
+    {
+      "lanes": [
+        "omega"
+      ],
+      "review_record": "hub-0.2.1-approved-admission-review.json",
+      "review_record_sha256": "31f7cae651ce3d08fc3471f7fc60bdf2d0a86a8f9d1bcc413d0bc2de7122fef6",
+      "sha256": "be422c49d6b36e3bc410226a94b3ee1275fd010d7ae54c7ecdebce5186ee07ce",
+      "zip": "script.channelsdvr.hub-0.2.1.zip"
     }
   ],
   "private_archive_retention": {

@@ -353,8 +353,32 @@ def audit_private_retention(profile, intake_path, ledger_path):
     return [expected]
 
 
-def archive_files(blob):
+# Already-published immutable Reset Watchedstate archives used this
+# deterministic older format. Both the exact digest and ledger row are required.
+RESET_RETAINED_ARCHIVES = {
+    '78b5a68fcb8cb02247744d32a23a1afd6ab3142484e6fe15e604e83e651f2656': '0.0.8',
+    '3105c17864807fa949591403670b1389df2cdc5b4b9faa4653c5c3e4ff878e0a': '0.0.9',
+    'b628d8d357a79d3f65f61e4270c3ea2a7e60ee4605d2c7d899df1bacbb2e87e3': '0.0.10',
+}
+
+
+def audit_package_sidecar(identity, checksum, production_history):
+    retained = {'id': 'script.reset_watchedstate', 'version': '0.0.10',
+                'sha256': 'b628d8d357a79d3f65f61e4270c3ea2a7e60ee4605d2c7d899df1bacbb2e87e3'}
+    if (identity == (retained['id'], retained['version']) and checksum == retained['sha256']
+            and retained in production_history):
+        return (checksum + '  script.reset_watchedstate-0.0.10.zip\n').encode()
+    return (checksum + '\n').encode()
+
+
+def archive_files(blob, production_history=()):
     assert len(blob) <= 64_000_000
+    legacy_id = 'script.reset_watchedstate'
+    checksum = digest(blob)
+    legacy_version = RESET_RETAINED_ARCHIVES.get(checksum)
+    retained = (legacy_version is not None and
+                {'id': legacy_id, 'version': legacy_version, 'sha256': checksum} in production_history)
+    required_date = (2020, 1, 1, 0, 0, 0) if retained else (1980, 1, 1, 0, 0, 0)
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         infos = z.infolist(); names = z.namelist()
         assert 0 < len(names) <= 10000 and names == sorted(names)
@@ -367,7 +391,7 @@ def archive_files(blob):
             assert len(p.parts) >= 2
             assert not any(parent.as_posix().casefold() in folded for parent in p.parents)
             assert not info.is_dir() and not info.flag_bits & 1
-            assert info.date_time == (1980, 1, 1, 0, 0, 0)
+            assert info.date_time == required_date, 'Noncanonical ZIP timestamp'
             mode = info.external_attr >> 16
             assert stat.S_ISREG(mode) and mode & 0o777 == 0o644
             roots.add(p.parts[0]); name = '/'.join(p.parts[1:])
@@ -383,6 +407,8 @@ def archive_files(blob):
     manifest = xml(files['addon.xml'])
     assert manifest.tag == 'addon' and ID.fullmatch(manifest.get('id', ''))
     numeric(manifest.get('version'))
+    if retained:
+        assert (manifest.get('id'), manifest.get('version')) == (legacy_id, legacy_version)
     assert roots == {manifest.get('id')} and manifest.get('name') and manifest.get('provider-name')
     metas = manifest.findall("extension[@point='xbmc.addon.metadata']")
     assert len(metas) == 1
@@ -823,9 +849,9 @@ def reviewed_inputs(config, profile):
             assert all(type(acceptance[k]) is bool for k in ['static_accepted', 'runtime_accepted'])
             assert isinstance(acceptance['evidence'], list)
             assert all(isinstance(e, str) and e.strip() for e in acceptance['evidence'])
-        manifest, files = archive_files(blob)
-        assert {n:digest(b) for n,b in files.items()} == record['runtime_files']
         history = json.loads(configuration(profile)[2].read_text())['packages']
+        manifest, files = archive_files(blob, history if profile == 'production' else ())
+        assert {n:digest(b) for n,b in files.items()} == record['runtime_files']
         verify_skin_evidence_files(record)
         assert record.get('schema_version') == 5 or 'original_assets_admission' not in record
         assert beta_policy == ('aura_beta_admission' in record)
@@ -1132,9 +1158,11 @@ def audit(profile='fixture'):
         assert record['path'] == relative
         blob = path(site, relative).read_bytes()
         assert len(blob) == record['bytes'] and digest(blob) == record['sha256']
-        assert digest(blob) == path(site, relative+'.sha256').read_text().strip()
+        history = json.loads(ledger_file.read_text())['packages'] if profile == 'production' else ()
+        sidecar = audit_package_sidecar(key, digest(blob), history)
+        assert path(site, relative+'.sha256').read_bytes() == sidecar
         if 'blob' in reviewed: assert blob == reviewed['blob'] and record['provenance'] == reviewed['provenance']
-        manifest, files = archive_files(blob)
+        manifest, files = archive_files(blob, history)
         assert (manifest.get('id'), manifest.get('version')) == key
         assert {n:digest(b) for n,b in files.items()} == record['provenance']['runtime_files']
         if 'manifest' in reviewed:
@@ -1152,7 +1180,7 @@ def audit(profile='fixture'):
                 assert d.findtext('hashes') == 'sha256' and d.find('checksum').get('verify') == 'sha256'
         else: assert files == reviewed['files']
         mirror = Path(relative).name
-        for name,data in [(mirror,blob), (mirror+'.sha256',(digest(blob)+'\n').encode())]:
+        for name,data in [(mirror,blob), (mirror+'.sha256',sidecar)]:
             assert path(out/'release-assets', name).read_bytes() == data
             assets[name] = digest(data)
         expected_site.update([relative, relative+'.sha256'])

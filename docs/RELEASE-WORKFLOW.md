@@ -265,3 +265,15 @@ public intake, and exclude it from the generated public site. This treatment
 is bound to Aura 2.2.0 and its verified 2.2.1 successor; it is not a general
 permission to withdraw, republish, or reapprove historical packages. Keep
 the archive in private operator-controlled storage.
+
+## Exact historic Reset Watchedstate archive format
+
+Three immutable, already-published Reset Watchedstate versions (0.0.8 through
+0.0.10) used deterministic 2020-01-01 ZIP timestamps. Production independent
+audit recognizes only their exact ID/version/full SHA-256 in the existing ledger.
+The exact historical 0.0.10 sidecar is also kept byte-for-byte, including its
+filename. The normal 1980 timestamp and checksum conventions apply to other
+new, fixture and candidate packages. All archive safety, identity, inventory,
+materials, scope, runtime, technical and release gates remain unchanged.
+0.0.7–0.0.9 are retained downloads only; avoid installing 0.0.8 due to its
+misleading status label. 0.0.10 remains the sole active Reset Omega version.

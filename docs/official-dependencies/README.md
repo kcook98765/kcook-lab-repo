@@ -62,3 +62,10 @@ TV-Guide-only private candidate instead selects only its own ten-provider closur
 The public enrollment JSON files are proposals, not live production admission.
 Matrix remains policy-blocked for the unresolved historical native crash even
 though exact metadata closure and a separately reported bounded smoke succeeded.
+
+The Matrix and Nexus gzip/sidecars named by their December 10, 2026 refresh
+can reconstruct the corresponding ignored intake XML. Their upstream MD5 and
+SHA-256 both matched; the existing exact root binding, provider allowlist and
+all ten resolved external versions and edges per lane remained identical.
+Matrix XML is byte-identical to the prior acquisition. Nexus XML changed
+upstream but did not change the bound TV Guide dependency closure.

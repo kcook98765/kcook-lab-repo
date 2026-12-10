@@ -655,6 +655,17 @@ def write_output(path, data, immutable=False):
         require(path.read_bytes() == data, 'Immutable version/path would change: ' + str(path))
     path.write_bytes(data)
 
+def package_sidecar(profile, addon_id, version, checksum):
+    """Preserve the published sidecar only for its exact immutable Reset release."""
+    frozen = ('script.reset_watchedstate', '0.0.10',
+              'b628d8d357a79d3f65f61e4270c3ea2a7e60ee4605d2c7d899df1bacbb2e87e3')
+    if profile == 'production' and (addon_id, version, checksum) == frozen:
+        history = json.loads(ledger_path(profile).read_text())['packages']
+        if {'id': addon_id, 'version': version, 'sha256': checksum} in history:
+            return (checksum + '  script.reset_watchedstate-0.0.10.zip\n').encode()
+    return (checksum + '\n').encode()
+
+
 def build(profile):
     require(profile in ('fixture', 'production', 'candidate'), 'Invalid profile')
     config = load_config(profile)
@@ -697,7 +708,7 @@ def build(profile):
         require((aid,ver) not in identities, 'Duplicate release identity')
         identities.add((aid,ver))
         relative = f'packages/{aid}/{aid}-{ver}.zip'
-        checksum = (sha(item['blob'])+'\n').encode()
+        checksum = package_sidecar(profile, aid, ver, sha(item['blob']))
         for target in [feedroot/relative, output/'release-assets'/f'{aid}-{ver}.zip']:
             write_output(target, item['blob'], immutable=True)
             write_output(Path(str(target)+'.sha256'), checksum, immutable=True)
@@ -866,7 +877,10 @@ def verify(profile):
     for record in plan['packages']:
         blob = safe_path(site,record['path']).read_bytes()
         require(sha(blob) == record['sha256'], 'Package hash mismatch')
-        require(Path(str(site/record['path'])+'.sha256').read_text().strip() == sha(blob), 'Package sidecar mismatch')
+        checksum = package_sidecar(profile, record['id'], record['version'], sha(blob))
+        require(Path(str(site/record['path'])+'.sha256').read_bytes() == checksum, 'Package sidecar mismatch')
+        require((output/'release-assets'/(Path(record['path']).name+'.sha256')).read_bytes() == checksum,
+                'Release sidecar mismatch')
         manifest, _ = inspect_zip(blob, record['provenance']['runtime_files'])
         require(manifest.get('id') == record['id'] and manifest.get('version') == record['version'], 'Package identity mismatch')
         require((output/'release-assets'/Path(record['path']).name).read_bytes() == blob, 'Release mirror mismatch')
