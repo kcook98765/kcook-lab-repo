@@ -319,6 +319,15 @@
       "review_record_sha256": "928732d5d11f3f405774482185e3e9d92408efea59b23483278c4c2c681dacf8",
       "sha256": "790b81e5aa830814d3b0691b82de82eb461d1ab343dcf58815cf143f9e4d3bec",
       "zip": "script.addonexplorer-0.6.0.zip"
+    },
+    {
+      "lanes": [
+        "omega"
+      ],
+      "review_record": "script.videocopyfinder-0.1.4-reviewed.json",
+      "review_record_sha256": "4a84c2a2528352e6c89e9668166fa7cf3352876c8b2838b9e548c5af8ac1d67f",
+      "sha256": "7bad3693b6b9660f897c66dd7ee1ad29969113a09041d8d513298d954784bfba",
+      "zip": "script.videocopyfinder-0.1.4.zip"
     }
   ],
   "private_archive_retention": {
