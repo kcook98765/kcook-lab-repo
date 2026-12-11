@@ -169,6 +169,11 @@
       "id": "script.videocopyfinder",
       "version": "0.1.7",
       "sha256": "959088621f3106120bca2946f72a67dac76756119de1fad8db84dea91cc537c2"
+    },
+    {
+      "id": "script.videocopyfinder",
+      "version": "0.1.14",
+      "sha256": "b764cd1923d0b65e55d9a189a38e99370a2b6860e97697f72eca754cd04f51f3"
     }
   ],
   "schema": 1
