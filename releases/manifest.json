@@ -164,6 +164,11 @@
       "id": "script.tiredeye",
       "version": "0.1.3",
       "sha256": "3c3471ebe3170c82bac22d4f95f5afab4178d62dfe8aaefe55d860c8f2f2cf15"
+    },
+    {
+      "id": "script.videocopyfinder",
+      "version": "0.1.7",
+      "sha256": "959088621f3106120bca2946f72a67dac76756119de1fad8db84dea91cc537c2"
     }
   ],
   "schema": 1
