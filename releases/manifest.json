@@ -159,6 +159,11 @@
       "id": "script.tiredeye",
       "version": "0.1.2",
       "sha256": "3e733d457b3313cdc54f57daebb32c496109acf4bad3f68a784859fcdbb6d3af"
+    },
+    {
+      "id": "script.tiredeye",
+      "version": "0.1.3",
+      "sha256": "3c3471ebe3170c82bac22d4f95f5afab4178d62dfe8aaefe55d860c8f2f2cf15"
     }
   ],
   "schema": 1
