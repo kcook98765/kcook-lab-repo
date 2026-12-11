@@ -169,7 +169,7 @@ Open Tessera Hub from Program add-ons without switching skins. Arrange media, sh
       </assets>
     </extension>
   </addon>
-  <addon id="script.tiredeye" name="TiredEye" version="0.1.2" provider-name="kcook98765">
+  <addon id="script.tiredeye" name="TiredEye" version="0.1.3" provider-name="kcook98765">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
       <import addon="script.module.pil" version="5.1.0" />
@@ -184,6 +184,7 @@ Open Tessera Hub from Program add-ons without switching skins. Arrange media, sh
       <platform>all</platform>
       <license>MIT</license>
       <source>https://github.com/kcook98765/script.tiredeye</source>
+      <forum>https://forum.kodi.tv/showthread.php?tid=390211</forum>
       <assets>
         <icon>icon.png</icon>
         <fanart>fanart.jpg</fanart>
