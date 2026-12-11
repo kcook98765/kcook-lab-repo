@@ -169,6 +169,31 @@ Open Tessera Hub from Program add-ons without switching skins. Arrange media, sh
       </assets>
     </extension>
   </addon>
+  <addon id="script.tiredeye" name="TiredEye" version="0.1.2" provider-name="kcook98765">
+    <requires>
+      <import addon="xbmc.python" version="3.0.0" />
+      <import addon="script.module.pil" version="5.1.0" />
+    </requires>
+    <extension point="xbmc.service" library="service.py" />
+    <extension point="xbmc.python.script" library="default.py">
+      <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+      <summary lang="en_GB">Give your eyes a break</summary>
+      <description lang="en_GB">A large-print reading card for highlighted items in Kodi. It gets out of the way while you navigate and returns when you pause.</description>
+      <platform>all</platform>
+      <license>MIT</license>
+      <source>https://github.com/kcook98765/script.tiredeye</source>
+      <assets>
+        <icon>icon.png</icon>
+        <fanart>fanart.jpg</fanart>
+        <screenshot>resources/screenshots/estuary-movies.jpg</screenshot>
+        <screenshot>resources/screenshots/tv-episode.jpg</screenshot>
+        <screenshot>resources/screenshots/aura-movies.jpg</screenshot>
+        <screenshot>resources/screenshots/settings.jpg</screenshot>
+      </assets>
+    </extension>
+  </addon>
   <addon id="script.tvguide.fullscreen" name="TV Guide Fullscreen" version="0.1.4" provider-name="primaeval">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
