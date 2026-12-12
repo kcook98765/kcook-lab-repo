@@ -93,7 +93,7 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
       </assets>
     </extension>
   </addon>
-  <addon id="script.channelsdvr.hub" name="Channels DVR Hub" version="0.3.0" provider-name="kcook98765">
+  <addon id="script.channelsdvr.hub" name="Channels DVR Hub" version="0.3.1" provider-name="kcook98765">
     <requires>
       <import addon="xbmc.python" version="3.0.1" />
     </requires>
@@ -112,7 +112,7 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
         <screenshot>resources/screenshots/theme-preview.png</screenshot>
         <screenshot>resources/screenshots/passes.png</screenshot>
       </assets>
-      <news>0.3.0 ALPHA: Refined Guide navigation with local Kodi library links, seven themes with live previews, readable DVR health checks, and individually gated DVR actions. On the tested Channels DVR build, create timed recordings and preview supported Series, Team and exact-title Advanced Pass changes. No retention or media deletion controls.</news>
+      <news>0.3.1 ALPHA: Full-screen TV Listings layout, direct Guide-to-details-pane navigation, and a saved per-DVR Guide source filter. Existing DVR write permissions are unchanged. Kodi 21 Omega only.</news>
     </extension>
   </addon>
   <addon id="script.reset_watchedstate" name="Reset Watchedstate" version="0.0.11" provider-name="kcook98765">
