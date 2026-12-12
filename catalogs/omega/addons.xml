@@ -226,7 +226,7 @@ Open Tessera Hub from Program add-ons without switching skins. Arrange media, sh
       </assets>
     </extension>
   </addon>
-  <addon id="script.videocopyfinder" name="Video Copy Finder" version="0.1.14" provider-name="kcook98765">
+  <addon id="script.videocopyfinder" name="Video Copy Finder" version="0.1.15" provider-name="kcook98765">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
     </requires>
