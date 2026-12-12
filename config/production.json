@@ -335,13 +335,20 @@
       "zip": "script.channelsdvr.hub-0.3.1.zip"
     },
     {
+      "lanes": [],
+      "review_record": "hub-0.3.7-retained-for-0.3.11-review.json",
+      "review_record_sha256": "ee8524a3d6ca8f0d524e68390323443db1635e8cd796063b779224b184ed4e03",
+      "sha256": "77ba4c1dde28bb6457dba7ea251b2dbd97e67cc6e28160a02300ed3a25949489",
+      "zip": "script.channelsdvr.hub-0.3.7.zip"
+    },
+    {
       "lanes": [
         "omega"
       ],
-      "review_record": "hub-0.3.7-approved-admission-review.json",
-      "review_record_sha256": "7704942e1f6b0411fecf1508a80bb57e6caba971c24d65b0cc128a02b1dd7ff2",
-      "sha256": "77ba4c1dde28bb6457dba7ea251b2dbd97e67cc6e28160a02300ed3a25949489",
-      "zip": "script.channelsdvr.hub-0.3.7.zip"
+      "review_record": "hub-0.3.11-approved-admission-review.json",
+      "review_record_sha256": "c56d58c5836944faf1e1d09a0911bebfae81b60da24306ba948a12cae5eccc54",
+      "sha256": "f6a643c4a772973600869c15d8ab490a27de6dcc071e531af0d37500e089ead5",
+      "zip": "script.channelsdvr.hub-0.3.11.zip"
     }
   ],
   "private_archive_retention": {
