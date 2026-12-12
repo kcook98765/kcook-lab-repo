@@ -328,13 +328,20 @@
       "zip": "script.videocopyfinder-0.1.4.zip"
     },
     {
+      "lanes": [],
+      "review_record": "hub-0.3.1-retained-for-0.3.7-review.json",
+      "review_record_sha256": "0e3da97bb2f2b57f72b6b82ef25383c214c443b07a329dfc6e1b6ad5f7831833",
+      "sha256": "17b01babf997f20efa1f6b5db33b0351d1b0a8c6d15ba46480c2233aeb6e493a",
+      "zip": "script.channelsdvr.hub-0.3.1.zip"
+    },
+    {
       "lanes": [
         "omega"
       ],
-      "review_record": "hub-0.3.1-approved-admission-review.json",
-      "review_record_sha256": "aaad702219383f120d6fafc547c30ec0e891d3d73a41da23e1c74f1523ea7023",
-      "sha256": "17b01babf997f20efa1f6b5db33b0351d1b0a8c6d15ba46480c2233aeb6e493a",
-      "zip": "script.channelsdvr.hub-0.3.1.zip"
+      "review_record": "hub-0.3.7-approved-admission-review.json",
+      "review_record_sha256": "7704942e1f6b0411fecf1508a80bb57e6caba971c24d65b0cc128a02b1dd7ff2",
+      "sha256": "77ba4c1dde28bb6457dba7ea251b2dbd97e67cc6e28160a02300ed3a25949489",
+      "zip": "script.channelsdvr.hub-0.3.7.zip"
     }
   ],
   "private_archive_retention": {
