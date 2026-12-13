@@ -214,6 +214,11 @@
       "id": "script.videocopyfinder",
       "version": "0.1.16",
       "sha256": "2d143e754cd0fa4dcf238773a045a59ce24bf9ea2eea1948ea0ae77defa3b38f"
+    },
+    {
+      "id": "plugin.video.librarygenie",
+      "sha256": "b851855e50fec7893ed24245fd1e43d0cb140021a5a89f096bd944338d3ade27",
+      "version": "0.8.50"
     }
   ],
   "schema": 1
