@@ -383,6 +383,18 @@
       "review_record_sha256": "12d62a296559be84f2f3bf6d261703d65fdc1cdea3778b369c4d484044fec851",
       "sha256": "2d143e754cd0fa4dcf238773a045a59ce24bf9ea2eea1948ea0ae77defa3b38f",
       "zip": "script.videocopyfinder-0.1.16.zip"
+    },
+    {
+      "lanes": [
+        "matrix",
+        "nexus",
+        "omega",
+        "piers"
+      ],
+      "review_record": "librarygenie-0.8.50-approved-admission-review.json",
+      "review_record_sha256": "6393579174da14b6125a552f1ad643baf1e8af02447310c7df4274e4bf95cdd3",
+      "sha256": "b851855e50fec7893ed24245fd1e43d0cb140021a5a89f096bd944338d3ade27",
+      "zip": "plugin.video.librarygenie-0.8.50.zip"
     }
   ],
   "private_archive_retention": {
