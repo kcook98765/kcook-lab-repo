@@ -101,6 +101,11 @@
       "version": "0.3.20"
     },
     {
+      "id": "script.channelsdvr.hub",
+      "sha256": "ae65fe67fa6f6156a14acb815dd7712d7563cdb136ac1248c0ccf1979be53bd4",
+      "version": "0.3.26"
+    },
+    {
       "id": "script.reset_watchedstate",
       "sha256": "fca902b349722c5e635f71587b8d95a05f9cecb49c58d9cae74a8cde810993ca",
       "version": "0.0.7"
