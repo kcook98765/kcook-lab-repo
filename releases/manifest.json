@@ -1,9 +1,9 @@
 {
   "packages": [
     {
-      "id": "repository.ai.kodi",
-      "sha256": "f4ec0c67329e70516baa824606f9133ff95516bea0cfcee6370fa2ac7a0afdad",
-      "version": "0.1.0"
+      "id": "plugin.video.librarygenie",
+      "sha256": "b851855e50fec7893ed24245fd1e43d0cb140021a5a89f096bd944338d3ade27",
+      "version": "0.8.50"
     },
     {
       "id": "plugin.video.tastemade",
@@ -12,43 +12,33 @@
     },
     {
       "id": "repository.ai.kodi",
+      "sha256": "f4ec0c67329e70516baa824606f9133ff95516bea0cfcee6370fa2ac7a0afdad",
+      "version": "0.1.0"
+    },
+    {
+      "id": "repository.ai.kodi",
       "sha256": "e1dda80a7f734681553583592fb993295b60a5457b066aab059dadcc96b39aee",
       "version": "0.1.1"
+    },
+    {
+      "id": "script.addonexplorer",
+      "sha256": "a053e4feea5af043a404b943efe0c97cdbb4820e2542a8ce796e233ad890bfbd",
+      "version": "0.5.3"
+    },
+    {
+      "id": "script.addonexplorer",
+      "sha256": "892c1385cdd419ffa780a3486032ca729662cee6d5efbc778dda571de8529693",
+      "version": "0.5.4"
+    },
+    {
+      "id": "script.addonexplorer",
+      "sha256": "790b81e5aa830814d3b0691b82de82eb461d1ab343dcf58815cf143f9e4d3bec",
+      "version": "0.6.0"
     },
     {
       "id": "script.channelsdvr.hub",
       "sha256": "7c04857b3094415c1028ed85b0434712d924191f2cc890e90a89610607e91e69",
       "version": "0.1.2"
-    },
-    {
-      "id": "skin.aura",
-      "sha256": "7309fc3f60429e4ba638d36046565ae48fa2b75f56f653df5200a960aa3ce9c0",
-      "version": "2.1.0"
-    },
-    {
-      "id": "script.tvguide.fullscreen",
-      "sha256": "76533fcb570cd813e2deb885c919b59eea21171c6ce344d5a40ef5d8fba287b9",
-      "version": "0.1.1"
-    },
-    {
-      "id": "skin.aura",
-      "sha256": "a5dc17aadfc5f14ed4807a2c16d55e23e3dd5fb5320fb9eb93885d3a0cbddb92",
-      "version": "2.1.1"
-    },
-    {
-      "id": "script.tvguide.fullscreen",
-      "sha256": "cc2df0ccc16f2b5c8323723598153fb3f8afd490af206091c26b4f8075fce90b",
-      "version": "0.1.2"
-    },
-    {
-      "id": "script.tvguide.fullscreen",
-      "sha256": "b5d9e9e6a402a051f6b4e59b904973a87ff715bff5567abe1a75fb8acb7bc339",
-      "version": "0.1.3"
-    },
-    {
-      "id": "script.tvguide.fullscreen",
-      "sha256": "e22a4e4dfc3634a271b3945dc1a6f07a55c50f86e0699054f0e107411c8c292e",
-      "version": "0.1.4"
     },
     {
       "id": "script.channelsdvr.hub",
@@ -66,159 +56,174 @@
       "version": "0.2.0"
     },
     {
+      "id": "script.channelsdvr.hub",
+      "sha256": "be422c49d6b36e3bc410226a94b3ee1275fd010d7ae54c7ecdebce5186ee07ce",
+      "version": "0.2.1"
+    },
+    {
+      "id": "script.channelsdvr.hub",
+      "sha256": "5366bc16b8887eba1555e6dcca299f06d020bfeccc454b47ad15e5d60c1ab5f6",
+      "version": "0.3.0"
+    },
+    {
+      "id": "script.channelsdvr.hub",
+      "sha256": "17b01babf997f20efa1f6b5db33b0351d1b0a8c6d15ba46480c2233aeb6e493a",
+      "version": "0.3.1"
+    },
+    {
+      "id": "script.channelsdvr.hub",
+      "sha256": "77ba4c1dde28bb6457dba7ea251b2dbd97e67cc6e28160a02300ed3a25949489",
+      "version": "0.3.7"
+    },
+    {
+      "id": "script.channelsdvr.hub",
+      "sha256": "f6a643c4a772973600869c15d8ab490a27de6dcc071e531af0d37500e089ead5",
+      "version": "0.3.11"
+    },
+    {
+      "id": "script.channelsdvr.hub",
+      "sha256": "8b0f52bc739b0545466dea9009e6be773a68ab0872ce87c1c934a80e90f59271",
+      "version": "0.3.12"
+    },
+    {
+      "id": "script.channelsdvr.hub",
+      "sha256": "fb5ba788140041ae796d79c9d24a087b430be56e7f6128e9b1d547da13430e9b",
+      "version": "0.3.14"
+    },
+    {
+      "id": "script.channelsdvr.hub",
+      "sha256": "d157386edbb75c63c9339553eddd32b156f2b58df152f88be5cfd1afff06c5ab",
+      "version": "0.3.19"
+    },
+    {
+      "id": "script.channelsdvr.hub",
+      "sha256": "35058247fd653bd23e24767899bba0b18ed8957d284357a4d623565d25a27252",
+      "version": "0.3.20"
+    },
+    {
+      "id": "script.reset_watchedstate",
+      "sha256": "fca902b349722c5e635f71587b8d95a05f9cecb49c58d9cae74a8cde810993ca",
+      "version": "0.0.7"
+    },
+    {
+      "id": "script.reset_watchedstate",
+      "sha256": "78b5a68fcb8cb02247744d32a23a1afd6ab3142484e6fe15e604e83e651f2656",
+      "version": "0.0.8"
+    },
+    {
+      "id": "script.reset_watchedstate",
+      "sha256": "3105c17864807fa949591403670b1389df2cdc5b4b9faa4653c5c3e4ff878e0a",
+      "version": "0.0.9"
+    },
+    {
+      "id": "script.reset_watchedstate",
+      "sha256": "b628d8d357a79d3f65f61e4270c3ea2a7e60ee4605d2c7d899df1bacbb2e87e3",
+      "version": "0.0.10"
+    },
+    {
+      "id": "script.reset_watchedstate",
+      "sha256": "ae4cf261f263119fb10edc5d9312d81db684bd76d55cfea22e003b0d84baf5e4",
+      "version": "0.0.11"
+    },
+    {
+      "id": "script.tessera.home",
+      "sha256": "c4a274d9d02427282d9e5ad0f44c339e2aa0ea80da4b006ec5b4cfeb7e31984b",
+      "version": "0.1.9"
+    },
+    {
+      "id": "script.tessera.home",
+      "sha256": "7cb6e733abe91b1dff21f12acd3283a8ebbbe5a55f9f7cd1447e0240eaf6626b",
+      "version": "0.1.10"
+    },
+    {
+      "id": "script.tessera.layout",
+      "sha256": "8bb5f993487f5eae1fcaf4201cbbcaa1ce0f20dad1b59895411f1e49550a22bf",
+      "version": "0.8.7"
+    },
+    {
+      "id": "script.tiredeye",
+      "sha256": "3e733d457b3313cdc54f57daebb32c496109acf4bad3f68a784859fcdbb6d3af",
+      "version": "0.1.2"
+    },
+    {
+      "id": "script.tiredeye",
+      "sha256": "3c3471ebe3170c82bac22d4f95f5afab4178d62dfe8aaefe55d860c8f2f2cf15",
+      "version": "0.1.3"
+    },
+    {
+      "id": "script.tvguide.fullscreen",
+      "sha256": "76533fcb570cd813e2deb885c919b59eea21171c6ce344d5a40ef5d8fba287b9",
+      "version": "0.1.1"
+    },
+    {
+      "id": "script.tvguide.fullscreen",
+      "sha256": "cc2df0ccc16f2b5c8323723598153fb3f8afd490af206091c26b4f8075fce90b",
+      "version": "0.1.2"
+    },
+    {
+      "id": "script.tvguide.fullscreen",
+      "sha256": "b5d9e9e6a402a051f6b4e59b904973a87ff715bff5567abe1a75fb8acb7bc339",
+      "version": "0.1.3"
+    },
+    {
+      "id": "script.tvguide.fullscreen",
+      "sha256": "e22a4e4dfc3634a271b3945dc1a6f07a55c50f86e0699054f0e107411c8c292e",
+      "version": "0.1.4"
+    },
+    {
+      "id": "script.videocopyfinder",
+      "sha256": "7bad3693b6b9660f897c66dd7ee1ad29969113a09041d8d513298d954784bfba",
+      "version": "0.1.4"
+    },
+    {
+      "id": "script.videocopyfinder",
+      "sha256": "959088621f3106120bca2946f72a67dac76756119de1fad8db84dea91cc537c2",
+      "version": "0.1.7"
+    },
+    {
+      "id": "script.videocopyfinder",
+      "sha256": "b764cd1923d0b65e55d9a189a38e99370a2b6860e97697f72eca754cd04f51f3",
+      "version": "0.1.14"
+    },
+    {
+      "id": "script.videocopyfinder",
+      "sha256": "b014572febe1ff7dfd84f56bb545a53d6ff65e71cc8b8cb064862a0d90dd5db4",
+      "version": "0.1.15"
+    },
+    {
+      "id": "script.videocopyfinder",
+      "sha256": "2d143e754cd0fa4dcf238773a045a59ce24bf9ea2eea1948ea0ae77defa3b38f",
+      "version": "0.1.16"
+    },
+    {
+      "id": "skin.aura",
+      "sha256": "7309fc3f60429e4ba638d36046565ae48fa2b75f56f653df5200a960aa3ce9c0",
+      "version": "2.1.0"
+    },
+    {
+      "id": "skin.aura",
+      "sha256": "a5dc17aadfc5f14ed4807a2c16d55e23e3dd5fb5320fb9eb93885d3a0cbddb92",
+      "version": "2.1.1"
+    },
+    {
       "id": "skin.aura",
       "sha256": "03ff16d2131afd38bb909f0a78c0eed5de72c90a8fe3d449c078b8b27bceff0f",
       "version": "2.2.0"
     },
     {
-      "id": "script.tessera.layout",
-      "version": "0.8.7",
-      "sha256": "8bb5f993487f5eae1fcaf4201cbbcaa1ce0f20dad1b59895411f1e49550a22bf"
+      "id": "skin.aura",
+      "sha256": "5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b",
+      "version": "2.2.1"
+    },
+    {
+      "id": "skin.aura",
+      "sha256": "6b5976af832acdeaa9178f517a6d5915a9d6ff77e5cb89df2b6d0259ea293c54",
+      "version": "2.2.2"
     },
     {
       "id": "skin.tessera",
-      "version": "0.8.7",
-      "sha256": "8bf4c8e555b4ccae2707e31d70723aaade2f64aad1c3993dc83534bf42b24616"
-    },
-    {
-      "id": "script.tessera.home",
-      "version": "0.1.9",
-      "sha256": "c4a274d9d02427282d9e5ad0f44c339e2aa0ea80da4b006ec5b4cfeb7e31984b"
-    },
-    {
-      "id": "script.tessera.home",
-      "version": "0.1.10",
-      "sha256": "7cb6e733abe91b1dff21f12acd3283a8ebbbe5a55f9f7cd1447e0240eaf6626b"
-    },
-    {
-      "id": "script.addonexplorer",
-      "version": "0.5.3",
-      "sha256": "a053e4feea5af043a404b943efe0c97cdbb4820e2542a8ce796e233ad890bfbd"
-    },
-    {
-      "id": "skin.aura",
-      "version": "2.2.1",
-      "sha256": "5e9fe004ae92f558bdc6a84e7652ededd5dfca2526760bf3c69539283be28b2b"
-    },
-    {
-      "id": "script.addonexplorer",
-      "version": "0.5.4",
-      "sha256": "892c1385cdd419ffa780a3486032ca729662cee6d5efbc778dda571de8529693"
-    },
-    {
-      "id": "script.reset_watchedstate",
-      "version": "0.0.7",
-      "sha256": "fca902b349722c5e635f71587b8d95a05f9cecb49c58d9cae74a8cde810993ca"
-    },
-    {
-      "id": "script.reset_watchedstate",
-      "version": "0.0.8",
-      "sha256": "78b5a68fcb8cb02247744d32a23a1afd6ab3142484e6fe15e604e83e651f2656"
-    },
-    {
-      "id": "script.reset_watchedstate",
-      "version": "0.0.9",
-      "sha256": "3105c17864807fa949591403670b1389df2cdc5b4b9faa4653c5c3e4ff878e0a"
-    },
-    {
-      "id": "script.reset_watchedstate",
-      "version": "0.0.10",
-      "sha256": "b628d8d357a79d3f65f61e4270c3ea2a7e60ee4605d2c7d899df1bacbb2e87e3"
-    },
-    {
-      "id": "skin.aura",
-      "version": "2.2.2",
-      "sha256": "6b5976af832acdeaa9178f517a6d5915a9d6ff77e5cb89df2b6d0259ea293c54"
-    },
-    {
-      "id": "script.channelsdvr.hub",
-      "version": "0.2.1",
-      "sha256": "be422c49d6b36e3bc410226a94b3ee1275fd010d7ae54c7ecdebce5186ee07ce"
-    },
-    {
-      "id": "script.reset_watchedstate",
-      "version": "0.0.11",
-      "sha256": "ae4cf261f263119fb10edc5d9312d81db684bd76d55cfea22e003b0d84baf5e4"
-    },
-    {
-      "id": "script.channelsdvr.hub",
-      "version": "0.3.0",
-      "sha256": "5366bc16b8887eba1555e6dcca299f06d020bfeccc454b47ad15e5d60c1ab5f6"
-    },
-    {
-      "id": "script.addonexplorer",
-      "version": "0.6.0",
-      "sha256": "790b81e5aa830814d3b0691b82de82eb461d1ab343dcf58815cf143f9e4d3bec"
-    },
-    {
-      "id": "script.videocopyfinder",
-      "version": "0.1.4",
-      "sha256": "7bad3693b6b9660f897c66dd7ee1ad29969113a09041d8d513298d954784bfba"
-    },
-    {
-      "id": "script.tiredeye",
-      "version": "0.1.2",
-      "sha256": "3e733d457b3313cdc54f57daebb32c496109acf4bad3f68a784859fcdbb6d3af"
-    },
-    {
-      "id": "script.tiredeye",
-      "version": "0.1.3",
-      "sha256": "3c3471ebe3170c82bac22d4f95f5afab4178d62dfe8aaefe55d860c8f2f2cf15"
-    },
-    {
-      "id": "script.videocopyfinder",
-      "version": "0.1.7",
-      "sha256": "959088621f3106120bca2946f72a67dac76756119de1fad8db84dea91cc537c2"
-    },
-    {
-      "id": "script.videocopyfinder",
-      "version": "0.1.14",
-      "sha256": "b764cd1923d0b65e55d9a189a38e99370a2b6860e97697f72eca754cd04f51f3"
-    },
-    {
-      "id": "script.videocopyfinder",
-      "version": "0.1.15",
-      "sha256": "b014572febe1ff7dfd84f56bb545a53d6ff65e71cc8b8cb064862a0d90dd5db4"
-    },
-    {
-      "id": "script.channelsdvr.hub",
-      "version": "0.3.1",
-      "sha256": "17b01babf997f20efa1f6b5db33b0351d1b0a8c6d15ba46480c2233aeb6e493a"
-    },
-    {
-      "id": "script.channelsdvr.hub",
-      "version": "0.3.7",
-      "sha256": "77ba4c1dde28bb6457dba7ea251b2dbd97e67cc6e28160a02300ed3a25949489"
-    },
-    {
-      "id": "script.channelsdvr.hub",
-      "version": "0.3.11",
-      "sha256": "f6a643c4a772973600869c15d8ab490a27de6dcc071e531af0d37500e089ead5"
-    },
-    {
-      "id": "script.channelsdvr.hub",
-      "version": "0.3.12",
-      "sha256": "8b0f52bc739b0545466dea9009e6be773a68ab0872ce87c1c934a80e90f59271"
-    },
-    {
-      "id": "script.channelsdvr.hub",
-      "version": "0.3.14",
-      "sha256": "fb5ba788140041ae796d79c9d24a087b430be56e7f6128e9b1d547da13430e9b"
-    },
-    {
-      "id": "script.channelsdvr.hub",
-      "version": "0.3.19",
-      "sha256": "d157386edbb75c63c9339553eddd32b156f2b58df152f88be5cfd1afff06c5ab"
-    },
-    {
-      "id": "script.videocopyfinder",
-      "version": "0.1.16",
-      "sha256": "2d143e754cd0fa4dcf238773a045a59ce24bf9ea2eea1948ea0ae77defa3b38f"
-    },
-    {
-      "id": "plugin.video.librarygenie",
-      "sha256": "b851855e50fec7893ed24245fd1e43d0cb140021a5a89f096bd944338d3ade27",
-      "version": "0.8.50"
+      "sha256": "8bf4c8e555b4ccae2707e31d70723aaade2f64aad1c3993dc83534bf42b24616",
+      "version": "0.8.7"
     }
   ],
   "schema": 1
