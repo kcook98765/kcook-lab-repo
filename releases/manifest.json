@@ -209,6 +209,11 @@
       "id": "script.channelsdvr.hub",
       "version": "0.3.19",
       "sha256": "d157386edbb75c63c9339553eddd32b156f2b58df152f88be5cfd1afff06c5ab"
+    },
+    {
+      "id": "script.videocopyfinder",
+      "version": "0.1.16",
+      "sha256": "2d143e754cd0fa4dcf238773a045a59ce24bf9ea2eea1948ea0ae77defa3b38f"
     }
   ],
   "schema": 1
