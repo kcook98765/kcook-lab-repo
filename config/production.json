@@ -319,11 +319,9 @@
       "zip": "script.addonexplorer-0.6.0.zip"
     },
     {
-      "lanes": [
-        "omega"
-      ],
-      "review_record": "script.videocopyfinder-0.1.4-reviewed.json",
-      "review_record_sha256": "4a84c2a2528352e6c89e9668166fa7cf3352876c8b2838b9e548c5af8ac1d67f",
+      "lanes": [],
+      "review_record": "vcf-0.1.4-retained-review.json",
+      "review_record_sha256": "f52096cecd2ba7b77c2e59f4eb29ddbb46e142ebf37a45096e1e6feb8c153dab",
       "sha256": "7bad3693b6b9660f897c66dd7ee1ad29969113a09041d8d513298d954784bfba",
       "zip": "script.videocopyfinder-0.1.4.zip"
     },
@@ -373,6 +371,18 @@
       "review_record_sha256": "62fdec9445c581150ad87ca4e7beb8821ba6c6b9b0ff482a7ba6a82c3a85aa27",
       "sha256": "d157386edbb75c63c9339553eddd32b156f2b58df152f88be5cfd1afff06c5ab",
       "zip": "script.channelsdvr.hub-0.3.19.zip"
+    },
+    {
+      "lanes": [
+        "matrix",
+        "nexus",
+        "omega",
+        "piers"
+      ],
+      "review_record": "vcf-0.1.16-approved-admission-review.json",
+      "review_record_sha256": "12d62a296559be84f2f3bf6d261703d65fdc1cdea3778b369c4d484044fec851",
+      "sha256": "2d143e754cd0fa4dcf238773a045a59ce24bf9ea2eea1948ea0ae77defa3b38f",
+      "zip": "script.videocopyfinder-0.1.16.zip"
     }
   ],
   "private_archive_retention": {
