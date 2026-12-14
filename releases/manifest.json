@@ -1,6 +1,11 @@
 {
   "packages": [
     {
+      "id": "plugin.video.kitchenindex",
+      "sha256": "1f98d0b12178c076961a441db009564aafa8bf3be9732ea96de83f355372c17d",
+      "version": "0.1.0"
+    },
+    {
       "id": "plugin.video.librarygenie",
       "sha256": "b851855e50fec7893ed24245fd1e43d0cb140021a5a89f096bd944338d3ade27",
       "version": "0.8.50"
