@@ -382,16 +382,23 @@
       "zip": "script.channelsdvr.hub-0.3.26.zip"
     },
     {
+      "lanes": [],
+      "review_record": "hub-0.4.0-retained-for-0.4.1-review.json",
+      "review_record_sha256": "9bae607450abcc57c412255c0533c157ea78be1045141f437b92905dc1977dfb",
+      "sha256": "975881e89430cd2390a9261bf6547f63eafc4e827d366aa4f3fae9b79871267d",
+      "zip": "script.channelsdvr.hub-0.4.0.zip"
+    },
+    {
       "lanes": [
         "matrix",
         "nexus",
         "omega",
         "piers"
       ],
-      "review_record": "hub-0.4.0-approved-admission-review.json",
-      "review_record_sha256": "b1a073d732670227b798ba5c18693e515ce4b89bb5c210ff746e47287485478f",
-      "sha256": "975881e89430cd2390a9261bf6547f63eafc4e827d366aa4f3fae9b79871267d",
-      "zip": "script.channelsdvr.hub-0.4.0.zip"
+      "review_record": "hub-0.4.1-approved-admission-review.json",
+      "review_record_sha256": "c0420edb9780bbdaec01f2624df31515d079e8af678f4c9215d1586883cca13e",
+      "sha256": "f668c42a59d956d3de9411771b487cbecbdc322bc6aadd05c8cc16b527967db9",
+      "zip": "script.channelsdvr.hub-0.4.1.zip"
     },
     {
       "lanes": [
