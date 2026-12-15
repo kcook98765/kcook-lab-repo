@@ -6,6 +6,11 @@
       "version": "0.1.0"
     },
     {
+      "id": "plugin.video.kitchenindex",
+      "sha256": "46dca2b44abf4a1814bac8c0c39ded850ac576192584af54b32d28c54201afb6",
+      "version": "0.1.2"
+    },
+    {
       "id": "plugin.video.librarygenie",
       "sha256": "b851855e50fec7893ed24245fd1e43d0cb140021a5a89f096bd944338d3ade27",
       "version": "0.8.50"
