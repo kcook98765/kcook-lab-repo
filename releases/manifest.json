@@ -171,6 +171,11 @@
       "version": "0.1.3"
     },
     {
+      "id": "script.tiredeye",
+      "sha256": "3cdb27fff5de45d6fcbe6238bf7fafa002c0065f31718e282b782090aec13cb7",
+      "version": "0.1.5"
+    },
+    {
       "id": "script.tvguide.fullscreen",
       "sha256": "76533fcb570cd813e2deb885c919b59eea21171c6ce344d5a40ef5d8fba287b9",
       "version": "0.1.1"
