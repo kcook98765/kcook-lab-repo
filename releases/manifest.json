@@ -226,6 +226,11 @@
       "version": "0.1.16"
     },
     {
+      "id": "script.videocopyfinder",
+      "sha256": "08fbeb5d390491c890ddc1e9445de69e7ee6c6e3eff9d53c2f904e5af9c5ec51",
+      "version": "0.1.17"
+    },
+    {
       "id": "skin.aura",
       "sha256": "7309fc3f60429e4ba638d36046565ae48fa2b75f56f653df5200a960aa3ce9c0",
       "version": "2.1.0"
