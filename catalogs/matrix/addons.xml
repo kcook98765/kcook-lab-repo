@@ -188,7 +188,7 @@
       </assets>
     </extension>
   </addon>
-  <addon id="script.videocopyfinder" name="Video Copy Finder" version="0.1.16" provider-name="kcook98765">
+  <addon id="script.videocopyfinder" name="Video Copy Finder" version="0.1.17" provider-name="kcook98765">
     <requires>
       <import addon="xbmc.python" version="3.0.0" />
     </requires>
