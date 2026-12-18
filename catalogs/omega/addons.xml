@@ -158,7 +158,7 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
       </assets>
     </extension>
   </addon>
-  <addon id="script.channelsdvr.hub" name="Channels DVR Hub" version="0.4.7" provider-name="kcook98765">
+  <addon id="script.channelsdvr.hub" name="Channels DVR Hub" version="0.4.8" provider-name="kcook98765">
     <requires>
       <import addon="xbmc.python" version="3.0.0"/>
     </requires>
@@ -177,7 +177,7 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
         <screenshot>resources/screenshots/theme-preview.png</screenshot>
         <screenshot>resources/screenshots/passes.png</screenshot>
       </assets>
-      <news>0.4.7 Alpha increases the default Guide response limit to 12 MiB, adds 4 MiB and 16 MiB presets, and explains oversized Guide responses in the Guide and Connection diagnostics.</news>
+      <news>0.4.8 Alpha groups all-source Guide listings by channel number, improves Watch checks for large lineups and Guide coverage messages, and adds a mounted recordings folder picker under Playback.</news>
     </extension>
   </addon>
   <addon id="script.reset_watchedstate" name="Reset Watchedstate" version="0.0.11" provider-name="kcook98765">
