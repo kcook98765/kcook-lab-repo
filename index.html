@@ -33,9 +33,14 @@
   .panel ol { padding-left: 1.4rem; margin-top: .7rem; }
   .panel li + li { margin-top: .5rem; }
   .cards, .versions { list-style: none; padding: 0; margin: 0; }
-  .route, .versions, .availability { color: #43546a; }
+  .route, .availability, .package-version, .release-note { color: #43546a; }
   .route { margin-bottom: .2rem; font-weight: 650; }
-  .project-support { margin: .6rem 0 0; }
+  .versions { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
+  .versions li { padding: .2rem .55rem; border: 1px solid #bacce1; border-radius: .35rem;
+                 background: #edf3fa; color: #17263a; font-size: .875rem; line-height: 1.35; }
+  .kodi-version { font-weight: 650; white-space: nowrap; }
+  .package-version, .release-note { margin: .35rem 0 0; font-size: .875rem; }
+  .project-support { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin: .6rem 0 0; }
   .notices { padding-top: 1.5rem; border-top: 1px solid #cbd4df; }
   .notices > section { border-bottom: 1px solid #cbd4df; padding-block: .85rem; }
   .notices > section > h2 { font-size: 1rem; }
@@ -77,18 +82,175 @@
   </section>
   <section id="add-ons" aria-labelledby="addons-title">
     <h2 id="addons-title">Available add-ons</h2>
-    <p class="availability">Kodi catalogs: 19 Matrix, 20 Nexus, 21 Omega, 22 Piers (installer only).</p>
-    <ul class="cards" role="list"><li class="card"><h3><a href="https://github.com/kcook98765/kodi-kitchen-index"><span>Kitchen Index</span></a></h3><p>Find cooking episodes by ingredient or dish</p><p class="route">Add-ons</p><ul class="versions" role="list"><li>Kodi 19 Matrix, 20 Nexus, 21 Omega, 22 Piers · 0.1.3</li></ul><p class="project-support"><a href="https://github.com/kcook98765/kodi-kitchen-index/issues" aria-label="GitHub Issues for Kitchen Index">GitHub Issues</a></p></li>
-<li class="card"><h3><a href="https://github.com/kcook98765/plugin.video.librarygenie"><span>LibraryGenie</span></a></h3><p>Smart Search/list management for your Kodi library</p><p class="route">Video add-ons</p><ul class="versions" role="list"><li>Kodi 19 Matrix, 20 Nexus, 21 Omega, 22 Piers · 0.8.50</li></ul><p class="project-support"><a href="https://github.com/kcook98765/plugin.video.librarygenie/issues" aria-label="GitHub Issues for LibraryGenie">GitHub Issues</a></p></li>
-<li class="card"><h3><a href="https://github.com/kcook98765/script.tiredeye"><span>TiredEye</span></a></h3><p>Give your eyes a break</p><p class="route">Services</p><p>One Alpha package for Matrix through Piers. No OS-specific setup or separate Python install.</p><ul class="versions" role="list"><li>Kodi 19 Matrix · 0.1.5</li><li>Kodi 20 Nexus · 0.1.5</li><li>Kodi 21 Omega · 0.1.5</li><li>Kodi 22 Piers RC2 · 0.1.5</li></ul><p class="project-support"><a href="https://github.com/kcook98765/script.tiredeye/issues" aria-label="GitHub Issues for TiredEye">GitHub Issues</a></p></li>
-<li class="card"><h3><a href="https://github.com/kcook98765/kodi-addon-explorer"><span>Add-on Explorer</span></a></h3><p>Browse installed Kodi add-ons</p><p class="route">Program add-ons</p><ul class="versions" role="list"><li>Kodi 21 Omega · 0.6.0</li></ul><p class="project-support"><a href="https://github.com/kcook98765/kodi-addon-explorer/issues" aria-label="GitHub Issues for Add-on Explorer">GitHub Issues</a></p></li>
-<li class="card"><h3><a href="https://github.com/kcook98765/skin.aura"><span>Aura</span></a></h3><p>Minimalistic. Customisable. Multiple Widgets.</p><p class="route">Look and feel → Skin</p><ul class="versions" role="list"><li>Kodi 21 Omega · 2.2.2</li></ul><p class="project-support"><a href="https://forum.kodi.tv/showthread.php?tid=389836" aria-label="Kodi Forum for Aura">Kodi Forum</a> · <a href="https://github.com/kcook98765/skin.aura/issues" aria-label="GitHub Issues for Aura">GitHub Issues</a></p></li>
-<li class="card"><h3><a href="https://github.com/kcook98765/script.channelsdvr.hub"><span>Channels DVR Hub</span></a></h3><p>Channels DVR Hub: Dashboard, guide, recordings and passes for Kodi</p><p class="route">Program add-ons</p><ul class="versions" role="list"><li>Kodi 19 Matrix, 20 Nexus, 21 Omega, 22 Piers · 0.4.5</li></ul><p class="project-support"><a href="https://forum.kodi.tv/showthread.php?tid=389839" aria-label="Kodi Forum for Channels DVR Hub">Kodi Forum</a> · <a href="https://github.com/kcook98765/script.channelsdvr.hub/issues" aria-label="GitHub Issues for Channels DVR Hub">GitHub Issues</a></p></li>
-<li class="card"><h3><a href="https://github.com/kcook98765/script.reset_watchedstate"><span>Reset Watchedstate</span></a></h3><p>Resets the watched-state and the lastplayed-date</p><p class="route">Program add-ons</p><ul class="versions" role="list"><li>Kodi 21 Omega · 0.0.11</li></ul><p class="project-support"><a href="https://github.com/kcook98765/script.reset_watchedstate/issues" aria-label="GitHub Issues for Reset Watchedstate">GitHub Issues</a></p></li>
-<li class="card"><h3><a href="https://github.com/kcook98765/plugin.video.tastemade"><span>Tastemade</span></a></h3><p>Unofficial Tastemade videos and optional live TV</p><p class="route">Video add-ons</p><ul class="versions" role="list"><li>Kodi 19 Matrix, 20 Nexus, 21 Omega, 22 Piers · 0.1.1</li></ul><p class="project-support"><a href="https://github.com/kcook98765/plugin.video.tastemade/issues" aria-label="GitHub Issues for Tastemade">GitHub Issues</a></p></li>
-<li class="card"><h3><a href="https://github.com/kcook98765/script.tessera.home"><span>Tessera Hub</span></a></h3><p>A standalone tile canvas for Kodi (ALPHA)</p><p>The only maintained Tessera product.</p><p class="route">Program add-ons</p><ul class="versions" role="list"><li>Kodi 21 Omega · 0.1.10 Alpha</li></ul><p class="project-support"><a href="https://github.com/kcook98765/script.tessera.home/issues" aria-label="GitHub Issues for Tessera Hub">GitHub Issues</a></p></li>
-<li class="card"><h3><a href="https://github.com/kcook98765/script.tvguide.fullscreen"><span>TV Guide Fullscreen</span></a></h3><p>Fullscreen XMLTV programme guide with channel and stream mapping.</p><p class="route">Program add-ons</p><ul class="versions" role="list"><li>Kodi 20 Nexus, 21 Omega · 0.1.4 Beta</li><li>Kodi 19 Matrix · 0.1.1 Beta</li></ul><p class="project-support"><a href="https://github.com/kcook98765/script.tvguide.fullscreen/issues" aria-label="GitHub Issues for TV Guide Fullscreen">GitHub Issues</a></p></li>
-<li class="card"><h3><a href="https://github.com/kcook98765/video-copy-finder"><span>Video Copy Finder</span></a></h3><p>Find and compare duplicate videos without changing your media</p><p class="route">Program add-ons</p><ul class="versions" role="list"><li>Kodi 19 Matrix, 20 Nexus, 21 Omega, 22 Piers · 0.1.18</li></ul><p class="project-support"><a href="https://github.com/kcook98765/video-copy-finder/issues" aria-label="GitHub Issues for Video Copy Finder">GitHub Issues</a></p></li></ul>
+    <p class="availability">Badges show which Kodi catalogs offer each add-on for installation. Test and feature coverage varies by release.</p>
+    <!-- Install badges and package versions come from catalogs/*/addons.xml by add-on ID. -->
+    <ul class="cards" role="list">
+      <li class="card" data-addon-id="plugin.video.kitchenindex">
+        <h3><a href="https://github.com/kcook98765/kodi-kitchen-index"><span>Kitchen Index</span></a></h3>
+        <p>Find cooking episodes by ingredient or dish</p>
+        <p class="route">Add-ons</p>
+        <ul class="versions" role="list">
+          <li><span class="kodi-version">19 Matrix</span></li>
+          <li><span class="kodi-version">20 Nexus</span></li>
+          <li><span class="kodi-version">21 Omega</span></li>
+          <li><span class="kodi-version">22 Piers</span></li>
+        </ul>
+        <p class="package-version">Package 0.1.3</p>
+        <p class="project-support">
+          <a href="https://forum.kodi.tv/showthread.php?tid=390307" aria-label="Kodi Forum for Kitchen Index">Kodi Forum</a>
+          <a href="https://github.com/kcook98765/kodi-kitchen-index/issues" aria-label="GitHub Issues for Kitchen Index">GitHub Issues</a>
+        </p>
+      </li>
+      <li class="card" data-addon-id="plugin.video.librarygenie">
+        <h3><a href="https://github.com/kcook98765/plugin.video.librarygenie"><span>LibraryGenie</span></a></h3>
+        <p>Smart Search/list management for your Kodi library</p>
+        <p class="route">Video add-ons</p>
+        <ul class="versions" role="list">
+          <li><span class="kodi-version">19 Matrix</span></li>
+          <li><span class="kodi-version">20 Nexus</span></li>
+          <li><span class="kodi-version">21 Omega</span></li>
+          <li><span class="kodi-version">22 Piers</span></li>
+        </ul>
+        <p class="package-version">Package 0.8.50</p>
+        <p class="project-support">
+          <a href="https://forum.kodi.tv/showthread.php?tid=382770" aria-label="Kodi Forum for LibraryGenie">Kodi Forum</a>
+          <a href="https://github.com/kcook98765/plugin.video.librarygenie/issues" aria-label="GitHub Issues for LibraryGenie">GitHub Issues</a>
+        </p>
+      </li>
+      <li class="card" data-addon-id="script.tiredeye">
+        <h3><a href="https://github.com/kcook98765/script.tiredeye"><span>TiredEye</span></a></h3>
+        <p>Give your eyes a break</p>
+        <p class="route">Services</p>
+        <ul class="versions" role="list">
+          <li><span class="kodi-version">19 Matrix</span></li>
+          <li><span class="kodi-version">20 Nexus</span></li>
+          <li><span class="kodi-version">21 Omega</span></li>
+          <li><span class="kodi-version">22 Piers</span></li>
+        </ul>
+        <p class="package-version">Package 0.1.5 Alpha</p>
+        <p class="release-note">No OS-specific setup or separate Python install. The release lists RC2 as the Piers build.</p>
+        <p class="project-support">
+          <a href="https://forum.kodi.tv/showthread.php?tid=390211" aria-label="Kodi Forum for TiredEye">Kodi Forum</a>
+          <a href="https://github.com/kcook98765/script.tiredeye/issues" aria-label="GitHub Issues for TiredEye">GitHub Issues</a>
+        </p>
+      </li>
+      <li class="card" data-addon-id="script.addonexplorer">
+        <h3><a href="https://github.com/kcook98765/kodi-addon-explorer"><span>Add-on Explorer</span></a></h3>
+        <p>Browse installed Kodi add-ons</p>
+        <p class="route">Program add-ons</p>
+        <ul class="versions" role="list">
+          <li><span class="kodi-version">21 Omega</span></li>
+        </ul>
+        <p class="package-version">Package 0.6.0</p>
+        <p class="project-support">
+          <a href="https://forum.kodi.tv/showthread.php?tid=390214" aria-label="Kodi Forum for Add-on Explorer">Kodi Forum</a>
+          <a href="https://github.com/kcook98765/kodi-addon-explorer/issues" aria-label="GitHub Issues for Add-on Explorer">GitHub Issues</a>
+        </p>
+      </li>
+      <li class="card" data-addon-id="skin.aura">
+        <h3><a href="https://github.com/kcook98765/skin.aura"><span>Aura</span></a></h3>
+        <p>Minimalistic. Customisable. Multiple Widgets.</p>
+        <p class="route">Look and feel → Skin</p>
+        <ul class="versions" role="list">
+          <li><span class="kodi-version">21 Omega</span></li>
+        </ul>
+        <p class="package-version">Package 2.2.2</p>
+        <p class="project-support">
+          <a href="https://forum.kodi.tv/showthread.php?tid=389836" aria-label="Kodi Forum for Aura">Kodi Forum</a>
+          <a href="https://github.com/kcook98765/skin.aura/issues" aria-label="GitHub Issues for Aura">GitHub Issues</a>
+        </p>
+      </li>
+      <li class="card" data-addon-id="script.channelsdvr.hub">
+        <h3><a href="https://github.com/kcook98765/script.channelsdvr.hub"><span>Channels DVR Hub</span></a></h3>
+        <p>Channels DVR Hub: Dashboard, guide, recordings and passes for Kodi</p>
+        <p class="route">Program add-ons</p>
+        <ul class="versions" role="list">
+          <li><span class="kodi-version">19 Matrix</span></li>
+          <li><span class="kodi-version">20 Nexus</span></li>
+          <li><span class="kodi-version">21 Omega</span></li>
+          <li><span class="kodi-version">22 Piers</span></li>
+        </ul>
+        <p class="package-version">Package 0.4.5 Alpha</p>
+        <p class="release-note">Navigation and applicable Pass Studio were tested on Piers RC2 with synthetic DVR state.</p>
+        <p class="project-support">
+          <a href="https://forum.kodi.tv/showthread.php?tid=389839" aria-label="Kodi Forum for Channels DVR Hub">Kodi Forum</a>
+          <a href="https://github.com/kcook98765/script.channelsdvr.hub/issues" aria-label="GitHub Issues for Channels DVR Hub">GitHub Issues</a>
+        </p>
+      </li>
+      <li class="card" data-addon-id="script.reset_watchedstate">
+        <h3><a href="https://github.com/kcook98765/script.reset_watchedstate"><span>Reset Watchedstate</span></a></h3>
+        <p>Resets the watched-state and the lastplayed-date</p>
+        <p class="route">Program add-ons</p>
+        <ul class="versions" role="list">
+          <li><span class="kodi-version">21 Omega</span></li>
+        </ul>
+        <p class="package-version">Package 0.0.11</p>
+        <p class="project-support">
+          <a href="https://forum.kodi.tv/showthread.php?tid=390172" aria-label="Kodi Forum for Reset Watchedstate">Kodi Forum</a>
+          <a href="https://github.com/kcook98765/script.reset_watchedstate/issues" aria-label="GitHub Issues for Reset Watchedstate">GitHub Issues</a>
+        </p>
+      </li>
+      <li class="card" data-addon-id="plugin.video.tastemade">
+        <h3><a href="https://github.com/kcook98765/plugin.video.tastemade"><span>Tastemade</span></a></h3>
+        <p>Unofficial Tastemade videos and optional live TV</p>
+        <p class="route">Video add-ons</p>
+        <ul class="versions" role="list">
+          <li><span class="kodi-version">19 Matrix</span></li>
+          <li><span class="kodi-version">20 Nexus</span></li>
+          <li><span class="kodi-version">21 Omega</span></li>
+          <li><span class="kodi-version">22 Piers</span></li>
+        </ul>
+        <p class="package-version">Package 0.1.1</p>
+        <p class="project-support">
+          <a href="https://forum.kodi.tv/showthread.php?tid=389833" aria-label="Kodi Forum for Tastemade">Kodi Forum</a>
+          <a href="https://github.com/kcook98765/plugin.video.tastemade/issues" aria-label="GitHub Issues for Tastemade">GitHub Issues</a>
+        </p>
+      </li>
+      <li class="card" data-addon-id="script.tessera.home">
+        <h3><a href="https://github.com/kcook98765/script.tessera.home"><span>Tessera Hub</span></a></h3>
+        <p>A standalone tile canvas for Kodi (ALPHA)</p>
+        <p>The only maintained Tessera product.</p>
+        <p class="route">Program add-ons</p>
+        <ul class="versions" role="list">
+          <li><span class="kodi-version">21 Omega</span></li>
+        </ul>
+        <p class="package-version">Package 0.1.10 Alpha</p>
+        <p class="project-support">
+          <a href="https://forum.kodi.tv/showthread.php?tid=390070" aria-label="Kodi Forum for Tessera Hub">Kodi Forum</a>
+          <a href="https://github.com/kcook98765/script.tessera.home/issues" aria-label="GitHub Issues for Tessera Hub">GitHub Issues</a>
+        </p>
+      </li>
+      <li class="card" data-addon-id="script.tvguide.fullscreen">
+        <h3><a href="https://github.com/kcook98765/script.tvguide.fullscreen"><span>TV Guide Fullscreen</span></a></h3>
+        <p>Fullscreen XMLTV programme guide with channel and stream mapping.</p>
+        <p class="route">Program add-ons</p>
+        <ul class="versions" role="list">
+          <li><span class="kodi-version">19 Matrix</span> · <span>0.1.1 Beta</span></li>
+          <li><span class="kodi-version">20 Nexus</span> · <span>0.1.4 Beta</span></li>
+          <li><span class="kodi-version">21 Omega</span> · <span>0.1.4 Beta</span></li>
+        </ul>
+        <p class="project-support">
+          <a href="https://forum.kodi.tv/showthread.php?tid=389950" aria-label="Kodi Forum for TV Guide Fullscreen">Kodi Forum</a>
+          <a href="https://github.com/kcook98765/script.tvguide.fullscreen/issues" aria-label="GitHub Issues for TV Guide Fullscreen">GitHub Issues</a>
+        </p>
+      </li>
+      <li class="card" data-addon-id="script.videocopyfinder">
+        <h3><a href="https://github.com/kcook98765/video-copy-finder"><span>Video Copy Finder</span></a></h3>
+        <p>Find and compare duplicate videos without changing your media</p>
+        <p class="route">Program add-ons</p>
+        <ul class="versions" role="list">
+          <li><span class="kodi-version">19 Matrix</span></li>
+          <li><span class="kodi-version">20 Nexus</span></li>
+          <li><span class="kodi-version">21 Omega</span></li>
+          <li><span class="kodi-version">22 Piers</span></li>
+        </ul>
+        <p class="package-version">Package 0.1.18</p>
+        <p class="project-support">
+          <a href="https://forum.kodi.tv/showthread.php?tid=390202" aria-label="Kodi Forum for Video Copy Finder">Kodi Forum</a>
+          <a href="https://github.com/kcook98765/video-copy-finder/issues" aria-label="GitHub Issues for Video Copy Finder">GitHub Issues</a>
+        </p>
+      </li>
+    </ul>
   </section>
   <section class="notices" id="disclosures" aria-labelledby="disclosure-title">
 <h2 id="disclosure-title">Release disclosures</h2>
