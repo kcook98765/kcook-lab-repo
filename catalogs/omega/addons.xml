@@ -158,11 +158,11 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
       </assets>
     </extension>
   </addon>
-  <addon id="script.channelsdvr.hub" name="Channels DVR Hub" version="0.4.4" provider-name="kcook98765">
+  <addon id="script.channelsdvr.hub" name="Channels DVR Hub" version="0.4.5" provider-name="kcook98765">
     <requires>
-      <import addon="xbmc.python" version="3.0.0" />
+      <import addon="xbmc.python" version="3.0.0"/>
     </requires>
-    <extension point="xbmc.python.script" library="default.py" />
+    <extension point="xbmc.python.script" library="default.py"/>
     <extension point="xbmc.addon.metadata">
       <summary lang="en_GB">Channels DVR Hub: Dashboard, guide, recordings and passes for Kodi</summary>
       <description lang="en_GB">Channels DVR Hub is an Alpha client tested with a synthetic DVR on Kodi 19.5 Matrix, 20.5 Nexus, 21.3 Omega and 22.0 Piers RC2. It connects to a configured Channels DVR and provides a Dashboard, full-screen Guide, Recordings, DVR management, Search and Settings. Search covers bounded loaded listings. Playback uses Kodi with full-screen as the default and optional background browsing. Live tuning requires explicit confirmation. Scheduling and supported pass actions use separate review and provider readback.</description>
@@ -177,7 +177,7 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
         <screenshot>resources/screenshots/theme-preview.png</screenshot>
         <screenshot>resources/screenshots/passes.png</screenshot>
       </assets>
-      <news>0.3.20 Alpha adds remote number channel search, taller Guide rows, improved title matching, and stored critic ratings for verified Kodi movie matches.</news>
+      <news>0.4.5 Alpha retains verified recordings when the first Guide read is incomplete, adds opt-in Direct file playback, and improves Pass Studio review and playback return focus.</news>
     </extension>
   </addon>
   <addon id="script.reset_watchedstate" name="Reset Watchedstate" version="0.0.11" provider-name="kcook98765">
