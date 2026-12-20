@@ -161,7 +161,7 @@ Keeps Kodi's native views and playback controls. Includes original generic icon 
       <news>0.4.9 Alpha refreshes empty Now slots, improves exact-source Watch and large-lineup diagnostics, and adds selectable HLS playback and optional MPEG-TS timeshift.</news>
     </extension>
   </addon>
-  <addon id="script.tiredeye" name="TiredEye" version="0.1.6" provider-name="kcook98765">
+  <addon id="script.tiredeye" name="TiredEye" version="0.1.7" provider-name="kcook98765">
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
     <import addon="script.module.pil" version="5.1.0" />
